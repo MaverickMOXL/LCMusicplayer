@@ -1,0 +1,10 @@
+{
+  "name": "LCMusicplayer",
+  "version_number": "1.0.0",
+  "description": "屏幕上方一条透明五格卷轴音乐栏 (a transparent five-slot scroll music bar)：播放你本地的曲库当背景音乐；换歌时右上角弹出封面/作者卡片并提示切歌模式；淡入淡出",
+  "website_url": "",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305",
+    "Rune580-LethalCompany_InputUtils-0.7.14"
+  ]
+}

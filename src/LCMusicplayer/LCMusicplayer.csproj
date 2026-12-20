@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>maverickmoxl.LCMusicplayer</AssemblyName>
+    <AssemblyTitle>LCMusicplayer</AssemblyTitle>
+    <RootNamespace>LCMusicplayer</RootNamespace>
+    <RepositoryUrl></RepositoryUrl>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <IsThunderstorePackable>true</IsThunderstorePackable>
+    <ThunderstoreName>LCMusicplayer</ThunderstoreName>
+    <ThunderstoreDescription>屏幕上方一条透明五格卷轴音乐栏 (a transparent five-slot scroll music bar)：播放你本地的曲库当背景音乐；换歌时右上角弹出封面/作者卡片并提示切歌模式；淡入淡出</ThunderstoreDescription>
+    <ThunderstoreCommunities>lethal-company</ThunderstoreCommunities>
+    <ThunderstoreCategories>mods;bepinex</ThunderstoreCategories>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ModFile Include="$(TargetPath)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ThunderstorePackageFile Include="$(SolutionRoot)README.md" />
+    <ThunderstorePackageFile Include="$(SolutionRoot)icon.png" />
+    <ThunderstorePackageFile Include="$(SolutionRoot)LICENSE" />
+    <ThunderstoreDependency Include="BepInEx-BepInExPack" Version="5.4.2305" />
+    <ThunderstoreDependency Include="Rune580-LethalCompany_InputUtils" Version="0.7.14" />
+    <ThunderstoreSoftDependency Include="AinaVT-LethalConfig" Version="1.4.6" />
+    <Reference Include="$(MortarDependency_Rune580_LethalCompany_InputUtils)**/*.dll" Condition="'$(MortarDependency_Rune580_LethalCompany_InputUtils)' != ''" Private="false" />
+    <Reference Include="$(MortarDependency_AinaVT_LethalConfig)**/*.dll" Condition="'$(MortarDependency_AinaVT_LethalConfig)' != ''" Private="false" />
+    <ThunderstoreSoftDependency Include="BiliBiliMOXL-Lyriclib" Version="2.0.0" />
+    <Reference Include="$(MortarDependency_BiliBiliMOXL_Lyriclib)**/*.dll" Condition="'$(MortarDependency_BiliBiliMOXL_Lyriclib)' != ''" Private="false" />
+  </ItemGroup>
+</Project>
