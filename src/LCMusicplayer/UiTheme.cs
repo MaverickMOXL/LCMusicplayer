@@ -317,8 +317,65 @@ public sealed class UiTheme
         C(0x4A8FD4, 1f), C(0xAFD8FF, 1f), C(0xC2E2FF, 0.95f),
         C(0x2C313A), C(0xE8EDF4));
 
+    /// <summary>深空黑：中性灰底配电光蓝，面板几乎没有色相，全靠强调色撑住整套观感。</summary>
+    public static readonly UiTheme DeepDark = new UiTheme(
+        "deepdark", "Deep Dark", "深空黑",
+        C(0x08090B, 0.97f), C(0x101215, 0.96f), C(0x16181C, 0.97f),
+        C(0x3A4049, 0.85f), C(0x212630, 0.72f), C(0x1B1E24, 0.96f),
+        C(0x2A2F38, 0.96f), C(0x0C0E11, 0.88f),
+        C(0xF2F5F8), C(0xC8D0DA), C(0x8A94A2), C(0x5A6371), C(0xE6ECF3),
+        C(0x7FA7FF), C(0x9BE8FF), C(0x4ADE80), C(0xF0B429), C(0x60A5FA), C(0xF47174),
+        C(0x0A1524, 0.78f), C(0x0A1F14, 0.78f), C(0x241A06, 0.80f), C(0x240A0D, 0.82f),
+        C(0xCBE2FF), C(0xB8F5D2), C(0xFFE7B0), C(0xFFC9CE),
+        C(0x121418, 0.97f), C(0x0A0B0D, 0.72f), C(0x353B46, 0.99f),
+        C(0x14171C, 0.99f), C(0x2A303A, 0.99f), C(0xE4EAF2),
+        C(0x14171B, 0.96f), C(0x3A414D, 0.98f),
+        C(0x14171C, 0.86f), C(0x3A4049, 0.90f), C(0x2A3550, 0.94f), C(0xA8CBFF, 1f),
+        C(0x7FA7FF, 0.18f),
+        C(0x030405, 0.62f),
+        C(0x6FA8FF, 1f), C(0xCFE6FF, 1f), C(0xCFE6FF, 0.95f),
+        C(0x232A34), C(0xE4EAF2));
+
+    /// <summary>达尔库拉：JetBrains 编辑器的暖石墨配色，经典蓝配琥珀，看着像在写代码。</summary>
+    public static readonly UiTheme Darcula = new UiTheme(
+        "darcula", "Darcula", "达尔库拉",
+        C(0x212121, 0.97f), C(0x2B2B2B, 0.96f), C(0x313335, 0.97f),
+        C(0x4E5254, 0.85f), C(0x3C3F41, 0.72f), C(0x3C3F41, 0.96f),
+        C(0x4E5157, 0.96f), C(0x1A1A1A, 0.88f),
+        C(0xF2F2F2), C(0xC9C9C9), C(0x999999), C(0x6E6E6E), C(0xE8E8E8),
+        C(0x589DF6), C(0x7EC8F0), C(0x8BC98B), C(0xFFC66D), C(0x6897BB), C(0xFF6B68),
+        C(0x1F2A33, 0.78f), C(0x1D2A1D, 0.78f), C(0x2E2612, 0.80f), C(0x2E1A1A, 0.82f),
+        C(0xBFDBF7), C(0xC6EFC6), C(0xFFE3B0), C(0xFFC9C7),
+        C(0x303234, 0.97f), C(0x1F1F1F, 0.72f), C(0x3E5A78, 0.99f),
+        C(0x35383A, 0.99f), C(0x4A5566, 0.99f), C(0xE4E4E4),
+        C(0x2E3133, 0.96f), C(0x3E5A78, 0.98f),
+        C(0x2E3133, 0.86f), C(0x4E5254, 0.90f), C(0x2E4C6B, 0.94f), C(0x8FC4F0, 1f),
+        C(0x589DF6, 0.20f),
+        C(0x121212, 0.66f),
+        C(0x4A88C7, 1f), C(0x9BD1F5, 1f), C(0x9BD1F5, 0.95f),
+        C(0x3C3F41), C(0xE8E8E8));
+
+    /// <summary>虚幻蓝：蓝黑底配电光青，圆角外壳配雪层质感的那一套。</summary>
+    public static readonly UiTheme Unreal = new UiTheme(
+        "unreal", "Unreal", "虚幻蓝",
+        C(0x121417, 0.97f), C(0x1A1D21, 0.96f), C(0x22262B, 0.97f),
+        C(0x0E86D4, 0.80f), C(0x2E3A45, 0.72f), C(0x262B31, 0.96f),
+        C(0x0E5A8A, 0.96f), C(0x0E1013, 0.88f),
+        C(0xEAF4FF), C(0xC2D2E0), C(0x8A9AA8), C(0x5A6A78), C(0xDFF0FF),
+        C(0x2AA6F0), C(0x00E0FF), C(0x4ED17A), C(0xFFB020), C(0x4FA8FF), C(0xFF5A5A),
+        C(0x08202E, 0.78f), C(0x0A2018, 0.78f), C(0x2A1E06, 0.80f), C(0x2A0A0E, 0.82f),
+        C(0xBFE8FF), C(0xC6FFDD), C(0xFFE2AE), C(0xFFD0D4),
+        C(0x1A2228, 0.97f), C(0x101418, 0.72f), C(0x0E5A8A, 0.99f),
+        C(0x1C252B, 0.99f), C(0x1E4F73, 0.99f), C(0xDFF0FF),
+        C(0x1C2429, 0.96f), C(0x1E5378, 0.98f),
+        C(0x1C2429, 0.86f), C(0x354B58, 0.90f), C(0x14567F, 0.94f), C(0x6FD3FF, 1f),
+        C(0x00A0FF, 0.20f),
+        C(0x04080B, 0.66f),
+        C(0x0E86D4, 1f), C(0x7FE3FF, 1f), C(0x7FE3FF, 0.95f),
+        C(0x243039), C(0xDFF0FF));
+
     /// <summary>可选主题，按展示顺序排列。</summary>
-    public static readonly UiTheme[] All = { Aurora, Classic, Sakura, Mint, Obsidian };
+    public static readonly UiTheme[] All = { Aurora, Classic, Sakura, Mint, Obsidian, DeepDark, Darcula, Unreal };
 
     public string DisplayName(bool chinese)
     {

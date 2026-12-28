@@ -157,59 +157,75 @@ internal static class DockDraw
         Fill(new Rect(rect.xMax - thickness, rect.y + thickness, thickness, rect.height - thickness * 2f), color);
     }
 
+    /// <summary>
+    /// 建一张可写纹理，顺手设好 hideFlags。像素统一走 SetPixels32 + 一次 Apply：
+    /// 逐像素 SetPixel 每次都要过一遍托管到原生的封送，换主题时四张行纹理叠起来就是那一下卡顿。
+    /// </summary>
+    private static Texture2D NewTexture(int width, int height)
+    {
+        return new Texture2D(width, height, TextureFormat.RGBA32, false)
+        {
+            hideFlags = HideFlags.HideAndDontSave
+        };
+    }
+
     /// <summary>单像素宽的竖直渐变，用作卷轴上下沿的渐隐遮罩。</summary>
     internal static Texture2D MakeFadeTex(int height, bool fromTop)
     {
-        Texture2D texture = new Texture2D(1, height, TextureFormat.RGBA32, false);
+        Texture2D texture = NewTexture(1, height);
+        Color32[] pixels = new Color32[height];
         for (int y = 0; y < height; y++)
         {
             // 纹理坐标向上、屏幕坐标向下：上沿遮罩越往下越透明。
             float t = (float)y / Mathf.Max(1, height - 1);
             float alpha = fromTop ? t : 1f - t;
-            texture.SetPixel(0, y, new Color(1f, 1f, 1f, Mathf.Clamp01(alpha)));
+            pixels[y] = new Color(1f, 1f, 1f, Mathf.Clamp01(alpha));
         }
 
+        texture.SetPixels32(pixels);
         texture.Apply();
-        texture.hideFlags = HideFlags.HideAndDontSave;
         return texture;
     }
 
     /// <summary>横向渐变（左端 → 右端）：卡片顶部的强调色条用它做「左实右隐」。</summary>
     internal static Texture2D MakeFadeTexX(int width, Color left, Color right)
     {
-        Texture2D texture = new Texture2D(width, 1, TextureFormat.RGBA32, false);
+        Texture2D texture = NewTexture(width, 1);
+        Color32[] pixels = new Color32[width];
         for (int x = 0; x < width; x++)
         {
             float t = (float)x / Mathf.Max(1, width - 1);
-            texture.SetPixel(x, 0, Color.Lerp(left, right, t));
+            pixels[x] = Color.Lerp(left, right, t);
         }
 
+        texture.SetPixels32(pixels);
         texture.Apply();
-        texture.hideFlags = HideFlags.HideAndDontSave;
         return texture;
     }
 
     /// <summary>径向光晕：中心亮、边缘全透明，垫在封面后面柔化方角。</summary>
     internal static Texture2D MakeGlowTex(int size)
     {
-        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        Texture2D texture = NewTexture(size, size);
+        Color32[] pixels = new Color32[size * size];
         float center = (size - 1) * 0.5f;
         float radius = Mathf.Max(1f, size * 0.5f);
 
         for (int y = 0; y < size; y++)
         {
+            int row = y * size;
             for (int x = 0; x < size; x++)
             {
                 float dx = (x - center) / radius;
                 float dy = (y - center) / radius;
                 float distance = Mathf.Sqrt(dx * dx + dy * dy);
                 float alpha = Mathf.Clamp01(1f - distance);
-                texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha * alpha));
+                pixels[row + x] = new Color(1f, 1f, 1f, alpha * alpha);
             }
         }
 
+        texture.SetPixels32(pixels);
         texture.Apply();
-        texture.hideFlags = HideFlags.HideAndDontSave;
         return texture;
     }
 
@@ -219,7 +235,10 @@ internal static class DockDraw
     /// </summary>
     internal static Texture2D MakeRoundTex(int width, int height, float radius, Color fill, Color stroke, float strokePx)
     {
-        Texture2D texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+        Texture2D texture = NewTexture(width, height);
+
+        // 整张图的像素都在这里定下来，一次 SetPixels32 交上去，省掉每个像素一次 SetPixel 调用。
+        Color32[] pixels = new Color32[width * height];
         float halfWidth = width * 0.5f;
         float halfHeight = height * 0.5f;
         float straightX = halfWidth - radius;
@@ -228,6 +247,7 @@ internal static class DockDraw
 
         for (int y = 0; y < height; y++)
         {
+            int row = y * width;
             for (int x = 0; x < width; x++)
             {
                 float dx = Mathf.Max(Mathf.Abs(x + 0.5f - halfWidth) - straightX, 0f);
@@ -236,18 +256,18 @@ internal static class DockDraw
 
                 if (distance > 0.5f)
                 {
-                    texture.SetPixel(x, y, new Color(0f, 0f, 0f, 0f));
+                    pixels[row + x] = new Color(0f, 0f, 0f, 0f);
                     continue;
                 }
 
                 Color color = distance > -edge ? stroke : fill;
                 color.a *= Mathf.Clamp01(0.5f - distance);
-                texture.SetPixel(x, y, color);
+                pixels[row + x] = color;
             }
         }
 
+        texture.SetPixels32(pixels);
         texture.Apply();
-        texture.hideFlags = HideFlags.HideAndDontSave;
         return texture;
     }
 
@@ -370,6 +390,15 @@ internal sealed class DockThemeAssets
 
     internal GUIStyle[] RowNames { get; private set; } = null!;
 
+    /// <summary>卷轴行左端的序号（选中项之外的普通色）。</summary>
+    internal GUIStyle RowIndex { get; private set; } = null!;
+
+    /// <summary>卷轴行左端的序号，选中项用强调色当游标。</summary>
+    internal GUIStyle RowIndexSelected { get; private set; } = null!;
+
+    /// <summary>卷轴行右端的所属歌单，右对齐。</summary>
+    internal GUIStyle RowGroup { get; private set; } = null!;
+
     /// <summary>歌词带当前行。</summary>
     internal GUIStyle LyricLine { get; private set; } = null!;
 
@@ -422,6 +451,13 @@ internal sealed class DockThemeAssets
                 TextAnchor.MiddleCenter, nameColors[i], UiFontSize(nameSizes[i], scale),
                 i == 0 ? FontStyle.Bold : FontStyle.Normal);
         }
+
+        // 卷轴行里会用到的「颜色 + 对齐」组合全部预先建好：IMGUI 下共享 GUIStyle 每帧被写一次
+        // textColor / alignment 都会把样式状态弄脏，七行三处写入纯属浪费。
+        // 每行的淡出统一交给 GUI.color 承载，所以这里只存不透明的基础色。
+        assets.RowIndex = Label(TextAnchor.MiddleCenter, theme.TextDim, UiFontSize(14f, scale), FontStyle.Normal);
+        assets.RowIndexSelected = Label(TextAnchor.MiddleCenter, theme.Accent, UiFontSize(14f, scale), FontStyle.Normal);
+        assets.RowGroup = Label(TextAnchor.MiddleRight, theme.TextMuted, UiFontSize(13f, scale), FontStyle.Normal);
 
         return assets;
     }

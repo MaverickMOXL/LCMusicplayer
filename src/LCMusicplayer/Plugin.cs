@@ -15,7 +15,7 @@ namespace LCMusicplayer;
 /// LCMusicplayer：把 LethalVoiceHotkey 里停在屏幕上方的 Dock 音乐栏单独拎出来的模组。
 ///
 /// 只保留「歌单卷轴 + 主题配色」这两件事：曲库里滚一滚选歌，播放键自己绑；
-/// 五套配色（Aurora / Classic / Sakura / Mint / Obsidian）全部保留，色值一点没改。
+/// 前作五套配色（Aurora / Classic / Sakura / Mint / Obsidian）全部保留、色值一点没改，并同步新增 DeepDark / Darcula / Unreal 三套，现共八套。
 /// 按键交给 LethalCompany_InputUtils 管，主题色交给 LethalConfig 管。
 /// </summary>
 [BepInDependency(InputUtilsCompat.InputUtilsGuid, BepInDependency.DependencyFlags.SoftDependency)]
@@ -57,9 +57,24 @@ public class Plugin : BaseUnityPlugin
     /// <summary>右上角正在播放卡片的大小比例，1 就是默认比例。</summary>
     private ConfigEntry<float> _cardScale = null!;
 
+    /// <summary>
+    /// 额外的曲目文件夹清单：一行一个绝对路径，分号也认。主音乐目录之外再多扫这几个根目录，
+    /// 一般是玩家把歌分散在几个盘 / 几个下载目录里的时候用。
+    /// </summary>
+    private ConfigEntry<string> _extraFolders = null!;
+
+    /// <summary>
+    /// 在「额外曲目文件夹管理」里加完文件夹之后要不要立刻重扫曲库。
+    /// 只管「加完是否立刻刷新」这一步；关掉也不会漏掉新歌，下次打开 Dock 或点刷新照样载入。
+    /// </summary>
+    private ConfigEntry<bool> _encodeOnAdd = null!;
+
     private TrackLibrary _library = null!;
     private TrackPlayer _player = null!;
     private DockBarView _dock = null!;
+
+    /// <summary>额外曲目文件夹的管理窗口，从 LethalConfig 的按钮打开。</summary>
+    private FolderManagerView _folderView = null!;
 
     /// <summary>封面 / 歌名 / 作者的读取器，读盘在后台线程，解码回主线程。</summary>
     private CoverProvider _covers = null!;
@@ -216,9 +231,11 @@ public class Plugin : BaseUnityPlugin
             Loc.T("顺序播放 / 单曲播放 / 单曲循环 / 随机播放。也可以用「切换切歌模式」热键循环切。", "Sequential / play once / repeat one / shuffle. The cycle play mode hotkey flips through them in game."));
         _themeChoice = Config.Bind(Loc.T("外观", "Appearance"), Loc.T("主题色", "Theme color"),
             ThemeChoice.Aurora,
-            Loc.T("给 Dock 栏上色：极光蓝 / Aurora、经典金 / Classic、樱花红 / Sakura、薄荷青 / Mint、黑曜石 / Obsidian。装了 LethalConfig 就能在游戏里直接选。", "Colors the dock bar: Aurora, Classic, Sakura, Mint or Obsidian. With LethalConfig installed you can pick it in game."));
+            Loc.T("给 Dock 栏上色：极光蓝 / Aurora、经典金 / Classic、樱花红 / Sakura、薄荷青 / Mint、黑曜石 / Obsidian、深空黑 / Deep Dark、达尔库拉 / Darcula、虚幻蓝 / Unreal。装了 LethalConfig 就能在游戏里直接选。", "Colors the dock bar: Aurora, Classic, Sakura, Mint, Obsidian, Deep Dark, Darcula or Unreal. With LethalConfig installed you can pick it in game."));
         _musicFolder = Config.Bind(Loc.T("曲库", "Library"), Loc.T("音乐文件夹", "Music folder"), string.Empty, Loc.T("留空表示使用插件目录下的 LCMusicplayer/Music。也可以填绝对路径，例如 D:/Music/LethalCompany。", "Leave empty to use LCMusicplayer/Music next to the plugin. An absolute path such as D:/Music/LethalCompany also works."));
         _rescanOnOpen = Config.Bind(Loc.T("曲库", "Library"), Loc.T("打开时重新扫描", "Rescan on open"), true, Loc.T("每次打开 Dock 都重新读一遍文件夹，新加的歌不用重启游戏。", "Rescan the folder every time the dock opens, so newly added songs show up without a restart."));
+        _extraFolders = Config.Bind(Loc.T("曲库", "Library"), Loc.T("额外曲目文件夹", "Extra track folders"), string.Empty, Loc.T("主音乐目录之外还想扫的文件夹，一行一个绝对路径（分号也认），例如 D:/Music/Extra。装了 LethalConfig 就能在游戏里用按钮加，不用手写。", "Extra folders to scan besides the main music folder: one absolute path per line (semicolons also work), such as D:/Music/Extra. With LethalConfig installed you can add them in game with a button."));
+        _encodeOnAdd = Config.Bind(Loc.T("曲库", "Library"), Loc.T("添加文件夹后立即载入曲库", "Load a folder right after adding it"), true, Loc.T("在「额外曲目文件夹管理」里加完文件夹就立刻重扫曲库，新歌马上能在 Dock 里看到、直接播放。关掉的话只记下清单，等下次打开 Dock 或点「立即刷新曲库」才载入。只是扫描登记，不转码、不复制任何文件。", "Rescan the library right after a folder is added in the folder manager, so new tracks appear in the dock and play immediately. Turn it off to only save the list and load it when the dock opens next or when you press Refresh. Scanning only: nothing is transcoded or copied."));
         _fadeEnabled = Config.Bind(Loc.T("播放", "Playback"), Loc.T("切歌渐入渐出", "Fade transitions"),
             true,
             Loc.T("开播时音量从 0 淡入，一首歌结束前再淡出，切歌不再「啪」一下硬切。默认开启。", "Fade in from silence and fade out before the track ends, so switching songs no longer clicks. On by default."));
@@ -245,6 +262,10 @@ public class Plugin : BaseUnityPlugin
         InheritLegacy(_cardScale, "外观", "正在播放卡片大小比例");
 
         _library = new TrackLibrary(ResolveMusicFolder());
+
+        // 额外目录要在第一次扫描之前就告诉曲库，否则首轮扫出来的歌会比配置少几首，
+        // 得等到玩家打开一次 Dock 才补齐。这里只登记清单，不额外触发一次扫描。
+        _library.SetExtraFolders(ParseExtraFolders(_extraFolders.Value));
         _library.Scan();
 
         _player = new TrackPlayer(this, Logger);
@@ -260,6 +281,10 @@ public class Plugin : BaseUnityPlugin
 
         _dock = new DockBarView(_library, _player, _themeChoice.Value.ToTheme());
 
+        // 额外曲目文件夹管理窗口：LethalConfig 那个按钮点开的就是它。
+        _folderView = new FolderManagerView(_library, _extraFolders, _encodeOnAdd);
+        _folderView.SetTheme(_themeChoice.Value.ToTheme());
+
         // Dock 右上角那个下拉菜单选完只做一件事：写回配置。主题从此只有「外观 / 主题色」一个来源。
         _dock.ThemePicked = choice => _themeChoice.Value = choice;
 
@@ -269,6 +294,9 @@ public class Plugin : BaseUnityPlugin
         _fadeEnabled.SettingChanged += (_, _) => ApplyFade();
         _fadeSeconds.SettingChanged += (_, _) => ApplyFade();
         _cardScale.SettingChanged += (_, _) => ApplyCardScale();
+
+        // 清单被改（管理界面写回，或玩家直接改配置文件）：先交给曲库，再按开关决定要不要立刻重扫。
+        _extraFolders.SettingChanged += (_, _) => OnExtraFoldersChanged();
 
         // Dock 里的文案是每帧现取词的，这里只要把 Loc 换掉再重算一次热键提示，界面当场就跟着变语言。
         // 配置面板里的键名和说明是绑定时生成的，那一块仍然要重启游戏才会重生成。
@@ -281,7 +309,7 @@ public class Plugin : BaseUnityPlugin
 
         // 先把按键交给 InputUtils，再拼底栏提示：顺序反了提示会一直停在「未检测到 InputUtils」。
         InputUtilsCompat.Initialize();
-        LethalConfigCompat.Initialize(_language, _themeChoice, _fadeEnabled, _fadeSeconds, _cardScale);
+        LethalConfigCompat.Initialize(_language, _themeChoice, _fadeEnabled, _fadeSeconds, _cardScale, _encodeOnAdd, () => _folderView.Open());
 
         ApplyTheme();
         RefreshHints();
@@ -310,6 +338,7 @@ public class Plugin : BaseUnityPlugin
         // 卡片的计时与封面读取都挂在它自己身上，Dock 关着也照样更新。
         _toast.Tick();
         _dock.Tick(Time.deltaTime);
+        _folderView?.Tick(Time.deltaTime);
         UpdateLyrics();
         UpdateLyricFade();
 
@@ -337,6 +366,14 @@ public class Plugin : BaseUnityPlugin
         // 分辨率换算比例每帧只刷一次：没换分辨率就是个整数比较，后面几百次绘制都读缓存。
         DockDraw.RefreshUnit();
 
+        // 管理界面打开时把 Dock 让出去：它会整屏压暗，底下的 Dock 既看不见，
+        // 也会抢在它前面吃掉鼠标按下——同一块区域点一次触发两个动作，很难看。
+        if (_folderView != null && _folderView.IsOpen)
+        {
+            _folderView.Draw();
+            return;
+        }
+
         _dock.Draw();
 
         // 卡片跟 Dock 是两个独立的东西：Dock 收起来时也该看得到「换了什么歌」。
@@ -360,6 +397,7 @@ public class Plugin : BaseUnityPlugin
         // 卡片自建的纹理和封面缓存都是 HideAndDontSave 的，不主动销毁就会跟着场景泄漏。
         _toast?.Dispose();
         _covers?.Release();
+        _folderView?.Dispose();
     }
 
     /// <summary>
@@ -739,6 +777,56 @@ public class Plugin : BaseUnityPlugin
     private void ApplyTheme()
     {
         _dock.SetTheme(_themeChoice.Value.ToTheme());
+
+        // 管理窗口复用的是同一套 Dock 配色，换主题时一起换，别让它停在旧颜色上。
+        _folderView?.SetTheme(_themeChoice.Value.ToTheme());
+    }
+
+    /// <summary>
+    /// 把「额外曲目文件夹」配置里的那串清单拆成路径数组。换行、分号、竖线都当分隔符，
+    /// 顺手去掉两头的空白和可能被一起粘进来的引号；空行直接丢掉。真正的合法性校验在曲库那边做。
+    /// </summary>
+    private static string[] ParseExtraFolders(string raw)
+    {
+        if (string.IsNullOrEmpty(raw))
+        {
+            return System.Array.Empty<string>();
+        }
+
+        string[] parts = raw.Split(
+            new[] { '\n', '\r', ';', '|' },
+            System.StringSplitOptions.RemoveEmptyEntries);
+
+        List<string> folders = new List<string>(parts.Length);
+        for (int i = 0; i < parts.Length; i++)
+        {
+            string entry = parts[i].Trim().Trim('"');
+            if (entry.Length > 0)
+            {
+                folders.Add(entry);
+            }
+        }
+
+        return folders.ToArray();
+    }
+
+    /// <summary>
+    /// 额外目录清单变了：先把清单交给曲库（它只记路径，不读盘），
+    /// 再按「添加文件夹后立即载入曲库」这个开关决定要不要当场重扫一次。
+    ///
+    /// 开着就立刻 Refresh：新歌毫秒级进 Dock，点一下就能播，不需要重启也不需要转码；
+    /// 关着就只留清单，等下次打开 Dock 或者玩家点「立即刷新曲库」时再扫。
+    /// </summary>
+    private void OnExtraFoldersChanged()
+    {
+        _library.SetExtraFolders(ParseExtraFolders(_extraFolders.Value));
+
+        if (!_encodeOnAdd.Value)
+        {
+            return;
+        }
+
+        _library.Refresh();
     }
 
     private void ApplyVolume()

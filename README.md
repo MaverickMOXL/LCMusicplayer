@@ -1,8 +1,9 @@
-# LC Musicplayer
-
 透明五格卷轴音乐栏 / A transparent five-slot scroll music bar
 
 **请点开对应语言查看完整说明 · Expand the version you need below**
+
+**仓库链接 - GitHub link**
+https://github.com/MaverickMOXL/LCMusicplayer
 
 ---
 
@@ -11,7 +12,7 @@
 
 屏幕上方一条透明的五格卷轴音乐栏：滚一滚选歌，动作键自己绑。
 
-本模组由本人前作 LethalVoiceHotkey 延续而来（同一作者的原创作品），按本模组的定位重写并精简——只保留「歌单卷轴 + 主题配色」这一件事。五套主题配色 **Aurora / Classic / Sakura / Mint / Obsidian** 原封不动保留，色值一个没动；按键交给 **LethalCompany_InputUtils** 管，出厂一个键都不占；主题色交给 **LethalConfig** 管。Dock 栏背景是透明的，开着照样能看清游戏画面。
+本模组由本人前作 LethalVoiceHotkey 延续而来（同一作者的原创作品），按本模组的定位重写并精简——只保留「歌单卷轴 + 主题配色」这一件事。五套主题配色 **Aurora / Classic / Sakura / Mint / Obsidian** 原封不动保留，色值一个没动，并与前作同步补齐 **Deep Dark / Darcula / Unreal** 三套（现共八套）；按键交给 **LethalCompany_InputUtils** 管，出厂一个键都不占；主题色交给 **LethalConfig** 管。Dock 栏背景是透明的，开着照样能看清游戏画面。
 
 > 本模组是纯本地播放器：音乐只在你的机器里响，不影响麦克风，也不发给房间里的其他玩家。
 
@@ -104,6 +105,9 @@
 | Sakura | `sakura` | 樱花红 | 粉红柔光，浅色系里最讨喜的一档 |
 | Mint | `mint` | 薄荷青 | 青绿清爽，长时间看不累 |
 | Obsidian | `obsidian` | 黑曜石 | 近黑底 + 银灰描边，最沉稳，适合夜间和暗场景 |
+| DeepDark | `deepdark` | 深空黑 | 中性灰底 + 冰蓝点缀，几乎没有色相，八套里最平最素的一档 |
+| Darcula | `darcula` | 达尔库拉 | 暖石墨面板 + 经典蓝与琥珀，像在 JetBrains 编辑器里听歌 |
+| Unreal | `unreal` | 虚幻蓝 | 蓝黑底 + 电光青，圆角外壳配雪层质感，最抓眼的一套 |
 
 改主题的两种方式任选一种（都是同一处配置，改完全场景生效）：
 
@@ -149,13 +153,31 @@
 | 播放 | 切歌模式 | `Sequential` | `PlayOnce` / `RepeatOne` / `Shuffle` / `Sequential` |
 | 播放 | 切歌渐入渐出 | `true` | 开播淡入、结尾淡出，关掉就是直接硬切 |
 | 播放 | 渐入渐出时长（秒） | `3` | 开头淡入、结尾淡出各占多少秒 |
-| 外观 | 主题色 | `Aurora` | `Aurora` / `Classic` / `Sakura` / `Mint` / `Obsidian` |
+| 外观 | 主题色 | `Aurora` | `Aurora` / `Classic` / `Sakura` / `Mint` / `Obsidian` / `DeepDark` / `Darcula` / `Unreal` |
 | 外观 | 正在播放卡片大小比例 | `1` | 0.5 ~ 2.5，大屏看不清调大，嫌挡视线调小 |
 | 曲库 | 音乐文件夹 | 空 | 留空 = 使用插件目录下 `LCMusicplayer/Music`；也可填绝对路径（支持环境变量展开） |
 | 曲库 | 打开时重新扫描 | `true` | 每次打开 Dock 重读文件夹，新歌免重启 |
+| 曲库 | 额外曲目文件夹 | 空 | 留空 = 不启用；填入一个或多个绝对路径即可将外部音频目录加入播放列表（详见下方“多文件夹填写方法”） |
 | 歌词 | 暂停后自动收起歌词的等待秒数 | `5` | 停这么久之后歌词自动消失，填 0 表示从不收起 |
 
 > 所有配置项的分组名、名称与说明都会跟着「通用 → 语言」切换中英文：英文模式下 cfg 里写的是 `[Playback] Volume`，中文模式下是 `[播放] 音量`；从 0.1.8 升级上来时会自动把旧中文键里的值搬过来，不用重填。`General → Language` 这一项本身键名固定（它要是跟着变，重启就读回 `Auto` 了）。**按键不在这里**，全部在游戏「设置 → 按键绑定 → LCMusicplayer」里改。装了 LethalConfig 就是图形化的下拉 / 勾选，没装手改 cfg 也一样生效。
+
+### 额外曲目文件夹 · 多文件夹填写方法
+
+本模组支持从插件目录外的任意绝对路径读取音频，且可同时指定多个目录。多个路径之间用以下字符分隔：**换行符、回车符、英文分号 `;`、竖线 `|`**。同一行内写即可，例如
+
+```
+D:/Music/Extra1;D:/Music/Extra2;E:/LethalSongs
+```
+
+也可按行写或多用竖线混合写，如
+
+```
+D:/Music/Extra1|
+D:/Music/Extra2|E:/LethalSongs
+```
+
+注意：引擎解析时会去掉首尾空格与双引号、空白项会被丢弃。**不要使用中文分号 `；`、英文逗号 `,` 或中文逗号 `，`**，它们不会被识别为分隔符。想确认某个路径是否生效，可以在游戏内查看当前使用的曲库路径。
 
 ---
 
@@ -181,6 +203,9 @@ A：不是。它是软依赖 —— 装了能在游戏内图形化改配置，�
 
 **Q：卸载会留下什么？**
 A：删掉 `BepInEx/plugins/maverickmoxl.LCMusicplayer.dll` 即可；配置文件和你的 `Music` 文件夹会留在原处，方便下次装回来接着听。想彻底清干净就把 `BepInEx/config/maverickmoxl.LCMusicplayer.cfg` 和 `BepInEx/plugins/LCMusicplayer/` 一起删掉。
+
+**Q：如何一次加入多个音频文件夹？**
+A：在「额外曲目文件夹」配置项中一次性填入多个绝对路径，用 **换行、回车、英文分号 `;` 或竖线 `|`** 中的任意一种隔开即可（例如 `D:/Extra1;D:/Extra2;E:/Songs`）。解析时会忽略首尾空格与引号、自动过滤空项。请不要使用中文分号 `；`、逗号 `,` 或中文逗号 `，`，它们不会被当作分隔符识别。如果只想临时测试某条路径，也可以单独开一个配置项只填那一条。
 
 ---
 
@@ -209,7 +234,7 @@ dotnet build src/LCMusicplayer/LCMusicplayer.csproj -c Release -p:PublishTS=true
 ## 原创与来源
 
 - 本模组的全部代码由本人独立设计与实现：曲库扫描、解码播放、Dock 栏绘制、封面卡片、主题渲染、歌词对接、配置系统与中英文本地化都是从零编写的，没有复制、反编译或挪用其他模组与第三方库的源码。外部调用只有 BepInEx、LethalCompany_InputUtils、LethalConfig、Lyriclib 的公开接口，没有任何私有代码被搬运。
-- 界面思路、配色方案与 Dock 布局来自本人前作 LethalVoiceHotkey（Thunderstore 搜同名模组即可），属于同一作者的延续开发，五套主题色值沿用前作设定。
+- 界面思路、配色方案与 Dock 布局来自本人前作 LethalVoiceHotkey（Thunderstore 搜同名模组即可），属于同一作者的延续开发，八套主题色值沿用前作设定。
 - 右上角封面卡片的构图思路源自本人此前使用的私人模组 MoreGameplayDLCinfo，是在取得原作者明确许可与授权之后，参考其构图思路独立实现的，不是未授权搬运，也不含对方的核心逻辑代码。
 - 音频标签解析（ID3v2 / Vorbis Comment）是手写字节级解析，刻意不依赖 TagLib 一类的第三方标签库，玩家不需要为此多装一个依赖。
 
@@ -242,7 +267,7 @@ dotnet build src/LCMusicplayer/LCMusicplayer.csproj -c Release -p:PublishTS=true
 
 A transparent five-slot scroll music bar at the top of your screen: roll to pick a song, bind action keys yourself.
 
-This mod continues the author's earlier work LethalVoiceHotkey (same author, original work) and was rewritten and slimmed down for a single job: playing local audio as background music. All five theme palettes (**Aurora / Classic / Sakura / Mint / Obsidian**) are kept exactly as they are with zero color changes; keys are managed by **LethalCompany_InputUtils** and leave every key unbound out of the box; the theme color is controlled by **LethalConfig**. The Dock bar has no opaque backing so you can still see through the game world when it's open.
+This mod continues the author's earlier work LethalVoiceHotkey (same author, original work) and was rewritten and slimmed down for a single job: playing local audio as background music. All five original theme palettes (**Aurora / Classic / Sakura / Mint / Obsidian**) are kept exactly as they are with zero color changes, joined by **Deep Dark / Darcula / Unreal** from the same earlier mod — eight in total; keys are managed by **LethalCompany_InputUtils** and leave every key unbound out of the box; the theme color is controlled by **LethalConfig**. The Dock bar has no opaque backing so you can still see through the game world when it's open.
 
 > This mod is a purely local player: music only plays on your own machine — it never touches your microphone or sends audio to other players in the room.
 
@@ -333,6 +358,9 @@ Requires both installing and enabling **Lyriclib**:
 | Sakura | `sakura` | Cherry Red | Soft pink glow, sweetest light option |
 | Mint | `mint` | Mint Green | Fresh teal-green easy on long sessions |
 | Obsidian | `obsidian` | Black Obsidian | Near-black with silver strokes, calmest choice for night scenes |
+| DeepDark | `deepdark` | Deep Dark | Neutral greys with an ice-blue accent, the flattest of the skins |
+| Darcula | `darcula` | Darcula | Warm graphite panels with the JetBrains blue-and-amber pairing |
+| Unreal | `unreal` | Unreal | Blue-black panels with an electric cyan accent, the showcase skin |
 
 Two ways to change themes (both control the exact same setting):
 
@@ -378,13 +406,31 @@ File location: `Lethal Company/BepInEx/config/maverickmoxl.LCMusicplayer.cfg`
 | Playback | Play mode | `Sequential` | `PlayOnce` / `RepeatOne` / `Shuffle` / `Sequential` |
 | Playback | Fade transitions | `true` | Smooth fades across cuts; false means instant switching |
 | Playback | Fade duration (seconds) | `3` | How many seconds fade-in/out last |
-| Appearance | Theme color | `Aurora` | `Aurora` / `Classic` / `Sakura` / `Mint` / `Obsidian` |
+| Appearance | Theme color | `Aurora` | `Aurora` / `Classic` / `Sakura` / `Mint` / `Obsidian` / `DeepDark` / `Darcula` / `Unreal` |
 | Appearance | Now-playing card scale | `1` | Range 0.5–2.5; increase for small screens, decrease if obstructing |
 | Library | Music folder | empty | Empty = use `LCMusicplayer/Music` under plugins; absolute paths also accepted (environment variables expanded) |
 | Library | Rescan on open | `true` | Re-reads folders whenever the dock opens so newly added files need no restart |
+| Library | Extra music folders | empty | Leave blank to disable; enter absolute paths to include external audio directories into the library (see “How to specify multiple folders” below) |
 | Lyrics | Hide lyrics after pause (seconds) | `5` | Lyrics automatically vanish after being paused this long; enter 0 to disable hiding |
 
 > Config sections, entry names and descriptions all follow the General -> Language switch: in English the CFG holds `[Playback] Volume`, in Chinese `[播放] 音量`. Upgrading from 0.1.8 migrates the old Chinese keys automatically, so nothing has to be re-entered. The `General -> Language` entry itself keeps a fixed key, otherwise it would read back as `Auto` after a restart. Hotkeys live outside configuration entirely in Settings -> Key Bindings -> LCMusicplayer. When LethalConfig is installed they become GUI sliders/toggles; editing the CFG manually achieves identical results.
+
+#### How to specify multiple folders
+
+The mod supports reading audio from any absolute path outside the plugin directory, and you can point it at several directories at once. Separate paths with any of these characters: **newline, carriage return, semicolon `;`, pipe `|`**. You may put everything on one line, e.g.
+
+```
+D:/Music/Extra1;D:/Music/Extra2;E:/LethalSongs
+```
+
+Or mix pipes and newlines:
+
+```
+D:/Music/Extra1|
+D:/Music/Extra2|E:/LethalSongs
+```
+
+The parser trims surrounding whitespace and double quotes automatically and drops empty entries. Do not use full-width semicolon `；`, comma `,`, or full-width comma `，` — none are recognised as separators. Check the current library path displayed in-game to confirm which directories are actually being used.
 
 ---
 
@@ -410,6 +456,9 @@ A: No. It's a soft dependency — install it for in-game GUI tweaking, or hand-e
 
 **Q: What gets left behind on removal?**
 A: Delete `BepInEx/plugins/maverickmoxl.LCMusicplayer.dll`. Your config file and Music folder remain untouched so reinstalling restores everything immediately. To fully clean up remove `BepInEx/config/maverickmoxl.LCMusicplayer.cfg` and `BepInEx/plugins/LCMusicplayer/` together.
+
+**Q: How do I use more than one audio folder?**
+A: Enter several absolute paths in the “Extra music folders” setting, separated by **newlines, carriage returns, semicolons (`;`) or pipes (`|`)** — pick whichever delimiter works best (e.g., `D:/Extra1;D:/Extra2;E:/Songs`). The parser strips outer whitespace and quotes and silently drops blanks. Full-width semicolons `；`, commas `,` and commas `，` are not treated as separators. If you only want to test a single path temporarily, just leave only that one there.
 
 ---
 
@@ -438,7 +487,7 @@ Game directory paths come from `Config.Build.user.props` by default; omitting th
 ## Originality and sources
 
 - Every line of this mod is written independently by the author: library scanning, decoding and playback, dock bar drawing, cover card, theme rendering, lyrics bridge, configuration system and the Chinese/English localisation were all built from scratch. No source code from other mods or third-party libraries was copied, decompiled or repurposed. The only external calls are the public APIs of BepInEx, LethalCompany_InputUtils, LethalConfig and Lyriclib — no private code was moved over.
-- The interface concept, palette scheme and dock layout come from the author's earlier mod LethalVoiceHotkey (search that name on Thunderstore) — a continuation by the same author, keeping the five theme palettes from that earlier work.
+- The interface concept, palette scheme and dock layout come from the author's earlier mod LethalVoiceHotkey (search that name on Thunderstore) — a continuation by the same author, keeping the eight theme palettes from that earlier work.
 - The corner cover-card composition originates from the author's own private mod MoreGameplayDLCinfo and was integrated only after explicit permission from its original author; it is not unauthorised reproduction and contains none of that mod's core logic.
 - Audio tag parsing (ID3v2 / Vorbis Comment) is hand-written byte-level parsing, deliberately free of third-party tag libraries such as TagLib, so players never have to install an extra dependency.
 

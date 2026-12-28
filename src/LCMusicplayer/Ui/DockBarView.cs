@@ -407,7 +407,7 @@ internal sealed class DockBarView
         float titleHeight = DockDraw.U(26f);
         GUI.Label(new Rect(header.x, header.y, header.width * 0.6f, titleHeight), TitleText, assets.Title);
 
-        // 右上角：主题色下拉入口，胶囊上是「中文名 / 英文名」，点一下展开五套主题。
+        // 右上角：主题色下拉入口，胶囊上是「中文名 / 英文名」，点一下展开全部主题。
         DockDraw.Capsule(_chip, assets.Row);
         DockDraw.Fill(new Rect(_chip.x + DockDraw.U(2f), _chip.y + _chip.height - DockDraw.U(2f), _chip.width - DockDraw.U(4f), DockDraw.U(2f)), _theme.Accent);
         GUI.Label(
@@ -543,51 +543,48 @@ internal sealed class DockBarView
         float alpha = Mathf.Clamp01(1.15f - t * 0.42f);
         Texture2D texture = playing ? assets.RowPlaying : selected ? assets.RowSelected : assets.Row;
 
-        // 纹理自带颜色，用 GUI.color 统一调透明度，越远的条目越淡。
+        // 一行里所有元素共用同一个透明度：只改一次 GUI.color，比逐个把共享 GUIStyle 的
+        // textColor 写进去再写回来便宜得多，也不会把主题素材的样式改脏。
         Color previous = GUI.color;
         GUI.color = new Color(1f, 1f, 1f, alpha);
-        DockDraw.Capsule(row, texture);
-        GUI.color = previous;
 
-        // 左端：序号，选中项换成强调色当游标。
-        GUIStyle numberStyle = assets.Body;
-        Color numberColor = numberStyle.normal.textColor;
-        numberStyle.normal.textColor = DockDraw.WithAlpha(selected ? _theme.Accent : _theme.TextDim, alpha);
-        GUI.Label(
-            new Rect(row.x + DockDraw.U(14f), row.y, DockDraw.U(38f), row.height),
-            NumberText(index),
-            numberStyle);
-        numberStyle.normal.textColor = numberColor;
-
-        if (playing)
+        try
         {
-            float dot = DockDraw.U(6f);
-            DockDraw.Fill(
-                new Rect(row.x + DockDraw.U(52f), row.y + (row.height - dot) * 0.5f, dot, dot),
-                DockDraw.WithAlpha(_theme.Selected, alpha));
+            // 纹理自带颜色，外面这层 GUI.color 只负责让越远的条目越淡。
+            DockDraw.Capsule(row, texture);
+
+            // 左端：序号，选中项换成强调色当游标。
+            GUI.Label(
+                new Rect(row.x + DockDraw.U(14f), row.y, DockDraw.U(38f), row.height),
+                NumberText(index),
+                selected ? assets.RowIndexSelected : assets.RowIndex);
+
+            if (playing)
+            {
+                float dot = DockDraw.U(6f);
+                DockDraw.Fill(
+                    new Rect(row.x + DockDraw.U(52f), row.y + (row.height - dot) * 0.5f, dot, dot),
+                    _theme.Selected);
+            }
+
+            // 中间：歌名，越靠近中心字号越大。
+            GUIStyle nameStyle = t < 0.35f ? assets.RowNames[0] : t < 1.35f ? assets.RowNames[1] : assets.RowNames[2];
+            GUI.Label(
+                new Rect(row.x + DockDraw.U(58f), row.y, row.width - DockDraw.U(150f), row.height),
+                track.Name,
+                nameStyle);
+
+            // 右端：所属歌单。
+            GUI.Label(
+                new Rect(row.xMax - DockDraw.U(140f), row.y, DockDraw.U(124f), row.height),
+                track.Group,
+                assets.RowGroup);
         }
-
-        // 中间：歌名，越靠近中心字号越大。
-        GUIStyle nameStyle = t < 0.35f ? assets.RowNames[0] : t < 1.35f ? assets.RowNames[1] : assets.RowNames[2];
-        Color nameColor = nameStyle.normal.textColor;
-        nameStyle.normal.textColor = DockDraw.WithAlpha(nameColor, alpha);
-        GUI.Label(
-            new Rect(row.x + DockDraw.U(58f), row.y, row.width - DockDraw.U(150f), row.height),
-            track.Name,
-            nameStyle);
-        nameStyle.normal.textColor = nameColor;
-
-        // 右端：所属歌单。
-        GUIStyle groupStyle = assets.Hint;
-        Color groupColor = groupStyle.normal.textColor;
-        groupStyle.alignment = TextAnchor.MiddleRight;
-        groupStyle.normal.textColor = DockDraw.WithAlpha(_theme.TextMuted, alpha);
-        GUI.Label(
-            new Rect(row.xMax - DockDraw.U(140f), row.y, DockDraw.U(124f), row.height),
-            track.Group,
-            groupStyle);
-        groupStyle.normal.textColor = groupColor;
-        groupStyle.alignment = TextAnchor.MiddleCenter;
+        finally
+        {
+            // GUI.color 是全局状态，不还原会把后面的控件一起染透明。
+            GUI.color = previous;
+        }
     }
 
     /// <summary>主题的双语标签：中文名 / 英文原名。</summary>
@@ -603,7 +600,7 @@ internal sealed class DockBarView
 
     private Rect MenuRect(DockThemeAssets assets)
     {
-        // 宽度按最长的那条双语名字算，五套主题换着显示也不会被截断；算一次就缓存。
+        // 宽度按最长的那条双语名字算，任何主题换着显示也不会被截断；算一次就缓存。
         if (_menuWidth < 0f)
         {
             float width = DockDraw.U(150f);

@@ -23,6 +23,15 @@ public enum ThemeChoice
 
     [Description("黑曜石 / Obsidian")]
     Obsidian = 4,
+
+    [Description("深空黑 / Deep Dark")]
+    DeepDark = 5,
+
+    [Description("达尔库拉 / Darcula")]
+    Darcula = 6,
+
+    [Description("虚幻蓝 / Unreal")]
+    Unreal = 7,
 }
 
 /// <summary>一首放完之后怎么接下一首。同样交给 LethalConfig 下拉选择，游戏里也能用热键循环切换。</summary>
@@ -53,6 +62,9 @@ internal static class Choices
             ThemeChoice.Sakura => UiTheme.Sakura,
             ThemeChoice.Mint => UiTheme.Mint,
             ThemeChoice.Obsidian => UiTheme.Obsidian,
+            ThemeChoice.DeepDark => UiTheme.DeepDark,
+            ThemeChoice.Darcula => UiTheme.Darcula,
+            ThemeChoice.Unreal => UiTheme.Unreal,
             _ => UiTheme.Aurora
         };
     }
@@ -78,6 +90,21 @@ internal static class Choices
         if (string.Equals(theme.Id, "obsidian", StringComparison.Ordinal))
         {
             return ThemeChoice.Obsidian;
+        }
+
+        if (string.Equals(theme.Id, "deepdark", StringComparison.Ordinal))
+        {
+            return ThemeChoice.DeepDark;
+        }
+
+        if (string.Equals(theme.Id, "darcula", StringComparison.Ordinal))
+        {
+            return ThemeChoice.Darcula;
+        }
+
+        if (string.Equals(theme.Id, "unreal", StringComparison.Ordinal))
+        {
+            return ThemeChoice.Unreal;
         }
 
         return ThemeChoice.Aurora;
