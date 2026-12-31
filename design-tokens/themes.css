@@ -1,0 +1,441 @@
+/* LCMusicplayer Design Tokens — OKLCH 科学色阶 + WCAG 2.1 AA */
+/* 由 tools/theme_gen.py 生成；可直接用于说明页、官网或配套 Web 工具。 */
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.968 0.008 250);
+  --foreground: oklch(0.205 0.022 250);
+  --card: oklch(0.992 0.005 250);
+  --card-foreground: oklch(0.205 0.022 250);
+  --primary: oklch(0.525 0.175 250);
+  --primary-foreground: oklch(0.985 0.006 250);
+  --muted: oklch(0.930 0.024 250);
+  --muted-foreground: oklch(0.460 0.024 250);
+  --accent: oklch(0.895 0.045 250);
+  --accent-foreground: oklch(0.205 0.022 250);
+  --border: oklch(0.628 0.045 250);
+  --ring: oklch(0.525 0.175 250);
+}
+
+.dark {
+  --background: oklch(0.155 0.022 292);
+  --foreground: oklch(0.965 0.012 292);
+  --card: oklch(0.245 0.032 292);
+  --card-foreground: oklch(0.965 0.012 292);
+  --primary: oklch(0.740 0.175 292);
+  --primary-foreground: oklch(0.160 0.020 292);
+  --muted: oklch(0.215 0.028 292);
+  --muted-foreground: oklch(0.745 0.022 292);
+  --accent: oklch(0.375 0.055 292);
+  --accent-foreground: oklch(0.965 0.012 292);
+  --border: oklch(0.495 0.048 292);
+  --ring: oklch(0.740 0.175 292);
+}
+
+/* 夜曲紫 / Nocturne · dark · OKLCH h=292° */
+[data-theme="nocturne"] {
+  --background: #0C0A15;
+  --foreground: #F3F2FB;
+  --card: #211E2F;
+  --card-foreground: #F3F2FB;
+  --popover: #161422;
+  --primary: #AD98FF;
+  --primary-foreground: #0D0C15;
+  --secondary: #2E2A3F;
+  --muted: #423C5C;
+  --muted-foreground: #ACAABA;
+  --accent: #423C5C;
+  --accent-foreground: #F3F2FB;
+  --border: #625D7B;
+  --ring: #AD98FF;
+  --selected: #E499FB;
+  --success: #72D88B;
+  --warning: #F9B64F;
+  --info: #71BFFF;
+  --destructive: #FB756E;
+  --primary-50: #F5F3FF;
+  --primary-100: #E8E4FF;
+  --primary-200: #CEC5FF;
+  --primary-300: #B3A0FF;
+  --primary-400: #9779F3;
+  --primary-500: #7C5DD4;
+  --primary-600: #6644B9;
+  --primary-700: #512B9F;
+  --primary-800: #3D0A85;
+  --primary-900: #260E52;
+  --primary-950: #18003E;
+}
+
+/* 余烬橙 / Ember · dark · OKLCH h=42° */
+[data-theme="ember"] {
+  --background: #170B06;
+  --foreground: #FDF3EF;
+  --card: #311D16;
+  --card-foreground: #FDF3EF;
+  --popover: #24140D;
+  --primary: #FF8E61;
+  --primary-foreground: #150A07;
+  --secondary: #412A21;
+  --muted: #5D3A2C;
+  --muted-foreground: #BBAAA3;
+  --accent: #5D3A2C;
+  --accent-foreground: #FDF3EF;
+  --border: #7D5C4F;
+  --ring: #FF8E61;
+  --selected: #FFA5A2;
+  --success: #63D996;
+  --warning: #F2BA4C;
+  --info: #7EBCFF;
+  --destructive: #FA7762;
+  --primary-50: #FFF2ED;
+  --primary-100: #FFE0D5;
+  --primary-200: #FFBCA2;
+  --primary-300: #FF8E61;
+  --primary-400: #DE6D3D;
+  --primary-500: #BF511E;
+  --primary-600: #A13A00;
+  --primary-700: #7E2C00;
+  --primary-800: #5D1E00;
+  --primary-900: #3E1100;
+  --primary-950: #280800;
+}
+
+/* 电极绿 / Volt · dark · OKLCH h=132° */
+[data-theme="volt"] {
+  --background: #0A0E07;
+  --foreground: #F0F5ED;
+  --card: #1C2316;
+  --card-foreground: #F0F5ED;
+  --popover: #12180E;
+  --primary: #96DC50;
+  --primary-foreground: #0A0F06;
+  --secondary: #283121;
+  --muted: #364728;
+  --muted-foreground: #A7B0A1;
+  --accent: #364728;
+  --accent-foreground: #F0F5ED;
+  --border: #58684B;
+  --ring: #96DC50;
+  --selected: #38F6BF;
+  --success: #8ED475;
+  --warning: #FFB166;
+  --info: #58C5FA;
+  --destructive: #F97387;
+  --primary-50: #EAFCDC;
+  --primary-100: #DDEFCF;
+  --primary-200: #B5DC96;
+  --primary-300: #83C839;
+  --primary-400: #65A800;
+  --primary-500: #528900;
+  --primary-600: #426F00;
+  --primary-700: #325600;
+  --primary-800: #233E00;
+  --primary-900: #142800;
+  --primary-950: #0A1800;
+}
+
+/* 深海青 / Abyss · dark · OKLCH h=228° */
+[data-theme="abyss"] {
+  --background: #010D14;
+  --foreground: #ECF5FA;
+  --card: #0A232D;
+  --card-foreground: #ECF5FA;
+  --popover: #041820;
+  --primary: #35C1F4;
+  --primary-foreground: #050F14;
+  --secondary: #14313D;
+  --muted: #1B4557;
+  --muted-foreground: #9FAFB7;
+  --accent: #1B4557;
+  --accent-foreground: #ECF5FA;
+  --border: #436676;
+  --ring: #35C1F4;
+  --selected: #53D8D4;
+  --success: #89D479;
+  --warning: #FFB160;
+  --info: #5BC4FC;
+  --destructive: #FA7383;
+  --primary-50: #E9F8FF;
+  --primary-100: #D2EDFA;
+  --primary-200: #9AD8F4;
+  --primary-300: #35C1F4;
+  --primary-400: #00A0D0;
+  --primary-500: #0083AB;
+  --primary-600: #006A8B;
+  --primary-700: #00526C;
+  --primary-800: #003B4F;
+  --primary-900: #002634;
+  --primary-950: #001721;
+}
+
+/* 霜白 / Glacier · light · OKLCH h=250° */
+[data-theme="glacier"] {
+  --background: #F0F5FA;
+  --foreground: #0F1821;
+  --card: #FAFDFF;
+  --card-foreground: #0F1821;
+  --popover: #E6EDF4;
+  --primary: #006DBC;
+  --primary-foreground: #F7FAFE;
+  --secondary: #CDDEEF;
+  --muted: #CDE4FD;
+  --muted-foreground: #4E5965;
+  --accent: #CDE4FD;
+  --accent-foreground: #0F1821;
+  --border: #748BA3;
+  --ring: #006DBC;
+  --selected: #008899;
+  --success: #137738;
+  --warning: #995E00;
+  --info: #166EB9;
+  --destructive: #B82E30;
+  --primary-50: #EEF6FF;
+  --primary-100: #D7EAFF;
+  --primary-200: #A8D2FF;
+  --primary-300: #6EB6FF;
+  --primary-400: #2096F8;
+  --primary-500: #007AD1;
+  --primary-600: #0062AB;
+  --primary-700: #004C86;
+  --primary-800: #003763;
+  --primary-900: #002242;
+  --primary-950: #00142B;
+}
+
+/* 羊皮纸 / Parchment · light · OKLCH h=32° */
+[data-theme="parchment"] {
+  --background: #FEF1EF;
+  --foreground: #201311;
+  --card: #FFFBFB;
+  --card-foreground: #201311;
+  --popover: #F8E8E5;
+  --primary: #B04431;
+  --primary-foreground: #FEF9F8;
+  --secondary: #EFD5D0;
+  --muted: #FCD8D0;
+  --muted-foreground: #655350;
+  --accent: #FCD8D0;
+  --accent-foreground: #201311;
+  --border: #A27F78;
+  --ring: #B04431;
+  --selected: #B85766;
+  --success: #137738;
+  --warning: #995E00;
+  --info: #166EB9;
+  --destructive: #B82E30;
+  --primary-50: #FFF2EF;
+  --primary-100: #FFE0D9;
+  --primary-200: #FDBBAD;
+  --primary-300: #FF8C76;
+  --primary-400: #DC6C57;
+  --primary-500: #BD503D;
+  --primary-600: #A23725;
+  --primary-700: #881C0A;
+  --primary-800: #670C00;
+  --primary-900: #440600;
+  --primary-950: #2D0200;
+}
+
+/* 冰川 / GlacierCave · dark · OKLCH h=222° */
+[data-theme="glaciercave"] {
+  --background: #000C11;
+  --foreground: #EBF5F9;
+  --card: #01222B;
+  --card-foreground: #EBF5F9;
+  --popover: #00161E;
+  --primary: #2BD1FE;
+  --primary-foreground: #040F13;
+  --secondary: #08303B;
+  --muted: #164452;
+  --muted-foreground: #9EB0B6;
+  --accent: #164452;
+  --accent-foreground: #EBF5F9;
+  --border: #3F6572;
+  --ring: #2BD1FE;
+  --selected: #59E6E6;
+  --success: #80D680;
+  --warning: #FEB255;
+  --info: #63C2FE;
+  --destructive: #FB747B;
+  --primary-50: #E7F9FF;
+  --primary-100: #D0EEF9;
+  --primary-200: #95DAF2;
+  --primary-300: #04C4F0;
+  --primary-400: #00A2C7;
+  --primary-500: #0084A4;
+  --primary-600: #006B85;
+  --primary-700: #005368;
+  --primary-800: #003C4C;
+  --primary-900: #002631;
+  --primary-950: #00171F;
+}
+
+/* 地狱 / Inferno · dark · OKLCH h=24° */
+[data-theme="inferno"] {
+  --background: #100404;
+  --foreground: #FCF1EF;
+  --card: #2A1413;
+  --card-foreground: #FCF1EF;
+  --popover: #1D0B0A;
+  --primary: #FF958F;
+  --primary-foreground: #150A09;
+  --secondary: #3A201E;
+  --muted: #542F2D;
+  --muted-foreground: #BAA7A6;
+  --accent: #542F2D;
+  --accent-foreground: #FCF1EF;
+  --border: #74514E;
+  --ring: #FF958F;
+  --selected: #FFB294;
+  --success: #5DDA99;
+  --warning: #F0BB4B;
+  --info: #81BBFF;
+  --destructive: #FA785D;
+  --primary-50: #FFF2F0;
+  --primary-100: #FFDFDC;
+  --primary-200: #FFB9B4;
+  --primary-300: #FF8A84;
+  --primary-400: #EA5D5B;
+  --primary-500: #CA4041;
+  --primary-600: #AE222A;
+  --primary-700: #8F0017;
+  --primary-800: #6A000E;
+  --primary-900: #470006;
+  --primary-950: #2E0003;
+}
+
+/* 星海 / Astral · dark · OKLCH h=274° */
+[data-theme="astral"] {
+  --background: #050714;
+  --foreground: #F1F3FC;
+  --card: #15192E;
+  --card-foreground: #F1F3FC;
+  --popover: #0C0F21;
+  --primary: #B2C0FF;
+  --primary-foreground: #0B0D16;
+  --secondary: #21263E;
+  --muted: #323958;
+  --muted-foreground: #A8ACBB;
+  --accent: #323958;
+  --accent-foreground: #F1F3FC;
+  --border: #535A77;
+  --ring: #B2C0FF;
+  --selected: #61EBFA;
+  --success: #85D57C;
+  --warning: #FFB25A;
+  --info: #5FC3FD;
+  --destructive: #FA737F;
+  --primary-50: #F2F5FF;
+  --primary-100: #E0E7FF;
+  --primary-200: #BECBFF;
+  --primary-300: #99ABFF;
+  --primary-400: #788AE7;
+  --primary-500: #5F6EC9;
+  --primary-600: #4A56AE;
+  --primary-700: #363E94;
+  --primary-800: #23277B;
+  --primary-900: #161A4C;
+  --primary-950: #0A0A3B;
+}
+
+/* 幽林 / Verdant · dark · OKLCH h=148° */
+[data-theme="verdant"] {
+  --background: #020C04;
+  --foreground: #EDF5EE;
+  --card: #0F2112;
+  --card-foreground: #EDF5EE;
+  --popover: #071609;
+  --primary: #69D67E;
+  --primary-foreground: #071008;
+  --secondary: #1A2F1D;
+  --muted: #28452C;
+  --muted-foreground: #A3AFA4;
+  --accent: #28452C;
+  --accent-foreground: #EDF5EE;
+  --border: #4B654E;
+  --ring: #69D67E;
+  --selected: #EBC751;
+  --success: #7BD683;
+  --warning: #FDB353;
+  --info: #67C1FF;
+  --destructive: #FB7477;
+  --primary-50: #E4FDE6;
+  --primary-100: #D7F0D9;
+  --primary-200: #A7DEAE;
+  --primary-300: #5FCC74;
+  --primary-400: #3BAC56;
+  --primary-500: #108F3B;
+  --primary-600: #00752C;
+  --primary-700: #005B20;
+  --primary-800: #004215;
+  --primary-900: #002A0B;
+  --primary-950: #001A05;
+}
+
+/* 沙海 / Dunes · dark · OKLCH h=54° */
+[data-theme="dunes"] {
+  --background: #150802;
+  --foreground: #FAF1EC;
+  --card: #2E1B0D;
+  --card-foreground: #FAF1EC;
+  --popover: #211106;
+  --primary: #FFAF7A;
+  --primary-foreground: #140B06;
+  --secondary: #3E2718;
+  --muted: #573823;
+  --muted-foreground: #B8A9A0;
+  --accent: #573823;
+  --accent-foreground: #FAF1EC;
+  --border: #775A47;
+  --ring: #FFAF7A;
+  --selected: #FFC4B9;
+  --success: #68D992;
+  --warning: #F4B84D;
+  --info: #7ABDFF;
+  --destructive: #FB7666;
+  --primary-50: #FFF2EB;
+  --primary-100: #FEE2D0;
+  --primary-200: #FBBF99;
+  --primary-300: #FB9346;
+  --primary-400: #D9731E;
+  --primary-500: #B65B00;
+  --primary-600: #944900;
+  --primary-700: #743800;
+  --primary-800: #552700;
+  --primary-900: #381700;
+  --primary-950: #240D00;
+}
+
+/* 霓虹雨 / NeonRain · dark · OKLCH h=302° */
+[data-theme="neonrain"] {
+  --background: #0A0512;
+  --foreground: #F5F2FA;
+  --card: #1F162B;
+  --card-foreground: #F5F2FA;
+  --popover: #140C1F;
+  --primary: #D1B3FF;
+  --primary-foreground: #0F0B14;
+  --secondary: #2C223B;
+  --muted: #403453;
+  --muted-foreground: #AFA9B8;
+  --accent: #403453;
+  --accent-foreground: #F5F2FA;
+  --border: #605572;
+  --ring: #D1B3FF;
+  --selected: #00F4E3;
+  --success: #89D479;
+  --warning: #FFB160;
+  --info: #5BC4FC;
+  --destructive: #FA7383;
+  --primary-50: #F7F3FF;
+  --primary-100: #EDE2FF;
+  --primary-200: #D8C0FF;
+  --primary-300: #C399FF;
+  --primary-400: #A773EA;
+  --primary-500: #8C57CB;
+  --primary-600: #743EB1;
+  --primary-700: #5E2497;
+  --primary-800: #48007D;
+  --primary-900: #2D0A4D;
+  --primary-950: #1D0038;
+}

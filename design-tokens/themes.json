@@ -1,0 +1,4670 @@
+[
+  {
+    "id": "nocturne",
+    "nameEn": "Nocturne",
+    "nameZh": "夜曲紫",
+    "mode": "dark",
+    "ambient": "None",
+    "description": "深靛紫玻璃 + 薰衣草高光，Linear 式冷调暗夜，低彩度底衬让文字与焦点更干净",
+    "semantic": {
+      "hue": 292.0,
+      "accentHue": 318.0,
+      "backgroundLightness": 0.155,
+      "accentLightness": 0.74
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#0C0A15",
+        "alpha": 1.0,
+        "css": "rgba(12, 10, 21, 1.00)"
+      },
+      "Panel": {
+        "hex": "#161422",
+        "alpha": 1.0,
+        "css": "rgba(22, 20, 34, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#211E2F",
+        "alpha": 1.0,
+        "css": "rgba(33, 30, 47, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#625D7B",
+        "alpha": 0.82,
+        "css": "rgba(98, 93, 123, 0.82)"
+      },
+      "CardInner": {
+        "hex": "#07060E",
+        "alpha": 1.0,
+        "css": "rgba(7, 6, 14, 1.00)"
+      },
+      "Button": {
+        "hex": "#2E2A3F",
+        "alpha": 1.0,
+        "css": "rgba(46, 42, 63, 1.00)"
+      },
+      "Active": {
+        "hex": "#423C5C",
+        "alpha": 1.0,
+        "css": "rgba(66, 60, 92, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#191820",
+        "alpha": 0.88,
+        "css": "rgba(25, 24, 32, 0.88)"
+      },
+      "TextBright": {
+        "hex": "#F3F2FB",
+        "alpha": 1.0,
+        "css": "rgba(243, 242, 251, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#D7D6E1",
+        "alpha": 1.0,
+        "css": "rgba(215, 214, 225, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#ACAABA",
+        "alpha": 1.0,
+        "css": "rgba(172, 170, 186, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#898796",
+        "alpha": 1.0,
+        "css": "rgba(137, 135, 150, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#EFE6F2",
+        "alpha": 1.0,
+        "css": "rgba(239, 230, 242, 1.00)"
+      },
+      "Accent": {
+        "hex": "#AD98FF",
+        "alpha": 1.0,
+        "css": "rgba(173, 152, 255, 1.00)"
+      },
+      "Selected": {
+        "hex": "#E499FB",
+        "alpha": 1.0,
+        "css": "rgba(228, 153, 251, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#0D0C15",
+        "alpha": 1.0,
+        "css": "rgba(13, 12, 21, 1.00)"
+      },
+      "Good": {
+        "hex": "#72D88B",
+        "alpha": 1.0,
+        "css": "rgba(114, 216, 139, 1.00)"
+      },
+      "Warn": {
+        "hex": "#F9B64F",
+        "alpha": 1.0,
+        "css": "rgba(249, 182, 79, 1.00)"
+      },
+      "Info": {
+        "hex": "#71BFFF",
+        "alpha": 1.0,
+        "css": "rgba(113, 191, 255, 1.00)"
+      },
+      "Danger": {
+        "hex": "#FB756E",
+        "alpha": 1.0,
+        "css": "rgba(251, 117, 110, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#001F36",
+        "alpha": 0.8,
+        "css": "rgba(0, 31, 54, 0.80)"
+      },
+      "ChipGoodFill": {
+        "hex": "#00250B",
+        "alpha": 0.8,
+        "css": "rgba(0, 37, 11, 0.80)"
+      },
+      "ChipWarnFill": {
+        "hex": "#2A1900",
+        "alpha": 0.8,
+        "css": "rgba(42, 25, 0, 0.80)"
+      },
+      "ChipDangerFill": {
+        "hex": "#370B0B",
+        "alpha": 0.8,
+        "css": "rgba(55, 11, 11, 0.80)"
+      },
+      "ChipInfoText": {
+        "hex": "#DBEEFF",
+        "alpha": 1.0,
+        "css": "rgba(219, 238, 255, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#BEFECA",
+        "alpha": 1.0,
+        "css": "rgba(190, 254, 202, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#FFE7C8",
+        "alpha": 1.0,
+        "css": "rgba(255, 231, 200, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#FFE4E1",
+        "alpha": 1.0,
+        "css": "rgba(255, 228, 225, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#19132D",
+        "alpha": 1.0,
+        "css": "rgba(25, 19, 45, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#0F0E15",
+        "alpha": 0.72,
+        "css": "rgba(15, 14, 21, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#C075D7",
+        "alpha": 1.0,
+        "css": "rgba(192, 117, 215, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#12101B",
+        "alpha": 1.0,
+        "css": "rgba(18, 16, 27, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#A968BC",
+        "alpha": 1.0,
+        "css": "rgba(169, 104, 188, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#E6E5EE",
+        "alpha": 1.0,
+        "css": "rgba(230, 229, 238, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#171522",
+        "alpha": 1.0,
+        "css": "rgba(23, 21, 34, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#6C477D",
+        "alpha": 1.0,
+        "css": "rgba(108, 71, 125, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#15131E",
+        "alpha": 0.86,
+        "css": "rgba(21, 19, 30, 0.86)"
+      },
+      "WheelChipBorder": {
+        "hex": "#575271",
+        "alpha": 0.9,
+        "css": "rgba(87, 82, 113, 0.90)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#A968BC",
+        "alpha": 0.94,
+        "css": "rgba(169, 104, 188, 0.94)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#DEA5F0",
+        "alpha": 1.0,
+        "css": "rgba(222, 165, 240, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#BE78D4",
+        "alpha": 0.2,
+        "css": "rgba(190, 120, 212, 0.20)"
+      },
+      "Dim": {
+        "hex": "#030307",
+        "alpha": 0.66,
+        "css": "rgba(3, 3, 7, 0.66)"
+      },
+      "LyricFillStart": {
+        "hex": "#CE81E5",
+        "alpha": 1.0,
+        "css": "rgba(206, 129, 229, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#F0C0FF",
+        "alpha": 1.0,
+        "css": "rgba(240, 192, 255, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#EEC7FA",
+        "alpha": 0.95,
+        "css": "rgba(238, 199, 250, 0.95)"
+      },
+      "NoteDisc": {
+        "hex": "#2A2738",
+        "alpha": 1.0,
+        "css": "rgba(42, 39, 56, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#E3E1EC",
+        "alpha": 1.0,
+        "css": "rgba(227, 225, 236, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.62,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 14.64,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 11.3,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 7.13,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 4.62,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 11.63,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 9.31,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 5.36,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 8.06,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 16.34,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 7.96,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 9.22,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 9.16,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 8.21,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 6.1,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 14.41,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 15.28,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 14.68,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 15.74,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 14.4,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 15.14,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 14.64,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 15.07,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ember",
+    "nameEn": "Ember",
+    "nameZh": "余烬橙",
+    "mode": "dark",
+    "ambient": "None",
+    "description": "暖炭黑底 + 琥珀余烬，工业复古与暖炉氛围，适合长时间挂机听歌",
+    "semantic": {
+      "hue": 42.0,
+      "accentHue": 22.0,
+      "backgroundLightness": 0.165,
+      "accentLightness": 0.76
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#170B06",
+        "alpha": 1.0,
+        "css": "rgba(23, 11, 6, 1.00)"
+      },
+      "Panel": {
+        "hex": "#24140D",
+        "alpha": 1.0,
+        "css": "rgba(36, 20, 13, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#311D16",
+        "alpha": 1.0,
+        "css": "rgba(49, 29, 22, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#7D5C4F",
+        "alpha": 0.82,
+        "css": "rgba(125, 92, 79, 0.82)"
+      },
+      "CardInner": {
+        "hex": "#100704",
+        "alpha": 1.0,
+        "css": "rgba(16, 7, 4, 1.00)"
+      },
+      "Button": {
+        "hex": "#412A21",
+        "alpha": 1.0,
+        "css": "rgba(65, 42, 33, 1.00)"
+      },
+      "Active": {
+        "hex": "#5D3A2C",
+        "alpha": 1.0,
+        "css": "rgba(93, 58, 44, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#231916",
+        "alpha": 0.88,
+        "css": "rgba(35, 25, 22, 0.88)"
+      },
+      "TextBright": {
+        "hex": "#FDF3EF",
+        "alpha": 1.0,
+        "css": "rgba(253, 243, 239, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#E3D6D1",
+        "alpha": 1.0,
+        "css": "rgba(227, 214, 209, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#BBAAA3",
+        "alpha": 1.0,
+        "css": "rgba(187, 170, 163, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#978780",
+        "alpha": 1.0,
+        "css": "rgba(151, 135, 128, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#F8E6E5",
+        "alpha": 1.0,
+        "css": "rgba(248, 230, 229, 1.00)"
+      },
+      "Accent": {
+        "hex": "#FF8E61",
+        "alpha": 1.0,
+        "css": "rgba(255, 142, 97, 1.00)"
+      },
+      "Selected": {
+        "hex": "#FFA5A2",
+        "alpha": 1.0,
+        "css": "rgba(255, 165, 162, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#150A07",
+        "alpha": 1.0,
+        "css": "rgba(21, 10, 7, 1.00)"
+      },
+      "Good": {
+        "hex": "#63D996",
+        "alpha": 1.0,
+        "css": "rgba(99, 217, 150, 1.00)"
+      },
+      "Warn": {
+        "hex": "#F2BA4C",
+        "alpha": 1.0,
+        "css": "rgba(242, 186, 76, 1.00)"
+      },
+      "Info": {
+        "hex": "#7EBCFF",
+        "alpha": 1.0,
+        "css": "rgba(126, 188, 255, 1.00)"
+      },
+      "Danger": {
+        "hex": "#FA7762",
+        "alpha": 1.0,
+        "css": "rgba(250, 119, 98, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#00203F",
+        "alpha": 0.8,
+        "css": "rgba(0, 32, 63, 0.80)"
+      },
+      "ChipGoodFill": {
+        "hex": "#002713",
+        "alpha": 0.8,
+        "css": "rgba(0, 39, 19, 0.80)"
+      },
+      "ChipWarnFill": {
+        "hex": "#2B1C00",
+        "alpha": 0.8,
+        "css": "rgba(43, 28, 0, 0.80)"
+      },
+      "ChipDangerFill": {
+        "hex": "#3A0F08",
+        "alpha": 0.8,
+        "css": "rgba(58, 15, 8, 0.80)"
+      },
+      "ChipInfoText": {
+        "hex": "#DDEDFF",
+        "alpha": 1.0,
+        "css": "rgba(221, 237, 255, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#B7FFD1",
+        "alpha": 1.0,
+        "css": "rgba(183, 255, 209, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#FFE8C1",
+        "alpha": 1.0,
+        "css": "rgba(255, 232, 193, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#FFE4DF",
+        "alpha": 1.0,
+        "css": "rgba(255, 228, 223, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#2D1106",
+        "alpha": 1.0,
+        "css": "rgba(45, 17, 6, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#17100D",
+        "alpha": 0.72,
+        "css": "rgba(23, 16, 13, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#EA6A6A",
+        "alpha": 1.0,
+        "css": "rgba(234, 106, 106, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#1D100B",
+        "alpha": 1.0,
+        "css": "rgba(29, 16, 11, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#CD5F5F",
+        "alpha": 1.0,
+        "css": "rgba(205, 95, 95, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#EFE5E2",
+        "alpha": 1.0,
+        "css": "rgba(239, 229, 226, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#241510",
+        "alpha": 1.0,
+        "css": "rgba(36, 21, 16, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#87413E",
+        "alpha": 1.0,
+        "css": "rgba(135, 65, 62, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#21140E",
+        "alpha": 0.86,
+        "css": "rgba(33, 20, 14, 0.86)"
+      },
+      "WheelChipBorder": {
+        "hex": "#725043",
+        "alpha": 0.9,
+        "css": "rgba(114, 80, 67, 0.90)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#CD5F5F",
+        "alpha": 0.94,
+        "css": "rgba(205, 95, 95, 0.94)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#FFA09C",
+        "alpha": 1.0,
+        "css": "rgba(255, 160, 156, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#E66E6D",
+        "alpha": 0.2,
+        "css": "rgba(230, 110, 109, 0.20)"
+      },
+      "Dim": {
+        "hex": "#090301",
+        "alpha": 0.66,
+        "css": "rgba(9, 3, 1, 0.66)"
+      },
+      "LyricFillStart": {
+        "hex": "#F97676",
+        "alpha": 1.0,
+        "css": "rgba(249, 118, 118, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#FFC3C0",
+        "alpha": 1.0,
+        "css": "rgba(255, 195, 192, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#FFC8C5",
+        "alpha": 0.95,
+        "css": "rgba(255, 200, 197, 0.95)"
+      },
+      "NoteDisc": {
+        "hex": "#3A2821",
+        "alpha": 1.0,
+        "css": "rgba(58, 40, 33, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#EEE2DD",
+        "alpha": 1.0,
+        "css": "rgba(238, 226, 221, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.62,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 14.6,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 11.23,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 7.13,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 4.62,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 11.44,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 9.22,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 5.53,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 8.62,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 16.3,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 7.95,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 9.03,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 9.03,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 7.99,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 5.98,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 14.15,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 14.93,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 14.5,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 15.44,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 14.08,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 14.87,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 14.1,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 14.75,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "volt",
+    "nameEn": "Volt",
+    "nameZh": "电极绿",
+    "mode": "dark",
+    "ambient": "None",
+    "description": "石墨黑底 + 荧光青柠，高辨识度赛博仪表盘，选中态一眼可见",
+    "semantic": {
+      "hue": 132.0,
+      "accentHue": 168.0,
+      "backgroundLightness": 0.155,
+      "accentLightness": 0.82
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#0A0E07",
+        "alpha": 1.0,
+        "css": "rgba(10, 14, 7, 1.00)"
+      },
+      "Panel": {
+        "hex": "#12180E",
+        "alpha": 1.0,
+        "css": "rgba(18, 24, 14, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#1C2316",
+        "alpha": 1.0,
+        "css": "rgba(28, 35, 22, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#58684B",
+        "alpha": 0.82,
+        "css": "rgba(88, 104, 75, 0.82)"
+      },
+      "CardInner": {
+        "hex": "#060804",
+        "alpha": 1.0,
+        "css": "rgba(6, 8, 4, 1.00)"
+      },
+      "Button": {
+        "hex": "#283121",
+        "alpha": 1.0,
+        "css": "rgba(40, 49, 33, 1.00)"
+      },
+      "Active": {
+        "hex": "#364728",
+        "alpha": 1.0,
+        "css": "rgba(54, 71, 40, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#181B15",
+        "alpha": 0.88,
+        "css": "rgba(24, 27, 21, 0.88)"
+      },
+      "TextBright": {
+        "hex": "#F0F5ED",
+        "alpha": 1.0,
+        "css": "rgba(240, 245, 237, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#D4DACF",
+        "alpha": 1.0,
+        "css": "rgba(212, 218, 207, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#A7B0A1",
+        "alpha": 1.0,
+        "css": "rgba(167, 176, 161, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#848C7F",
+        "alpha": 1.0,
+        "css": "rgba(132, 140, 127, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#DEEEE7",
+        "alpha": 1.0,
+        "css": "rgba(222, 238, 231, 1.00)"
+      },
+      "Accent": {
+        "hex": "#96DC50",
+        "alpha": 1.0,
+        "css": "rgba(150, 220, 80, 1.00)"
+      },
+      "Selected": {
+        "hex": "#38F6BF",
+        "alpha": 1.0,
+        "css": "rgba(56, 246, 191, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#0A0F06",
+        "alpha": 1.0,
+        "css": "rgba(10, 15, 6, 1.00)"
+      },
+      "Good": {
+        "hex": "#8ED475",
+        "alpha": 1.0,
+        "css": "rgba(142, 212, 117, 1.00)"
+      },
+      "Warn": {
+        "hex": "#FFB166",
+        "alpha": 1.0,
+        "css": "rgba(255, 177, 102, 1.00)"
+      },
+      "Info": {
+        "hex": "#58C5FA",
+        "alpha": 1.0,
+        "css": "rgba(88, 197, 250, 1.00)"
+      },
+      "Danger": {
+        "hex": "#F97387",
+        "alpha": 1.0,
+        "css": "rgba(249, 115, 135, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#00202F",
+        "alpha": 0.8,
+        "css": "rgba(0, 32, 47, 0.80)"
+      },
+      "ChipGoodFill": {
+        "hex": "#092400",
+        "alpha": 0.8,
+        "css": "rgba(9, 36, 0, 0.80)"
+      },
+      "ChipWarnFill": {
+        "hex": "#2E1600",
+        "alpha": 0.8,
+        "css": "rgba(46, 22, 0, 0.80)"
+      },
+      "ChipDangerFill": {
+        "hex": "#370B13",
+        "alpha": 0.8,
+        "css": "rgba(55, 11, 19, 0.80)"
+      },
+      "ChipInfoText": {
+        "hex": "#D5F0FF",
+        "alpha": 1.0,
+        "css": "rgba(213, 240, 255, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#CCFBBD",
+        "alpha": 1.0,
+        "css": "rgba(204, 251, 189, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#FFE6D1",
+        "alpha": 1.0,
+        "css": "rgba(255, 230, 209, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#FFE3E5",
+        "alpha": 1.0,
+        "css": "rgba(255, 227, 229, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#0F1D03",
+        "alpha": 1.0,
+        "css": "rgba(15, 29, 3, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#0E100C",
+        "alpha": 0.72,
+        "css": "rgba(14, 16, 12, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#00B388",
+        "alpha": 1.0,
+        "css": "rgba(0, 179, 136, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#0F130C",
+        "alpha": 1.0,
+        "css": "rgba(15, 19, 12, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#009E77",
+        "alpha": 1.0,
+        "css": "rgba(0, 158, 119, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#E3E8E0",
+        "alpha": 1.0,
+        "css": "rgba(227, 232, 224, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#131A0D",
+        "alpha": 1.0,
+        "css": "rgba(19, 26, 13, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#0D674B",
+        "alpha": 1.0,
+        "css": "rgba(13, 103, 75, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#12160F",
+        "alpha": 0.86,
+        "css": "rgba(18, 22, 15, 0.86)"
+      },
+      "WheelChipBorder": {
+        "hex": "#4C5D40",
+        "alpha": 0.9,
+        "css": "rgba(76, 93, 64, 0.90)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#009E77",
+        "alpha": 0.94,
+        "css": "rgba(0, 158, 119, 0.94)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#64D6AF",
+        "alpha": 1.0,
+        "css": "rgba(100, 214, 175, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#00B388",
+        "alpha": 0.2,
+        "css": "rgba(0, 179, 136, 0.20)"
+      },
+      "Dim": {
+        "hex": "#020402",
+        "alpha": 0.66,
+        "css": "rgba(2, 4, 2, 0.66)"
+      },
+      "LyricFillStart": {
+        "hex": "#00C193",
+        "alpha": 1.0,
+        "css": "rgba(0, 193, 147, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#8FEAC8",
+        "alpha": 1.0,
+        "css": "rgba(143, 234, 200, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#A3E9CD",
+        "alpha": 0.95,
+        "css": "rgba(163, 233, 205, 0.95)"
+      },
+      "NoteDisc": {
+        "hex": "#252D1E",
+        "alpha": 1.0,
+        "css": "rgba(37, 45, 30, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#DFE5DB",
+        "alpha": 1.0,
+        "css": "rgba(223, 229, 219, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.64,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 14.59,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 11.32,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 7.2,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 4.64,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 11.4,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 9.31,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 7.59,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 11.67,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 16.33,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 8.06,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 9.09,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 9.02,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 8.28,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 6.02,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 14.52,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 15.26,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 14.55,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 15.57,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 14.5,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 15.04,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 14.51,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 14.94,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "abyss",
+    "nameEn": "Abyss",
+    "nameZh": "深海青",
+    "mode": "dark",
+    "ambient": "None",
+    "description": "深海蓝绿 + 生物荧光青，低饱和冷色底，幽闭氛围与 Lethal Company 很搭",
+    "semantic": {
+      "hue": 228.0,
+      "accentHue": 192.0,
+      "backgroundLightness": 0.15,
+      "accentLightness": 0.76
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#010D14",
+        "alpha": 1.0,
+        "css": "rgba(1, 13, 20, 1.00)"
+      },
+      "Panel": {
+        "hex": "#041820",
+        "alpha": 1.0,
+        "css": "rgba(4, 24, 32, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#0A232D",
+        "alpha": 1.0,
+        "css": "rgba(10, 35, 45, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#436676",
+        "alpha": 0.82,
+        "css": "rgba(67, 102, 118, 0.82)"
+      },
+      "CardInner": {
+        "hex": "#01080D",
+        "alpha": 1.0,
+        "css": "rgba(1, 8, 13, 1.00)"
+      },
+      "Button": {
+        "hex": "#14313D",
+        "alpha": 1.0,
+        "css": "rgba(20, 49, 61, 1.00)"
+      },
+      "Active": {
+        "hex": "#1B4557",
+        "alpha": 1.0,
+        "css": "rgba(27, 69, 87, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#0F1A1F",
+        "alpha": 0.88,
+        "css": "rgba(15, 26, 31, 0.88)"
+      },
+      "TextBright": {
+        "hex": "#ECF5FA",
+        "alpha": 1.0,
+        "css": "rgba(236, 245, 250, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#CDDAE0",
+        "alpha": 1.0,
+        "css": "rgba(205, 218, 224, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#9FAFB7",
+        "alpha": 1.0,
+        "css": "rgba(159, 175, 183, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#7C8C94",
+        "alpha": 1.0,
+        "css": "rgba(124, 140, 148, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#DBEEED",
+        "alpha": 1.0,
+        "css": "rgba(219, 238, 237, 1.00)"
+      },
+      "Accent": {
+        "hex": "#35C1F4",
+        "alpha": 1.0,
+        "css": "rgba(53, 193, 244, 1.00)"
+      },
+      "Selected": {
+        "hex": "#53D8D4",
+        "alpha": 1.0,
+        "css": "rgba(83, 216, 212, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#050F14",
+        "alpha": 1.0,
+        "css": "rgba(5, 15, 20, 1.00)"
+      },
+      "Good": {
+        "hex": "#89D479",
+        "alpha": 1.0,
+        "css": "rgba(137, 212, 121, 1.00)"
+      },
+      "Warn": {
+        "hex": "#FFB160",
+        "alpha": 1.0,
+        "css": "rgba(255, 177, 96, 1.00)"
+      },
+      "Info": {
+        "hex": "#5BC4FC",
+        "alpha": 1.0,
+        "css": "rgba(91, 196, 252, 1.00)"
+      },
+      "Danger": {
+        "hex": "#FA7383",
+        "alpha": 1.0,
+        "css": "rgba(250, 115, 131, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#001F2F",
+        "alpha": 0.8,
+        "css": "rgba(0, 31, 47, 0.80)"
+      },
+      "ChipGoodFill": {
+        "hex": "#062301",
+        "alpha": 0.8,
+        "css": "rgba(6, 35, 1, 0.80)"
+      },
+      "ChipWarnFill": {
+        "hex": "#2B1600",
+        "alpha": 0.8,
+        "css": "rgba(43, 22, 0, 0.80)"
+      },
+      "ChipDangerFill": {
+        "hex": "#350911",
+        "alpha": 0.8,
+        "css": "rgba(53, 9, 17, 0.80)"
+      },
+      "ChipInfoText": {
+        "hex": "#D6EFFF",
+        "alpha": 1.0,
+        "css": "rgba(214, 239, 255, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#CAFCBF",
+        "alpha": 1.0,
+        "css": "rgba(202, 252, 191, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#FFE6D0",
+        "alpha": 1.0,
+        "css": "rgba(255, 230, 208, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#FFE3E5",
+        "alpha": 1.0,
+        "css": "rgba(255, 227, 229, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#001A25",
+        "alpha": 1.0,
+        "css": "rgba(0, 26, 37, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#071014",
+        "alpha": 0.72,
+        "css": "rgba(7, 16, 20, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#00AFAB",
+        "alpha": 1.0,
+        "css": "rgba(0, 175, 171, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#041319",
+        "alpha": 1.0,
+        "css": "rgba(4, 19, 25, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#009A97",
+        "alpha": 1.0,
+        "css": "rgba(0, 154, 151, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#DEE8ED",
+        "alpha": 1.0,
+        "css": "rgba(222, 232, 237, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#08181F",
+        "alpha": 1.0,
+        "css": "rgba(8, 24, 31, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#046467",
+        "alpha": 1.0,
+        "css": "rgba(4, 100, 103, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#06161D",
+        "alpha": 0.86,
+        "css": "rgba(6, 22, 29, 0.86)"
+      },
+      "WheelChipBorder": {
+        "hex": "#365B6B",
+        "alpha": 0.9,
+        "css": "rgba(54, 91, 107, 0.90)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#009A97",
+        "alpha": 0.94,
+        "css": "rgba(0, 154, 151, 0.94)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#46D6D1",
+        "alpha": 1.0,
+        "css": "rgba(70, 214, 209, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#00AFAB",
+        "alpha": 0.2,
+        "css": "rgba(0, 175, 171, 0.20)"
+      },
+      "Dim": {
+        "hex": "#000306",
+        "alpha": 0.66,
+        "css": "rgba(0, 3, 6, 0.66)"
+      },
+      "LyricFillStart": {
+        "hex": "#00BDB8",
+        "alpha": 1.0,
+        "css": "rgba(0, 189, 184, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#7EE9E5",
+        "alpha": 1.0,
+        "css": "rgba(126, 233, 229, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#97E9E5",
+        "alpha": 0.95,
+        "css": "rgba(151, 233, 229, 0.95)"
+      },
+      "NoteDisc": {
+        "hex": "#182C35",
+        "alpha": 1.0,
+        "css": "rgba(24, 44, 53, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#D9E5EB",
+        "alpha": 1.0,
+        "css": "rgba(217, 229, 235, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.67,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 14.72,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 11.39,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 7.19,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 4.67,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 11.6,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 9.45,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 6.15,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 9.3,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 16.43,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 8.03,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 9.11,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 9.07,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 8.32,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 6.08,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 14.43,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 15.26,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 14.81,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 15.72,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 14.7,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 15.11,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 14.91,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 15.02,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "glacier",
+    "nameEn": "Glacier",
+    "nameZh": "霜白",
+    "mode": "light",
+    "ambient": "None",
+    "description": "冷白霜面 + 钴蓝，首套浅色主题，雾面浮层与深色文字，白天/高亮场景不刺眼",
+    "semantic": {
+      "hue": 250.0,
+      "accentHue": 210.0,
+      "backgroundLightness": 0.968,
+      "accentLightness": 0.525
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#F0F5FA",
+        "alpha": 1.0,
+        "css": "rgba(240, 245, 250, 1.00)"
+      },
+      "Panel": {
+        "hex": "#E6EDF4",
+        "alpha": 1.0,
+        "css": "rgba(230, 237, 244, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#FAFDFF",
+        "alpha": 1.0,
+        "css": "rgba(250, 253, 255, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#748BA3",
+        "alpha": 0.7,
+        "css": "rgba(116, 139, 163, 0.70)"
+      },
+      "CardInner": {
+        "hex": "#DCE3EB",
+        "alpha": 1.0,
+        "css": "rgba(220, 227, 235, 1.00)"
+      },
+      "Button": {
+        "hex": "#CDDEEF",
+        "alpha": 1.0,
+        "css": "rgba(205, 222, 239, 1.00)"
+      },
+      "Active": {
+        "hex": "#CDE4FD",
+        "alpha": 1.0,
+        "css": "rgba(205, 228, 253, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#D1DBE6",
+        "alpha": 0.86,
+        "css": "rgba(209, 219, 230, 0.86)"
+      },
+      "TextBright": {
+        "hex": "#0F1821",
+        "alpha": 1.0,
+        "css": "rgba(15, 24, 33, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#2D3640",
+        "alpha": 1.0,
+        "css": "rgba(45, 54, 64, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#4E5965",
+        "alpha": 1.0,
+        "css": "rgba(78, 89, 101, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#616C77",
+        "alpha": 1.0,
+        "css": "rgba(97, 108, 119, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#05223C",
+        "alpha": 1.0,
+        "css": "rgba(5, 34, 60, 1.00)"
+      },
+      "Accent": {
+        "hex": "#006DBC",
+        "alpha": 1.0,
+        "css": "rgba(0, 109, 188, 1.00)"
+      },
+      "Selected": {
+        "hex": "#008899",
+        "alpha": 1.0,
+        "css": "rgba(0, 136, 153, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#F7FAFE",
+        "alpha": 1.0,
+        "css": "rgba(247, 250, 254, 1.00)"
+      },
+      "Good": {
+        "hex": "#137738",
+        "alpha": 1.0,
+        "css": "rgba(19, 119, 56, 1.00)"
+      },
+      "Warn": {
+        "hex": "#995E00",
+        "alpha": 1.0,
+        "css": "rgba(153, 94, 0, 1.00)"
+      },
+      "Info": {
+        "hex": "#166EB9",
+        "alpha": 1.0,
+        "css": "rgba(22, 110, 185, 1.00)"
+      },
+      "Danger": {
+        "hex": "#B82E30",
+        "alpha": 1.0,
+        "css": "rgba(184, 46, 48, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#CBE7FF",
+        "alpha": 0.92,
+        "css": "rgba(203, 231, 255, 0.92)"
+      },
+      "ChipGoodFill": {
+        "hex": "#C3F1CB",
+        "alpha": 0.92,
+        "css": "rgba(195, 241, 203, 0.92)"
+      },
+      "ChipWarnFill": {
+        "hex": "#FFDDAF",
+        "alpha": 0.92,
+        "css": "rgba(255, 221, 175, 0.92)"
+      },
+      "ChipDangerFill": {
+        "hex": "#FFD8D4",
+        "alpha": 0.92,
+        "css": "rgba(255, 216, 212, 0.92)"
+      },
+      "ChipInfoText": {
+        "hex": "#004069",
+        "alpha": 1.0,
+        "css": "rgba(0, 64, 105, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#064A20",
+        "alpha": 1.0,
+        "css": "rgba(6, 74, 32, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#543600",
+        "alpha": 1.0,
+        "css": "rgba(84, 54, 0, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#662522",
+        "alpha": 1.0,
+        "css": "rgba(102, 37, 34, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#CDE0F6",
+        "alpha": 1.0,
+        "css": "rgba(205, 224, 246, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#ECF1F5",
+        "alpha": 0.72,
+        "css": "rgba(236, 241, 245, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#0090A2",
+        "alpha": 1.0,
+        "css": "rgba(0, 144, 162, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#E0EBF7",
+        "alpha": 1.0,
+        "css": "rgba(224, 235, 247, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#008394",
+        "alpha": 1.0,
+        "css": "rgba(0, 131, 148, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#182029",
+        "alpha": 1.0,
+        "css": "rgba(24, 32, 41, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#DCEAF8",
+        "alpha": 1.0,
+        "css": "rgba(220, 234, 248, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#AFDEE6",
+        "alpha": 1.0,
+        "css": "rgba(175, 222, 230, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#E4EEF9",
+        "alpha": 0.9,
+        "css": "rgba(228, 238, 249, 0.90)"
+      },
+      "WheelChipBorder": {
+        "hex": "#8DA8C3",
+        "alpha": 0.85,
+        "css": "rgba(141, 168, 195, 0.85)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#008394",
+        "alpha": 0.96,
+        "css": "rgba(0, 131, 148, 0.96)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#006A77",
+        "alpha": 1.0,
+        "css": "rgba(0, 106, 119, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#008A9B",
+        "alpha": 0.18,
+        "css": "rgba(0, 138, 155, 0.18)"
+      },
+      "Dim": {
+        "hex": "#F1F6FA",
+        "alpha": 0.55,
+        "css": "rgba(241, 246, 250, 0.55)"
+      },
+      "LyricFillStart": {
+        "hex": "#007785",
+        "alpha": 1.0,
+        "css": "rgba(0, 119, 133, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#39B7CB",
+        "alpha": 1.0,
+        "css": "rgba(57, 183, 203, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#71BFCD",
+        "alpha": 0.9,
+        "css": "rgba(113, 191, 205, 0.90)"
+      },
+      "NoteDisc": {
+        "hex": "#CEDBE9",
+        "alpha": 1.0,
+        "css": "rgba(206, 219, 233, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#1E3A56",
+        "alpha": 1.0,
+        "css": "rgba(30, 58, 86, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.59,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 17.53,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 12.0,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 6.99,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 5.25,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 15.33,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 10.8,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 4.59,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 5.13,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 15.16,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 6.05,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 5.52,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 5.2,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 5.19,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 5.92,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 8.49,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 9.18,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 8.4,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 8.86,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 8.55,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 9.34,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 8.74,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 9.6,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "parchment",
+    "nameEn": "Parchment",
+    "nameZh": "羊皮纸",
+    "mode": "light",
+    "ambient": "None",
+    "description": "暖象牙纸面 + 赤陶赭红，第二套浅色主题，复古书页质感，与经典金形成明暗对照",
+    "semantic": {
+      "hue": 32.0,
+      "accentHue": 12.0,
+      "backgroundLightness": 0.968,
+      "accentLightness": 0.53
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#FEF1EF",
+        "alpha": 1.0,
+        "css": "rgba(254, 241, 239, 1.00)"
+      },
+      "Panel": {
+        "hex": "#F8E8E5",
+        "alpha": 1.0,
+        "css": "rgba(248, 232, 229, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#FFFBFB",
+        "alpha": 1.0,
+        "css": "rgba(255, 251, 251, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#A27F78",
+        "alpha": 0.7,
+        "css": "rgba(162, 127, 120, 0.70)"
+      },
+      "CardInner": {
+        "hex": "#EFDEDA",
+        "alpha": 1.0,
+        "css": "rgba(239, 222, 218, 1.00)"
+      },
+      "Button": {
+        "hex": "#EFD5D0",
+        "alpha": 1.0,
+        "css": "rgba(239, 213, 208, 1.00)"
+      },
+      "Active": {
+        "hex": "#FCD8D0",
+        "alpha": 1.0,
+        "css": "rgba(252, 216, 208, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#E6D6D3",
+        "alpha": 0.86,
+        "css": "rgba(230, 214, 211, 0.86)"
+      },
+      "TextBright": {
+        "hex": "#201311",
+        "alpha": 1.0,
+        "css": "rgba(32, 19, 17, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#40312E",
+        "alpha": 1.0,
+        "css": "rgba(64, 49, 46, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#655350",
+        "alpha": 1.0,
+        "css": "rgba(101, 83, 80, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#776662",
+        "alpha": 1.0,
+        "css": "rgba(119, 102, 98, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#38140D",
+        "alpha": 1.0,
+        "css": "rgba(56, 20, 13, 1.00)"
+      },
+      "Accent": {
+        "hex": "#B04431",
+        "alpha": 1.0,
+        "css": "rgba(176, 68, 49, 1.00)"
+      },
+      "Selected": {
+        "hex": "#B85766",
+        "alpha": 1.0,
+        "css": "rgba(184, 87, 102, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#FEF9F8",
+        "alpha": 1.0,
+        "css": "rgba(254, 249, 248, 1.00)"
+      },
+      "Good": {
+        "hex": "#137738",
+        "alpha": 1.0,
+        "css": "rgba(19, 119, 56, 1.00)"
+      },
+      "Warn": {
+        "hex": "#995E00",
+        "alpha": 1.0,
+        "css": "rgba(153, 94, 0, 1.00)"
+      },
+      "Info": {
+        "hex": "#166EB9",
+        "alpha": 1.0,
+        "css": "rgba(22, 110, 185, 1.00)"
+      },
+      "Danger": {
+        "hex": "#B82E30",
+        "alpha": 1.0,
+        "css": "rgba(184, 46, 48, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#CBE7FF",
+        "alpha": 0.92,
+        "css": "rgba(203, 231, 255, 0.92)"
+      },
+      "ChipGoodFill": {
+        "hex": "#C3F1CB",
+        "alpha": 0.92,
+        "css": "rgba(195, 241, 203, 0.92)"
+      },
+      "ChipWarnFill": {
+        "hex": "#FFDDAF",
+        "alpha": 0.92,
+        "css": "rgba(255, 221, 175, 0.92)"
+      },
+      "ChipDangerFill": {
+        "hex": "#FFD8D4",
+        "alpha": 0.92,
+        "css": "rgba(255, 216, 212, 0.92)"
+      },
+      "ChipInfoText": {
+        "hex": "#004069",
+        "alpha": 1.0,
+        "css": "rgba(0, 64, 105, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#064A20",
+        "alpha": 1.0,
+        "css": "rgba(6, 74, 32, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#543600",
+        "alpha": 1.0,
+        "css": "rgba(84, 54, 0, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#662522",
+        "alpha": 1.0,
+        "css": "rgba(102, 37, 34, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#F5D6CF",
+        "alpha": 1.0,
+        "css": "rgba(245, 214, 207, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#F9EDEA",
+        "alpha": 0.72,
+        "css": "rgba(249, 237, 234, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#C95368",
+        "alpha": 1.0,
+        "css": "rgba(201, 83, 104, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#F7E5E1",
+        "alpha": 1.0,
+        "css": "rgba(247, 229, 225, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#BB475D",
+        "alpha": 1.0,
+        "css": "rgba(187, 71, 93, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#281C19",
+        "alpha": 1.0,
+        "css": "rgba(40, 28, 25, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#F8E2DE",
+        "alpha": 1.0,
+        "css": "rgba(248, 226, 222, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#EECDD2",
+        "alpha": 1.0,
+        "css": "rgba(238, 205, 210, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#F9E9E5",
+        "alpha": 0.9,
+        "css": "rgba(249, 233, 229, 0.90)"
+      },
+      "WheelChipBorder": {
+        "hex": "#C29A91",
+        "alpha": 0.85,
+        "css": "rgba(194, 154, 145, 0.85)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#BB475D",
+        "alpha": 0.96,
+        "css": "rgba(187, 71, 93, 0.96)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#A32745",
+        "alpha": 1.0,
+        "css": "rgba(163, 39, 69, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#BE5164",
+        "alpha": 0.18,
+        "css": "rgba(190, 81, 100, 0.18)"
+      },
+      "Dim": {
+        "hex": "#FAF3F2",
+        "alpha": 0.55,
+        "css": "rgba(250, 243, 242, 0.55)"
+      },
+      "LyricFillStart": {
+        "hex": "#B13550",
+        "alpha": 1.0,
+        "css": "rgba(177, 53, 80, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#E08792",
+        "alpha": 1.0,
+        "css": "rgba(224, 135, 146, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#DF9CA4",
+        "alpha": 0.9,
+        "css": "rgba(223, 156, 164, 0.90)"
+      },
+      "NoteDisc": {
+        "hex": "#E9D4CF",
+        "alpha": 1.0,
+        "css": "rgba(233, 212, 207, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#532B24",
+        "alpha": 1.0,
+        "css": "rgba(83, 43, 36, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.8,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 17.58,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 12.05,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 7.03,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 5.29,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 15.33,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 10.76,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 4.8,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 5.41,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 15.19,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 6.08,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 5.49,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 5.17,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 5.16,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 5.89,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 8.52,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 9.12,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 8.35,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 8.8,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 8.57,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 9.27,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 8.69,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 9.54,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "glaciercave",
+    "nameEn": "GlacierCave",
+    "nameZh": "冰川",
+    "mode": "dark",
+    "ambient": "GlacierCave",
+    "description": "冰川洞窟：冰蓝雾气 + 冰棱尖峰 + 缓缓飘落的霜雪，寒色通透不压字",
+    "semantic": {
+      "hue": 222.0,
+      "accentHue": 195.0,
+      "backgroundLightness": 0.142,
+      "accentLightness": 0.8
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#000C11",
+        "alpha": 1.0,
+        "css": "rgba(0, 12, 17, 1.00)"
+      },
+      "Panel": {
+        "hex": "#00161E",
+        "alpha": 1.0,
+        "css": "rgba(0, 22, 30, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#01222B",
+        "alpha": 1.0,
+        "css": "rgba(1, 34, 43, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#3F6572",
+        "alpha": 0.82,
+        "css": "rgba(63, 101, 114, 0.82)"
+      },
+      "CardInner": {
+        "hex": "#00070B",
+        "alpha": 1.0,
+        "css": "rgba(0, 7, 11, 1.00)"
+      },
+      "Button": {
+        "hex": "#08303B",
+        "alpha": 1.0,
+        "css": "rgba(8, 48, 59, 1.00)"
+      },
+      "Active": {
+        "hex": "#164452",
+        "alpha": 1.0,
+        "css": "rgba(22, 68, 82, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#0A191E",
+        "alpha": 0.88,
+        "css": "rgba(10, 25, 30, 0.88)"
+      },
+      "TextBright": {
+        "hex": "#EBF5F9",
+        "alpha": 1.0,
+        "css": "rgba(235, 245, 249, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#CDDADF",
+        "alpha": 1.0,
+        "css": "rgba(205, 218, 223, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#9EB0B6",
+        "alpha": 1.0,
+        "css": "rgba(158, 176, 182, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#7B8C93",
+        "alpha": 1.0,
+        "css": "rgba(123, 140, 147, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#DBEEEE",
+        "alpha": 1.0,
+        "css": "rgba(219, 238, 238, 1.00)"
+      },
+      "Accent": {
+        "hex": "#2BD1FE",
+        "alpha": 1.0,
+        "css": "rgba(43, 209, 254, 1.00)"
+      },
+      "Selected": {
+        "hex": "#59E6E6",
+        "alpha": 1.0,
+        "css": "rgba(89, 230, 230, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#040F13",
+        "alpha": 1.0,
+        "css": "rgba(4, 15, 19, 1.00)"
+      },
+      "Good": {
+        "hex": "#80D680",
+        "alpha": 1.0,
+        "css": "rgba(128, 214, 128, 1.00)"
+      },
+      "Warn": {
+        "hex": "#FEB255",
+        "alpha": 1.0,
+        "css": "rgba(254, 178, 85, 1.00)"
+      },
+      "Info": {
+        "hex": "#63C2FE",
+        "alpha": 1.0,
+        "css": "rgba(99, 194, 254, 1.00)"
+      },
+      "Danger": {
+        "hex": "#FB747B",
+        "alpha": 1.0,
+        "css": "rgba(251, 116, 123, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#001C2E",
+        "alpha": 0.8,
+        "css": "rgba(0, 28, 46, 0.80)"
+      },
+      "ChipGoodFill": {
+        "hex": "#002102",
+        "alpha": 0.8,
+        "css": "rgba(0, 33, 2, 0.80)"
+      },
+      "ChipWarnFill": {
+        "hex": "#281500",
+        "alpha": 0.8,
+        "css": "rgba(40, 21, 0, 0.80)"
+      },
+      "ChipDangerFill": {
+        "hex": "#33070C",
+        "alpha": 0.8,
+        "css": "rgba(51, 7, 12, 0.80)"
+      },
+      "ChipInfoText": {
+        "hex": "#D8EFFF",
+        "alpha": 1.0,
+        "css": "rgba(216, 239, 255, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#C5FDC3",
+        "alpha": 1.0,
+        "css": "rgba(197, 253, 195, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#FFE7CD",
+        "alpha": 1.0,
+        "css": "rgba(255, 231, 205, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#FFE4E3",
+        "alpha": 1.0,
+        "css": "rgba(255, 228, 227, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#001921",
+        "alpha": 1.0,
+        "css": "rgba(0, 25, 33, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#040E12",
+        "alpha": 0.72,
+        "css": "rgba(4, 14, 18, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#00AEAE",
+        "alpha": 1.0,
+        "css": "rgba(0, 174, 174, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#001218",
+        "alpha": 1.0,
+        "css": "rgba(0, 18, 24, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#009A9A",
+        "alpha": 1.0,
+        "css": "rgba(0, 154, 154, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#DEE8EC",
+        "alpha": 1.0,
+        "css": "rgba(222, 232, 236, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#06171D",
+        "alpha": 1.0,
+        "css": "rgba(6, 23, 29, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#006468",
+        "alpha": 1.0,
+        "css": "rgba(0, 100, 104, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#01151C",
+        "alpha": 0.86,
+        "css": "rgba(1, 21, 28, 0.86)"
+      },
+      "WheelChipBorder": {
+        "hex": "#325967",
+        "alpha": 0.9,
+        "css": "rgba(50, 89, 103, 0.90)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#009A9A",
+        "alpha": 0.94,
+        "css": "rgba(0, 154, 154, 0.94)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#44D6D6",
+        "alpha": 1.0,
+        "css": "rgba(68, 214, 214, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#00AEAE",
+        "alpha": 0.2,
+        "css": "rgba(0, 174, 174, 0.20)"
+      },
+      "Dim": {
+        "hex": "#000304",
+        "alpha": 0.66,
+        "css": "rgba(0, 3, 4, 0.66)"
+      },
+      "LyricFillStart": {
+        "hex": "#00BCBC",
+        "alpha": 1.0,
+        "css": "rgba(0, 188, 188, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#7DE9E8",
+        "alpha": 1.0,
+        "css": "rgba(125, 233, 232, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#97E9E8",
+        "alpha": 0.95,
+        "css": "rgba(151, 233, 232, 0.95)"
+      },
+      "NoteDisc": {
+        "hex": "#152A31",
+        "alpha": 1.0,
+        "css": "rgba(21, 42, 49, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#D9E5EA",
+        "alpha": 1.0,
+        "css": "rgba(217, 229, 234, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.75,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 14.99,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 11.61,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 7.38,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 4.75,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 11.85,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 9.67,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 7.28,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 10.76,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 16.73,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 8.24,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 9.37,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 9.26,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 8.44,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 6.23,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 14.86,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 15.62,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 15.18,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 16.07,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 15.0,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 15.5,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 15.25,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 15.4,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "inferno",
+    "nameEn": "Inferno",
+    "nameZh": "地狱",
+    "mode": "dark",
+    "ambient": "Inferno",
+    "description": "地狱熔炉：暗红热雾 + 熔岩裂纹 + 不断上升的余烬，暗底配灼热高光",
+    "semantic": {
+      "hue": 24.0,
+      "accentHue": 42.0,
+      "backgroundLightness": 0.132,
+      "accentLightness": 0.78
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#100404",
+        "alpha": 1.0,
+        "css": "rgba(16, 4, 4, 1.00)"
+      },
+      "Panel": {
+        "hex": "#1D0B0A",
+        "alpha": 1.0,
+        "css": "rgba(29, 11, 10, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#2A1413",
+        "alpha": 1.0,
+        "css": "rgba(42, 20, 19, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#74514E",
+        "alpha": 0.82,
+        "css": "rgba(116, 81, 78, 0.82)"
+      },
+      "CardInner": {
+        "hex": "#090202",
+        "alpha": 1.0,
+        "css": "rgba(9, 2, 2, 1.00)"
+      },
+      "Button": {
+        "hex": "#3A201E",
+        "alpha": 1.0,
+        "css": "rgba(58, 32, 30, 1.00)"
+      },
+      "Active": {
+        "hex": "#542F2D",
+        "alpha": 1.0,
+        "css": "rgba(84, 47, 45, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#1C1110",
+        "alpha": 0.88,
+        "css": "rgba(28, 17, 16, 0.88)"
+      },
+      "TextBright": {
+        "hex": "#FCF1EF",
+        "alpha": 1.0,
+        "css": "rgba(252, 241, 239, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#E2D4D2",
+        "alpha": 1.0,
+        "css": "rgba(226, 212, 210, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#BAA7A6",
+        "alpha": 1.0,
+        "css": "rgba(186, 167, 166, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#968483",
+        "alpha": 1.0,
+        "css": "rgba(150, 132, 131, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#F6E6DF",
+        "alpha": 1.0,
+        "css": "rgba(246, 230, 223, 1.00)"
+      },
+      "Accent": {
+        "hex": "#FF958F",
+        "alpha": 1.0,
+        "css": "rgba(255, 149, 143, 1.00)"
+      },
+      "Selected": {
+        "hex": "#FFB294",
+        "alpha": 1.0,
+        "css": "rgba(255, 178, 148, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#150A09",
+        "alpha": 1.0,
+        "css": "rgba(21, 10, 9, 1.00)"
+      },
+      "Good": {
+        "hex": "#5DDA99",
+        "alpha": 1.0,
+        "css": "rgba(93, 218, 153, 1.00)"
+      },
+      "Warn": {
+        "hex": "#F0BB4B",
+        "alpha": 1.0,
+        "css": "rgba(240, 187, 75, 1.00)"
+      },
+      "Info": {
+        "hex": "#81BBFF",
+        "alpha": 1.0,
+        "css": "rgba(129, 187, 255, 1.00)"
+      },
+      "Danger": {
+        "hex": "#FA785D",
+        "alpha": 1.0,
+        "css": "rgba(250, 120, 93, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#001734",
+        "alpha": 0.8,
+        "css": "rgba(0, 23, 52, 0.80)"
+      },
+      "ChipGoodFill": {
+        "hex": "#001E0F",
+        "alpha": 0.8,
+        "css": "rgba(0, 30, 15, 0.80)"
+      },
+      "ChipWarnFill": {
+        "hex": "#211500",
+        "alpha": 0.8,
+        "css": "rgba(33, 21, 0, 0.80)"
+      },
+      "ChipDangerFill": {
+        "hex": "#310602",
+        "alpha": 0.8,
+        "css": "rgba(49, 6, 2, 0.80)"
+      },
+      "ChipInfoText": {
+        "hex": "#DEEDFF",
+        "alpha": 1.0,
+        "css": "rgba(222, 237, 255, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#B5FFD3",
+        "alpha": 1.0,
+        "css": "rgba(181, 255, 211, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#FFE8BE",
+        "alpha": 1.0,
+        "css": "rgba(255, 232, 190, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#FFE4DE",
+        "alpha": 1.0,
+        "css": "rgba(255, 228, 222, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#250808",
+        "alpha": 1.0,
+        "css": "rgba(37, 8, 8, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#110808",
+        "alpha": 0.72,
+        "css": "rgba(17, 8, 8, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#E77140",
+        "alpha": 1.0,
+        "css": "rgba(231, 113, 64, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#160807",
+        "alpha": 1.0,
+        "css": "rgba(22, 8, 7, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#CA653C",
+        "alpha": 1.0,
+        "css": "rgba(202, 101, 60, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#EEE3E2",
+        "alpha": 1.0,
+        "css": "rgba(238, 227, 226, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#1C0D0C",
+        "alpha": 1.0,
+        "css": "rgba(28, 13, 12, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#82412A",
+        "alpha": 1.0,
+        "css": "rgba(130, 65, 42, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#1A0B0A",
+        "alpha": 0.86,
+        "css": "rgba(26, 11, 10, 0.86)"
+      },
+      "WheelChipBorder": {
+        "hex": "#694643",
+        "alpha": 0.9,
+        "css": "rgba(105, 70, 67, 0.90)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#CA653C",
+        "alpha": 0.94,
+        "css": "rgba(202, 101, 60, 0.94)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#FFA37F",
+        "alpha": 1.0,
+        "css": "rgba(255, 163, 127, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#E37547",
+        "alpha": 0.2,
+        "css": "rgba(227, 117, 71, 0.20)"
+      },
+      "Dim": {
+        "hex": "#040101",
+        "alpha": 0.66,
+        "css": "rgba(4, 1, 1, 0.66)"
+      },
+      "LyricFillStart": {
+        "hex": "#F57E4D",
+        "alpha": 1.0,
+        "css": "rgba(245, 126, 77, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#FFC5AF",
+        "alpha": 1.0,
+        "css": "rgba(255, 197, 175, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#FFCAB5",
+        "alpha": 0.95,
+        "css": "rgba(255, 202, 181, 0.95)"
+      },
+      "NoteDisc": {
+        "hex": "#321F1D",
+        "alpha": 1.0,
+        "css": "rgba(50, 31, 29, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#EDDFDE",
+        "alpha": 1.0,
+        "css": "rgba(237, 223, 222, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.91,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 15.7,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 12.07,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 7.59,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 4.91,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 12.75,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 10.23,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 6.69,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 9.22,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 17.17,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 8.3,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 9.9,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 9.86,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 8.68,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 6.55,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 15.34,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 15.99,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 15.67,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 16.49,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 15.18,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 15.88,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 15.22,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 15.76,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "astral",
+    "nameEn": "Astral",
+    "nameZh": "星海",
+    "mode": "dark",
+    "ambient": "Astral",
+    "description": "深空星海：紫蓝星云 + 星点闪烁 + 偶发流星，安静的宇宙氛围",
+    "semantic": {
+      "hue": 274.0,
+      "accentHue": 205.0,
+      "backgroundLightness": 0.132,
+      "accentLightness": 0.82
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#050714",
+        "alpha": 1.0,
+        "css": "rgba(5, 7, 20, 1.00)"
+      },
+      "Panel": {
+        "hex": "#0C0F21",
+        "alpha": 1.0,
+        "css": "rgba(12, 15, 33, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#15192E",
+        "alpha": 1.0,
+        "css": "rgba(21, 25, 46, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#535A77",
+        "alpha": 0.82,
+        "css": "rgba(83, 90, 119, 0.82)"
+      },
+      "CardInner": {
+        "hex": "#03030C",
+        "alpha": 1.0,
+        "css": "rgba(3, 3, 12, 1.00)"
+      },
+      "Button": {
+        "hex": "#21263E",
+        "alpha": 1.0,
+        "css": "rgba(33, 38, 62, 1.00)"
+      },
+      "Active": {
+        "hex": "#323958",
+        "alpha": 1.0,
+        "css": "rgba(50, 57, 88, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#11141E",
+        "alpha": 0.88,
+        "css": "rgba(17, 20, 30, 0.88)"
+      },
+      "TextBright": {
+        "hex": "#F1F3FC",
+        "alpha": 1.0,
+        "css": "rgba(241, 243, 252, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#D4D7E2",
+        "alpha": 1.0,
+        "css": "rgba(212, 215, 226, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#A8ACBB",
+        "alpha": 1.0,
+        "css": "rgba(168, 172, 187, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#858897",
+        "alpha": 1.0,
+        "css": "rgba(133, 136, 151, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#DBEEF0",
+        "alpha": 1.0,
+        "css": "rgba(219, 238, 240, 1.00)"
+      },
+      "Accent": {
+        "hex": "#B2C0FF",
+        "alpha": 1.0,
+        "css": "rgba(178, 192, 255, 1.00)"
+      },
+      "Selected": {
+        "hex": "#61EBFA",
+        "alpha": 1.0,
+        "css": "rgba(97, 235, 250, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#0B0D16",
+        "alpha": 1.0,
+        "css": "rgba(11, 13, 22, 1.00)"
+      },
+      "Good": {
+        "hex": "#85D57C",
+        "alpha": 1.0,
+        "css": "rgba(133, 213, 124, 1.00)"
+      },
+      "Warn": {
+        "hex": "#FFB25A",
+        "alpha": 1.0,
+        "css": "rgba(255, 178, 90, 1.00)"
+      },
+      "Info": {
+        "hex": "#5FC3FD",
+        "alpha": 1.0,
+        "css": "rgba(95, 195, 253, 1.00)"
+      },
+      "Danger": {
+        "hex": "#FA737F",
+        "alpha": 1.0,
+        "css": "rgba(250, 115, 127, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#001A2A",
+        "alpha": 0.8,
+        "css": "rgba(0, 26, 42, 0.80)"
+      },
+      "ChipGoodFill": {
+        "hex": "#011F00",
+        "alpha": 0.8,
+        "css": "rgba(1, 31, 0, 0.80)"
+      },
+      "ChipWarnFill": {
+        "hex": "#251300",
+        "alpha": 0.8,
+        "css": "rgba(37, 19, 0, 0.80)"
+      },
+      "ChipDangerFill": {
+        "hex": "#31050C",
+        "alpha": 0.8,
+        "css": "rgba(49, 5, 12, 0.80)"
+      },
+      "ChipInfoText": {
+        "hex": "#D7EFFF",
+        "alpha": 1.0,
+        "css": "rgba(215, 239, 255, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#C7FCC1",
+        "alpha": 1.0,
+        "css": "rgba(199, 252, 193, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#FFE6CE",
+        "alpha": 1.0,
+        "css": "rgba(255, 230, 206, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#FFE4E4",
+        "alpha": 1.0,
+        "css": "rgba(255, 228, 228, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#0D1029",
+        "alpha": 1.0,
+        "css": "rgba(13, 16, 41, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#080A12",
+        "alpha": 0.72,
+        "css": "rgba(8, 10, 18, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#00ACBA",
+        "alpha": 1.0,
+        "css": "rgba(0, 172, 186, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#090B19",
+        "alpha": 1.0,
+        "css": "rgba(9, 11, 25, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#0098A4",
+        "alpha": 1.0,
+        "css": "rgba(0, 152, 164, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#E3E6EE",
+        "alpha": 1.0,
+        "css": "rgba(227, 230, 238, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#0E111E",
+        "alpha": 1.0,
+        "css": "rgba(14, 17, 30, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#095F6F",
+        "alpha": 1.0,
+        "css": "rgba(9, 95, 111, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#0C0F1D",
+        "alpha": 0.86,
+        "css": "rgba(12, 15, 29, 0.86)"
+      },
+      "WheelChipBorder": {
+        "hex": "#484E6C",
+        "alpha": 0.9,
+        "css": "rgba(72, 78, 108, 0.90)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#0098A4",
+        "alpha": 0.94,
+        "css": "rgba(0, 152, 164, 0.94)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#44D4E2",
+        "alpha": 1.0,
+        "css": "rgba(68, 212, 226, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#00ACBA",
+        "alpha": 0.2,
+        "css": "rgba(0, 172, 186, 0.20)"
+      },
+      "Dim": {
+        "hex": "#010106",
+        "alpha": 0.66,
+        "css": "rgba(1, 1, 6, 0.66)"
+      },
+      "LyricFillStart": {
+        "hex": "#00BAC9",
+        "alpha": 1.0,
+        "css": "rgba(0, 186, 201, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#7DE8F3",
+        "alpha": 1.0,
+        "css": "rgba(125, 232, 243, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#96E7F1",
+        "alpha": 0.95,
+        "css": "rgba(150, 231, 241, 0.95)"
+      },
+      "NoteDisc": {
+        "hex": "#202333",
+        "alpha": 1.0,
+        "css": "rgba(32, 35, 51, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#E0E2ED",
+        "alpha": 1.0,
+        "css": "rgba(224, 226, 237, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.93,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 15.67,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 12.08,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 7.67,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 4.93,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 12.56,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 10.19,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 7.86,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 10.96,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 17.15,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 8.39,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 9.75,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 9.72,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 8.85,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 6.46,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 15.19,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 15.99,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 15.45,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 16.39,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 15.17,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 15.79,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 15.37,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 15.8,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "verdant",
+    "nameEn": "Verdant",
+    "nameZh": "幽林",
+    "mode": "dark",
+    "ambient": "Verdant",
+    "description": "幽深林间：苔绿薄雾 + 树冠剪影 + 游动的萤火虫，柔和自然",
+    "semantic": {
+      "hue": 148.0,
+      "accentHue": 92.0,
+      "backgroundLightness": 0.138,
+      "accentLightness": 0.79
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#020C04",
+        "alpha": 1.0,
+        "css": "rgba(2, 12, 4, 1.00)"
+      },
+      "Panel": {
+        "hex": "#071609",
+        "alpha": 1.0,
+        "css": "rgba(7, 22, 9, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#0F2112",
+        "alpha": 1.0,
+        "css": "rgba(15, 33, 18, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#4B654E",
+        "alpha": 0.82,
+        "css": "rgba(75, 101, 78, 0.82)"
+      },
+      "CardInner": {
+        "hex": "#010602",
+        "alpha": 1.0,
+        "css": "rgba(1, 6, 2, 1.00)"
+      },
+      "Button": {
+        "hex": "#1A2F1D",
+        "alpha": 1.0,
+        "css": "rgba(26, 47, 29, 1.00)"
+      },
+      "Active": {
+        "hex": "#28452C",
+        "alpha": 1.0,
+        "css": "rgba(40, 69, 44, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#101811",
+        "alpha": 0.88,
+        "css": "rgba(16, 24, 17, 0.88)"
+      },
+      "TextBright": {
+        "hex": "#EDF5EE",
+        "alpha": 1.0,
+        "css": "rgba(237, 245, 238, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#D0DAD1",
+        "alpha": 1.0,
+        "css": "rgba(208, 218, 209, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#A3AFA4",
+        "alpha": 1.0,
+        "css": "rgba(163, 175, 164, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#808C81",
+        "alpha": 1.0,
+        "css": "rgba(128, 140, 129, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#EDE8DA",
+        "alpha": 1.0,
+        "css": "rgba(237, 232, 218, 1.00)"
+      },
+      "Accent": {
+        "hex": "#69D67E",
+        "alpha": 1.0,
+        "css": "rgba(105, 214, 126, 1.00)"
+      },
+      "Selected": {
+        "hex": "#EBC751",
+        "alpha": 1.0,
+        "css": "rgba(235, 199, 81, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#071008",
+        "alpha": 1.0,
+        "css": "rgba(7, 16, 8, 1.00)"
+      },
+      "Good": {
+        "hex": "#7BD683",
+        "alpha": 1.0,
+        "css": "rgba(123, 214, 131, 1.00)"
+      },
+      "Warn": {
+        "hex": "#FDB353",
+        "alpha": 1.0,
+        "css": "rgba(253, 179, 83, 1.00)"
+      },
+      "Info": {
+        "hex": "#67C1FF",
+        "alpha": 1.0,
+        "css": "rgba(103, 193, 255, 1.00)"
+      },
+      "Danger": {
+        "hex": "#FB7477",
+        "alpha": 1.0,
+        "css": "rgba(251, 116, 119, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#001B2D",
+        "alpha": 0.8,
+        "css": "rgba(0, 27, 45, 0.80)"
+      },
+      "ChipGoodFill": {
+        "hex": "#002004",
+        "alpha": 0.8,
+        "css": "rgba(0, 32, 4, 0.80)"
+      },
+      "ChipWarnFill": {
+        "hex": "#261500",
+        "alpha": 0.8,
+        "css": "rgba(38, 21, 0, 0.80)"
+      },
+      "ChipDangerFill": {
+        "hex": "#32070A",
+        "alpha": 0.8,
+        "css": "rgba(50, 7, 10, 0.80)"
+      },
+      "ChipInfoText": {
+        "hex": "#D9EFFF",
+        "alpha": 1.0,
+        "css": "rgba(217, 239, 255, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#C3FDC5",
+        "alpha": 1.0,
+        "css": "rgba(195, 253, 197, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#FFE7CB",
+        "alpha": 1.0,
+        "css": "rgba(255, 231, 203, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#FFE4E2",
+        "alpha": 1.0,
+        "css": "rgba(255, 228, 226, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#021A07",
+        "alpha": 1.0,
+        "css": "rgba(2, 26, 7, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#070E08",
+        "alpha": 0.72,
+        "css": "rgba(7, 14, 8, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#B79400",
+        "alpha": 1.0,
+        "css": "rgba(183, 148, 0, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#061107",
+        "alpha": 1.0,
+        "css": "rgba(6, 17, 7, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#A28300",
+        "alpha": 1.0,
+        "css": "rgba(162, 131, 0, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#E0E8E1",
+        "alpha": 1.0,
+        "css": "rgba(224, 232, 225, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#0B170D",
+        "alpha": 1.0,
+        "css": "rgba(11, 23, 13, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#605708",
+        "alpha": 1.0,
+        "css": "rgba(96, 87, 8, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#08150A",
+        "alpha": 0.86,
+        "css": "rgba(8, 21, 10, 0.86)"
+      },
+      "WheelChipBorder": {
+        "hex": "#3F5A42",
+        "alpha": 0.9,
+        "css": "rgba(63, 90, 66, 0.90)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#A28300",
+        "alpha": 0.94,
+        "css": "rgba(162, 131, 0, 0.94)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#D9BB5C",
+        "alpha": 1.0,
+        "css": "rgba(217, 187, 92, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#B79400",
+        "alpha": 0.2,
+        "css": "rgba(183, 148, 0, 0.20)"
+      },
+      "Dim": {
+        "hex": "#000300",
+        "alpha": 0.66,
+        "css": "rgba(0, 3, 0, 0.66)"
+      },
+      "LyricFillStart": {
+        "hex": "#C6A000",
+        "alpha": 1.0,
+        "css": "rgba(198, 160, 0, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#ECD386",
+        "alpha": 1.0,
+        "css": "rgba(236, 211, 134, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#EAD79B",
+        "alpha": 0.95,
+        "css": "rgba(234, 215, 155, 0.95)"
+      },
+      "NoteDisc": {
+        "hex": "#1C2A1E",
+        "alpha": 1.0,
+        "css": "rgba(28, 42, 30, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#DCE5DC",
+        "alpha": 1.0,
+        "css": "rgba(220, 229, 220, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.8,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 15.16,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 11.74,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 7.4,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 4.8,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 11.94,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 9.74,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 7.28,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 10.6,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 16.76,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 8.18,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 9.46,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 9.43,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 8.54,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 6.31,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 15.07,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 15.73,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 15.28,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 16.12,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 15.0,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 15.56,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 15.28,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 15.47,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "dunes",
+    "nameEn": "Dunes",
+    "nameZh": "沙海",
+    "mode": "dark",
+    "ambient": "Dunes",
+    "description": "落日沙海：暖金余晖 + 层叠沙丘 + 横向漂移的细沙，干燥温暖",
+    "semantic": {
+      "hue": 54.0,
+      "accentHue": 30.0,
+      "backgroundLightness": 0.152,
+      "accentLightness": 0.82
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#150802",
+        "alpha": 1.0,
+        "css": "rgba(21, 8, 2, 1.00)"
+      },
+      "Panel": {
+        "hex": "#211106",
+        "alpha": 1.0,
+        "css": "rgba(33, 17, 6, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#2E1B0D",
+        "alpha": 1.0,
+        "css": "rgba(46, 27, 13, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#775A47",
+        "alpha": 0.82,
+        "css": "rgba(119, 90, 71, 0.82)"
+      },
+      "CardInner": {
+        "hex": "#0D0502",
+        "alpha": 1.0,
+        "css": "rgba(13, 5, 2, 1.00)"
+      },
+      "Button": {
+        "hex": "#3E2718",
+        "alpha": 1.0,
+        "css": "rgba(62, 39, 24, 1.00)"
+      },
+      "Active": {
+        "hex": "#573823",
+        "alpha": 1.0,
+        "css": "rgba(87, 56, 35, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#201610",
+        "alpha": 0.88,
+        "css": "rgba(32, 22, 16, 0.88)"
+      },
+      "TextBright": {
+        "hex": "#FAF1EC",
+        "alpha": 1.0,
+        "css": "rgba(250, 241, 236, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#E0D5CE",
+        "alpha": 1.0,
+        "css": "rgba(224, 213, 206, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#B8A9A0",
+        "alpha": 1.0,
+        "css": "rgba(184, 169, 160, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#94867D",
+        "alpha": 1.0,
+        "css": "rgba(148, 134, 125, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#F7E5E2",
+        "alpha": 1.0,
+        "css": "rgba(247, 229, 226, 1.00)"
+      },
+      "Accent": {
+        "hex": "#FFAF7A",
+        "alpha": 1.0,
+        "css": "rgba(255, 175, 122, 1.00)"
+      },
+      "Selected": {
+        "hex": "#FFC4B9",
+        "alpha": 1.0,
+        "css": "rgba(255, 196, 185, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#140B06",
+        "alpha": 1.0,
+        "css": "rgba(20, 11, 6, 1.00)"
+      },
+      "Good": {
+        "hex": "#68D992",
+        "alpha": 1.0,
+        "css": "rgba(104, 217, 146, 1.00)"
+      },
+      "Warn": {
+        "hex": "#F4B84D",
+        "alpha": 1.0,
+        "css": "rgba(244, 184, 77, 1.00)"
+      },
+      "Info": {
+        "hex": "#7ABDFF",
+        "alpha": 1.0,
+        "css": "rgba(122, 189, 255, 1.00)"
+      },
+      "Danger": {
+        "hex": "#FB7666",
+        "alpha": 1.0,
+        "css": "rgba(251, 118, 102, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#001D38",
+        "alpha": 0.8,
+        "css": "rgba(0, 29, 56, 0.80)"
+      },
+      "ChipGoodFill": {
+        "hex": "#00240F",
+        "alpha": 0.8,
+        "css": "rgba(0, 36, 15, 0.80)"
+      },
+      "ChipWarnFill": {
+        "hex": "#281900",
+        "alpha": 0.8,
+        "css": "rgba(40, 25, 0, 0.80)"
+      },
+      "ChipDangerFill": {
+        "hex": "#360B07",
+        "alpha": 0.8,
+        "css": "rgba(54, 11, 7, 0.80)"
+      },
+      "ChipInfoText": {
+        "hex": "#DCEDFF",
+        "alpha": 1.0,
+        "css": "rgba(220, 237, 255, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#B9FFCE",
+        "alpha": 1.0,
+        "css": "rgba(185, 255, 206, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#FFE8C3",
+        "alpha": 1.0,
+        "css": "rgba(255, 232, 195, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#FFE4E0",
+        "alpha": 1.0,
+        "css": "rgba(255, 228, 224, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#291001",
+        "alpha": 1.0,
+        "css": "rgba(41, 16, 1, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#150D08",
+        "alpha": 0.72,
+        "css": "rgba(21, 13, 8, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#EA6C5A",
+        "alpha": 1.0,
+        "css": "rgba(234, 108, 90, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#1A0D05",
+        "alpha": 1.0,
+        "css": "rgba(26, 13, 5, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#CD6151",
+        "alpha": 1.0,
+        "css": "rgba(205, 97, 81, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#EDE4DF",
+        "alpha": 1.0,
+        "css": "rgba(237, 228, 223, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#20130B",
+        "alpha": 1.0,
+        "css": "rgba(32, 19, 11, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#854232",
+        "alpha": 1.0,
+        "css": "rgba(133, 66, 50, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#1E1108",
+        "alpha": 0.86,
+        "css": "rgba(30, 17, 8, 0.86)"
+      },
+      "WheelChipBorder": {
+        "hex": "#6C4E3B",
+        "alpha": 0.9,
+        "css": "rgba(108, 78, 59, 0.90)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#CD6151",
+        "alpha": 0.94,
+        "css": "rgba(205, 97, 81, 0.94)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#FFA191",
+        "alpha": 1.0,
+        "css": "rgba(255, 161, 145, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#E6705F",
+        "alpha": 0.2,
+        "css": "rgba(230, 112, 95, 0.20)"
+      },
+      "Dim": {
+        "hex": "#070200",
+        "alpha": 0.66,
+        "css": "rgba(7, 2, 0, 0.66)"
+      },
+      "LyricFillStart": {
+        "hex": "#F87966",
+        "alpha": 1.0,
+        "css": "rgba(248, 121, 102, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#FFC4B9",
+        "alpha": 1.0,
+        "css": "rgba(255, 196, 185, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#FFC9BF",
+        "alpha": 0.95,
+        "css": "rgba(255, 201, 191, 0.95)"
+      },
+      "NoteDisc": {
+        "hex": "#35251B",
+        "alpha": 1.0,
+        "css": "rgba(53, 37, 27, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#EBE0DA",
+        "alpha": 1.0,
+        "css": "rgba(235, 224, 218, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.66,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 14.75,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 11.4,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 7.21,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 4.66,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 11.69,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 9.5,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 7.23,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 10.8,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 16.43,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 8.04,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 9.33,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 9.24,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 8.25,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 6.17,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 14.6,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 15.34,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 14.95,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 15.91,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 14.54,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 15.32,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 14.63,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 15.19,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "neonrain",
+    "nameEn": "NeonRain",
+    "nameZh": "霓虹雨",
+    "mode": "dark",
+    "ambient": "NeonRain",
+    "description": "赛博雨夜：青紫霓虹光柱 + 斜落雨丝 + 湿地反光，城市夜色感",
+    "semantic": {
+      "hue": 302.0,
+      "accentHue": 186.0,
+      "backgroundLightness": 0.132,
+      "accentLightness": 0.82
+    },
+    "tokens": {
+      "Window": {
+        "hex": "#0A0512",
+        "alpha": 1.0,
+        "css": "rgba(10, 5, 18, 1.00)"
+      },
+      "Panel": {
+        "hex": "#140C1F",
+        "alpha": 1.0,
+        "css": "rgba(20, 12, 31, 1.00)"
+      },
+      "CardFill": {
+        "hex": "#1F162B",
+        "alpha": 1.0,
+        "css": "rgba(31, 22, 43, 1.00)"
+      },
+      "CardBorder": {
+        "hex": "#605572",
+        "alpha": 0.82,
+        "css": "rgba(96, 85, 114, 0.82)"
+      },
+      "CardInner": {
+        "hex": "#05030B",
+        "alpha": 1.0,
+        "css": "rgba(5, 3, 11, 1.00)"
+      },
+      "Button": {
+        "hex": "#2C223B",
+        "alpha": 1.0,
+        "css": "rgba(44, 34, 59, 1.00)"
+      },
+      "Active": {
+        "hex": "#403453",
+        "alpha": 1.0,
+        "css": "rgba(64, 52, 83, 1.00)"
+      },
+      "Disabled": {
+        "hex": "#16121D",
+        "alpha": 0.88,
+        "css": "rgba(22, 18, 29, 0.88)"
+      },
+      "TextBright": {
+        "hex": "#F5F2FA",
+        "alpha": 1.0,
+        "css": "rgba(245, 242, 250, 1.00)"
+      },
+      "TextSoft": {
+        "hex": "#D9D5E1",
+        "alpha": 1.0,
+        "css": "rgba(217, 213, 225, 1.00)"
+      },
+      "TextMuted": {
+        "hex": "#AFA9B8",
+        "alpha": 1.0,
+        "css": "rgba(175, 169, 184, 1.00)"
+      },
+      "TextDim": {
+        "hex": "#8B8695",
+        "alpha": 1.0,
+        "css": "rgba(139, 134, 149, 1.00)"
+      },
+      "ValueText": {
+        "hex": "#DCEEEB",
+        "alpha": 1.0,
+        "css": "rgba(220, 238, 235, 1.00)"
+      },
+      "Accent": {
+        "hex": "#D1B3FF",
+        "alpha": 1.0,
+        "css": "rgba(209, 179, 255, 1.00)"
+      },
+      "Selected": {
+        "hex": "#00F4E3",
+        "alpha": 1.0,
+        "css": "rgba(0, 244, 227, 1.00)"
+      },
+      "OnAccent": {
+        "hex": "#0F0B14",
+        "alpha": 1.0,
+        "css": "rgba(15, 11, 20, 1.00)"
+      },
+      "Good": {
+        "hex": "#89D479",
+        "alpha": 1.0,
+        "css": "rgba(137, 212, 121, 1.00)"
+      },
+      "Warn": {
+        "hex": "#FFB160",
+        "alpha": 1.0,
+        "css": "rgba(255, 177, 96, 1.00)"
+      },
+      "Info": {
+        "hex": "#5BC4FC",
+        "alpha": 1.0,
+        "css": "rgba(91, 196, 252, 1.00)"
+      },
+      "Danger": {
+        "hex": "#FA7383",
+        "alpha": 1.0,
+        "css": "rgba(250, 115, 131, 1.00)"
+      },
+      "ChipInfoFill": {
+        "hex": "#001A29",
+        "alpha": 0.8,
+        "css": "rgba(0, 26, 41, 0.80)"
+      },
+      "ChipGoodFill": {
+        "hex": "#041E00",
+        "alpha": 0.8,
+        "css": "rgba(4, 30, 0, 0.80)"
+      },
+      "ChipWarnFill": {
+        "hex": "#261200",
+        "alpha": 0.8,
+        "css": "rgba(38, 18, 0, 0.80)"
+      },
+      "ChipDangerFill": {
+        "hex": "#30050D",
+        "alpha": 0.8,
+        "css": "rgba(48, 5, 13, 0.80)"
+      },
+      "ChipInfoText": {
+        "hex": "#D6EFFF",
+        "alpha": 1.0,
+        "css": "rgba(214, 239, 255, 1.00)"
+      },
+      "ChipGoodText": {
+        "hex": "#CAFCBF",
+        "alpha": 1.0,
+        "css": "rgba(202, 252, 191, 1.00)"
+      },
+      "ChipWarnText": {
+        "hex": "#FFE6D0",
+        "alpha": 1.0,
+        "css": "rgba(255, 230, 208, 1.00)"
+      },
+      "ChipDangerText": {
+        "hex": "#FFE3E5",
+        "alpha": 1.0,
+        "css": "rgba(255, 227, 229, 1.00)"
+      },
+      "WheelSlice": {
+        "hex": "#170D25",
+        "alpha": 1.0,
+        "css": "rgba(23, 13, 37, 1.00)"
+      },
+      "WheelSliceEmpty": {
+        "hex": "#0C0911",
+        "alpha": 0.72,
+        "css": "rgba(12, 9, 17, 0.72)"
+      },
+      "WheelSliceHot": {
+        "hex": "#00B0A3",
+        "alpha": 1.0,
+        "css": "rgba(0, 176, 163, 1.00)"
+      },
+      "WheelHub": {
+        "hex": "#0F0918",
+        "alpha": 1.0,
+        "css": "rgba(15, 9, 24, 1.00)"
+      },
+      "WheelHubHot": {
+        "hex": "#009B90",
+        "alpha": 1.0,
+        "css": "rgba(0, 155, 144, 1.00)"
+      },
+      "WheelText": {
+        "hex": "#E7E4ED",
+        "alpha": 1.0,
+        "css": "rgba(231, 228, 237, 1.00)"
+      },
+      "WheelRow": {
+        "hex": "#140F1C",
+        "alpha": 1.0,
+        "css": "rgba(20, 15, 28, 1.00)"
+      },
+      "WheelRowActive": {
+        "hex": "#0E5F63",
+        "alpha": 1.0,
+        "css": "rgba(14, 95, 99, 1.00)"
+      },
+      "WheelChipFill": {
+        "hex": "#120C1B",
+        "alpha": 0.86,
+        "css": "rgba(18, 12, 27, 0.86)"
+      },
+      "WheelChipBorder": {
+        "hex": "#554A68",
+        "alpha": 0.9,
+        "css": "rgba(85, 74, 104, 0.90)"
+      },
+      "WheelChipOnFill": {
+        "hex": "#009B90",
+        "alpha": 0.94,
+        "css": "rgba(0, 155, 144, 0.94)"
+      },
+      "WheelChipOnBorder": {
+        "hex": "#4BD7C9",
+        "alpha": 1.0,
+        "css": "rgba(75, 215, 201, 1.00)"
+      },
+      "WheelGlow": {
+        "hex": "#00B0A3",
+        "alpha": 0.2,
+        "css": "rgba(0, 176, 163, 0.20)"
+      },
+      "Dim": {
+        "hex": "#020105",
+        "alpha": 0.66,
+        "css": "rgba(2, 1, 5, 0.66)"
+      },
+      "LyricFillStart": {
+        "hex": "#00BEB0",
+        "alpha": 1.0,
+        "css": "rgba(0, 190, 176, 1.00)"
+      },
+      "LyricFillEnd": {
+        "hex": "#81EADE",
+        "alpha": 1.0,
+        "css": "rgba(129, 234, 222, 1.00)"
+      },
+      "LyricGlow": {
+        "hex": "#99E9DF",
+        "alpha": 0.95,
+        "css": "rgba(153, 233, 223, 0.95)"
+      },
+      "NoteDisc": {
+        "hex": "#272131",
+        "alpha": 1.0,
+        "css": "rgba(39, 33, 49, 1.00)"
+      },
+      "NoteGlyph": {
+        "hex": "#E5E1EB",
+        "alpha": 1.0,
+        "css": "rgba(229, 225, 235, 1.00)"
+      }
+    },
+    "wcag": {
+      "minRatio": 4.92,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "TextBright / CardFill",
+          "ratio": 15.7,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / CardFill",
+          "ratio": 12.05,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / CardFill",
+          "ratio": 7.61,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextDim   / CardFill",
+          "ratio": 4.92,
+          "required": 3.0,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / RowSelected",
+          "ratio": 12.78,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextSoft  / MenuHover",
+          "ratio": 10.14,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Accent    / RowSelected",
+          "ratio": 7.82,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "OnAccent  / Accent",
+          "ratio": 10.76,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextBright / Panel",
+          "ratio": 17.21,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "TextMuted / Panel",
+          "ratio": 8.34,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Good      / CardFill",
+          "ratio": 9.73,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Warn      / CardFill",
+          "ratio": 9.69,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Info      / CardFill",
+          "ratio": 8.9,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "Danger    / CardFill",
+          "ratio": 6.49,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / ChipInfoFill",
+          "ratio": 15.25,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipInfoText / Panel",
+          "ratio": 16.01,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / ChipGoodFill",
+          "ratio": 15.69,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipGoodText / Panel",
+          "ratio": 16.5,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / ChipWarnFill",
+          "ratio": 15.19,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipWarnText / Panel",
+          "ratio": 15.86,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / ChipDangerFill",
+          "ratio": 15.34,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "pair": "ChipDangerText / Panel",
+          "ratio": 15.76,
+          "required": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  }
+]

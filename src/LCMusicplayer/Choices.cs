@@ -32,6 +32,61 @@ public enum ThemeChoice
 
     [Description("虚幻蓝 / Unreal")]
     Unreal = 7,
+
+    [Description("夜曲紫 / Nocturne")]
+    Nocturne = 8,
+
+    [Description("余烬橙 / Ember")]
+    Ember = 9,
+
+    [Description("电极绿 / Volt")]
+    Volt = 10,
+
+    [Description("深海青 / Abyss")]
+    Abyss = 11,
+
+    [Description("霜白 / Glacier")]
+    Glacier = 12,
+
+    [Description("羊皮纸 / Parchment")]
+    Parchment = 13,
+
+    [Description("环境 · 冰川 / Glacier Cave")]
+    GlacierCave = 14,
+
+    [Description("环境 · 地狱 / Inferno")]
+    Inferno = 15,
+
+    [Description("环境 · 星海 / Astral")]
+    Astral = 16,
+
+    [Description("环境 · 幽林 / Verdant")]
+    Verdant = 17,
+
+    [Description("环境 · 沙海 / Dunes")]
+    Dunes = 18,
+
+    [Description("环境 · 霓虹雨 / Neon Rain")]
+    NeonRain = 19,
+}
+
+/// <summary>
+/// 本模组 Dock 歌词带的显示方式。按播放进度驱动，四种模式共用同一份逐字时间轴；
+/// 逐字渐变与打字机是 1.4.0 新增，经典整行保留原有观感。
+/// </summary>
+public enum LyricDisplayMode
+{
+    [Description("经典整行 / Classic")]
+    Classic = 0,
+
+    [Description("逐字显示 / Progressive")]
+    Progressive = 1,
+
+    [Description("逐字渐变 / Karaoke")]
+    Karaoke = 2,
+
+    [Description("打字机 / Typewriter")]
+    Typewriter = 3,
 }
 
 /// <summary>一首放完之后怎么接下一首。同样交给 LethalConfig 下拉选择，游戏里也能用热键循环切换。</summary>
@@ -53,58 +108,35 @@ public enum PlayMode
 /// <summary>枚举与内部数据结构之间的换算。</summary>
 internal static class Choices
 {
-    /// <summary>配置里的主题枚举换成真正的调色板。</summary>
+    /// <summary>配置里的主题枚举换成真正的调色板；越界值回落到极光蓝。</summary>
     internal static UiTheme ToTheme(this ThemeChoice choice)
     {
-        return choice switch
+        int index = (int)choice;
+        UiTheme[] all = UiTheme.All;
+        if (index < 0 || index >= all.Length)
         {
-            ThemeChoice.Classic => UiTheme.Classic,
-            ThemeChoice.Sakura => UiTheme.Sakura,
-            ThemeChoice.Mint => UiTheme.Mint,
-            ThemeChoice.Obsidian => UiTheme.Obsidian,
-            ThemeChoice.DeepDark => UiTheme.DeepDark,
-            ThemeChoice.Darcula => UiTheme.Darcula,
-            ThemeChoice.Unreal => UiTheme.Unreal,
-            _ => UiTheme.Aurora
-        };
+            return UiTheme.Aurora;
+        }
+
+        // All 改为惰性属性后槽位不会再是 null，这里仍留一道保险：万一未来又出现
+        // 漏初始化的槽位，回落 Aurora 而不是把 null 一路传进渲染层。
+        UiTheme? picked = all[index];
+        return picked != null ? picked : UiTheme.Aurora;
     }
 
-    /// <summary>主题在配置里的枚举值反查。</summary>
+    /// <summary>
+    /// 主题在配置里的枚举值反查。<see cref="ThemeChoice"/> 的数值与 <see cref="UiTheme.All"/>
+    /// 的下标严格一一对应，所以按引用比对一次即可，新增主题不用再维护一长串 if。
+    /// </summary>
     internal static ThemeChoice ToChoice(this UiTheme theme)
     {
-        if (string.Equals(theme.Id, "classic", StringComparison.Ordinal))
+        UiTheme[] all = UiTheme.All;
+        for (int i = 0; i < all.Length; i++)
         {
-            return ThemeChoice.Classic;
-        }
-
-        if (string.Equals(theme.Id, "sakura", StringComparison.Ordinal))
-        {
-            return ThemeChoice.Sakura;
-        }
-
-        if (string.Equals(theme.Id, "mint", StringComparison.Ordinal))
-        {
-            return ThemeChoice.Mint;
-        }
-
-        if (string.Equals(theme.Id, "obsidian", StringComparison.Ordinal))
-        {
-            return ThemeChoice.Obsidian;
-        }
-
-        if (string.Equals(theme.Id, "deepdark", StringComparison.Ordinal))
-        {
-            return ThemeChoice.DeepDark;
-        }
-
-        if (string.Equals(theme.Id, "darcula", StringComparison.Ordinal))
-        {
-            return ThemeChoice.Darcula;
-        }
-
-        if (string.Equals(theme.Id, "unreal", StringComparison.Ordinal))
-        {
-            return ThemeChoice.Unreal;
+            if (ReferenceEquals(all[i], theme))
+            {
+                return (ThemeChoice)i;
+            }
         }
 
         return ThemeChoice.Aurora;

@@ -27,6 +27,15 @@ internal sealed class DockBarView
     /// <summary>底栏上方那条歌词带的高度，没有歌词时留空占位，面板高度不会跳变。</summary>
     private const float LyricBandHeight = 62f;
 
+    /// <summary>本模组歌词带开关：关掉后高度也一起收起，不占空位。</summary>
+    internal bool ShowLyrics { get; set; } = true;
+
+    /// <summary>是否正在播放音乐（本模组或外部音乐源）。环境粒子只在播放时显示，由 Plugin 每帧喂。</summary>
+    internal bool AmbientPlaying { get; set; }
+
+    /// <summary>全屏氛围层是否开启。开着时整屏都有粒子，面板层不再重复画。</summary>
+    internal bool AmbientFullscreen { get; set; }
+
     private readonly TrackLibrary _library;
     private readonly TrackPlayer _player;
 
@@ -89,6 +98,27 @@ internal sealed class DockBarView
     /// </summary>
     internal float LyricAlpha { get; set; } = 1f;
 
+    /// <summary>逐字动效模式，由配置驱动，改完下一帧生效。</summary>
+    internal LyricDisplayMode LyricMode { get; set; } = LyricDisplayMode.Karaoke;
+
+    /// <summary>同名 .lrc 的逐字时间轴；为 null 时退回 Lyriclib 的整行文本。</summary>
+    internal LyricTimeline? LyricSource { get; set; }
+
+    /// <summary>当前播放位置（秒），驱动逐字高亮 / 打入进度。</summary>
+    internal float LyricTime { get; set; }
+
+    /// <summary>当前句在时间轴里的下标，用来检测换行并触发行进入动画。</summary>
+    private int _lyricActiveIndex = int.MinValue;
+
+    /// <summary>最近一次换行的时刻（unscaled），行进入动画从这里起算。</summary>
+    private float _lyricLineSwap = -10f;
+
+    /// <summary>当前句已唱字素的累计宽度，DrawGlyphs 循环里顺带累加，驱动进度细线。</summary>
+    private float _sungWidth;
+
+    /// <summary>这一帧是否走了逐字绘制路径；溢出退回整行时不画进度线。</summary>
+    private bool _glyphsDrawn;
+
     internal UiTheme Theme => _theme;
 
     /// <summary>
@@ -114,6 +144,13 @@ internal sealed class DockBarView
 
     internal void SetTheme(UiTheme theme)
     {
+        // 配置层理论上给不出 null，但一旦给了（比如未来的枚举映射疏漏）就是每帧 OnGUI 抛 NRE、
+        // 界面永久打不开的结局，所以在这里兜底回落，宁可颜色不对也不能让绘制瘫痪。
+        if (theme == null)
+        {
+            theme = UiTheme.Aurora;
+        }
+
         _theme = theme;
         _themeLabel = string.Empty;
         _chipWidth = -1f;
@@ -196,6 +233,12 @@ internal sealed class DockBarView
 
     internal void Tick(float deltaTime)
     {
+        // 环境粒子只在播放音乐时更新：暂停 / 没放歌时面板粒子冻结（全屏层由 Plugin 淡出）。
+        if (IsOpen && _theme.IsAmbient && AmbientPlaying && !AmbientFullscreen)
+        {
+            AmbientBackdrop.Tick(deltaTime, _theme.Ambient);
+        }
+
         int total = _library.Tracks.Count;
         if (total == 0)
         {
@@ -269,17 +312,20 @@ internal sealed class DockBarView
             panel.width - DockDraw.U(RowInset) * 2f,
             DockDraw.U(HeaderHeight) - DockDraw.U(22f));
 
+        // 歌词带关掉时高度归零，卷轴自动补上这块空间，面板不会留一条空白。
+        float lyricBand = ShowLyrics ? DockDraw.U(LyricBandHeight) : 0f;
+
         Rect content = new Rect(
             panel.x,
             panel.y + DockDraw.U(HeaderHeight),
             panel.width,
-            panel.height - DockDraw.U(HeaderHeight) - DockDraw.U(FooterHeight) - DockDraw.U(LyricBandHeight));
+            panel.height - DockDraw.U(HeaderHeight) - DockDraw.U(FooterHeight) - lyricBand);
 
         Rect lyrics = new Rect(
             panel.x + DockDraw.U(RowInset),
-            panel.yMax - DockDraw.U(FooterHeight) - DockDraw.U(LyricBandHeight),
+            panel.yMax - DockDraw.U(FooterHeight) - lyricBand,
             panel.width - DockDraw.U(RowInset) * 2f,
-            DockDraw.U(LyricBandHeight) - DockDraw.U(6f));
+            lyricBand - DockDraw.U(6f));
 
         Rect footer = new Rect(
             panel.x + DockDraw.U(RowInset),
@@ -297,6 +343,13 @@ internal sealed class DockBarView
         Event? current = Event.current;
         if (current == null || current.type == EventType.Repaint)
         {
+            // 全屏氛围层关掉时的兜底：粒子只画在 Dock 面板一圈，同样只在播放时显示。
+            // 全屏层开着时整屏都有粒子，面板层就不重复画了；纯配色主题 (AmbientKind.None) 直接返回。
+            if (_theme.IsAmbient && !AmbientFullscreen && AmbientPlaying)
+            {
+                AmbientBackdrop.Draw(panel, _theme.Ambient, _theme);
+            }
+
             DrawHeader(header, assets);
             DrawProgress(header, assets);
 
@@ -309,7 +362,10 @@ internal sealed class DockBarView
                 DrawRows(content, assets);
             }
 
-            DrawLyrics(lyrics, assets);
+            if (ShowLyrics)
+            {
+                DrawLyrics(lyrics, assets);
+            }
 
             // 提示文字默认是空的（玩家自己绑的键位不需要提示），空串就别白跑一次 Label。
             if (Hints.Length > 0)
@@ -334,14 +390,17 @@ internal sealed class DockBarView
             + (RowsVisible - 1) * DockDraw.U(RowGap)
             + DockDraw.U(RowInset) - DockDraw.U(RowGap);
 
-        height += DockDraw.U(LyricBandHeight);
+        if (ShowLyrics)
+        {
+            height += DockDraw.U(LyricBandHeight);
+        }
 
         return new Rect((Screen.width - width) * 0.5f, DockDraw.U(TopMargin), width, height);
     }
 
     /// <summary>
-    /// 歌词带：一条细分隔线 + 当前行 + 下一行。歌词由 Lyriclib 解析并算出当前句，
-    /// 这里只负责显示，没有歌词时显示宿主给的说明文字，面板高度始终不变。
+    /// 歌词带：两端渐隐的分隔线 + 当前行（可按播放进度逐字动效）+ 下一行。
+    /// 时间轴来自同名 .lrc；找不到时退回 Lyriclib 给出的整行文本，面板高度始终不变。
     /// </summary>
     private void DrawLyrics(Rect band, DockThemeAssets assets)
     {
@@ -358,12 +417,43 @@ internal sealed class DockBarView
 
         try
         {
-            DockDraw.Fill(new Rect(band.x, band.y, band.width, Mathf.Max(1f, DockDraw.U(1f))),
-                          DockDraw.WithAlpha(_theme.Accent, 0.22f));
+            // 垂直渐变底光：贴着分隔线最亮、往下二次衰减到全透明，比纯色平涂更有层次，
+            // 环境主题下也和氛围层衔接得更自然；两端渐隐分隔线保持不变。
+            GUI.DrawTexture(band, assets.LyricBackdrop, ScaleMode.StretchToFill, true);
+            GUI.DrawTexture(
+                new Rect(band.x, band.y, band.width, Mathf.Max(1f, DockDraw.U(1.5f))),
+                assets.LyricRule,
+                ScaleMode.StretchToFill,
+                true);
 
-            string line = LyricLine;
-            if (string.IsNullOrEmpty(line))
+            LyricTimeline? timeline = LyricSource;
+            int index = timeline != null ? timeline.FindLine(LyricTime) : -1;
+            LyricLineData? line = timeline != null ? timeline.LineAt(index) : null;
+
+            if (index != _lyricActiveIndex)
             {
+                _lyricActiveIndex = index;
+                _lyricLineSwap = Time.unscaledTime;
+            }
+
+            // 行进入动画：换行后 0.28 秒内淡入并轻轻上浮，不再「啪」一下硬切。
+            float appear = Mathf.Clamp01((Time.unscaledTime - _lyricLineSwap) / 0.28f);
+            float ease = appear * appear * (3f - 2f * appear);
+            float rise = (1f - ease) * DockDraw.U(6f);
+            float lineAlpha = alpha * (0.4f + 0.6f * ease);
+
+            Rect current = new Rect(band.x, band.y + DockDraw.U(10f) + rise, band.width, DockDraw.U(26f));
+            string text = line != null ? line.Text : LyricLine;
+
+            if (string.IsNullOrEmpty(text))
+            {
+                // 有时间轴但还没到下一句 = 间奏：画三个错相呼吸的柔光点，比文字占位轻盈。
+                if (timeline != null && timeline.NextNonEmpty(index) != null)
+                {
+                    DrawInterlude(band, assets, lineAlpha);
+                    return;
+                }
+
                 string placeholder = LyricPlaceholder;
                 if (!string.IsNullOrEmpty(placeholder))
                 {
@@ -373,13 +463,70 @@ internal sealed class DockBarView
                 return;
             }
 
-            Rect current = new Rect(band.x, band.y + DockDraw.U(10f), band.width, DockDraw.U(26f));
-            GUI.Label(current, line, assets.LyricLine);
+            _glyphsDrawn = false;
+            _sungWidth = 0f;
 
-            string next = LyricNextLine;
+            // 经典模式、没有时间轴、或行太长会挤出面板时，退回整行居中，保证不裁字不变形。
+            if (line == null || LyricMode == LyricDisplayMode.Classic)
+            {
+                GUI.color = new Color(1f, 1f, 1f, lineAlpha);
+                GUI.Label(current, text, assets.LyricLine);
+            }
+            else
+            {
+                line.Measure(assets.LyricGlyph, assets.LyricGlyph.fontSize);
+                if (line.TotalWidth > current.width * 0.98f)
+                {
+                    GUI.color = new Color(1f, 1f, 1f, lineAlpha);
+                    GUI.Label(current, text, assets.LyricLine);
+                }
+                else
+                {
+                    DrawGlyphs(current, line, assets, lineAlpha);
+                }
+            }
+
+            // 卡拉 OK 进度细线：居中垫在文字正下方，宽度与文字等宽，
+            // 填充按已唱字素的实际宽度累加，和逐字动画完全同步。
+            if (line != null && _glyphsDrawn && line.TotalWidth > 0f)
+            {
+                float trackWidth = line.TotalWidth;
+                float trackX = current.x + (current.width - trackWidth) * 0.5f;
+                float trackY = current.yMax + DockDraw.U(3f);
+                float trackH = Mathf.Max(1f, DockDraw.U(2f));
+
+                DockDraw.Fill(
+                    new Rect(trackX, trackY, trackWidth, trackH),
+                    DockDraw.WithAlpha(_theme.Accent, 0.18f * lineAlpha));
+
+                if (_sungWidth > 0f)
+                {
+                    GUI.color = new Color(1f, 1f, 1f, lineAlpha);
+                    GUI.DrawTexture(
+                        new Rect(trackX, trackY, trackWidth * Mathf.Clamp01(_sungWidth / line.TotalWidth), trackH),
+                        assets.LyricProgress,
+                        ScaleMode.StretchToFill,
+                        true);
+                }
+            }
+
+            string next = timeline != null
+                ? timeline.NextNonEmpty(index)?.Text ?? string.Empty
+                : LyricNextLine;
             if (!string.IsNullOrEmpty(next))
             {
-                Rect nextRect = new Rect(band.x, band.y + DockDraw.U(36f), band.width, DockDraw.U(20f));
+                // 下一句小字随「快接上了」逐渐变亮：剩余时间不足当前行窗口 40% 后开始爬升。
+                float nextAlpha = lineAlpha * 0.62f;
+                LyricLineData? upcoming = timeline != null ? timeline.NextNonEmpty(index) : null;
+                if (line != null && upcoming != null)
+                {
+                    float window = Mathf.Max(0.5f, upcoming.Time - line.Time);
+                    float near = Mathf.Clamp01(1f - (upcoming.Time - LyricTime) / (window * 0.4f));
+                    nextAlpha = lineAlpha * Mathf.Lerp(0.62f, 1f, near);
+                }
+
+                GUI.color = new Color(1f, 1f, 1f, nextAlpha);
+                Rect nextRect = new Rect(band.x, band.y + DockDraw.U(36f) + rise * 0.5f, band.width, DockDraw.U(20f));
                 GUI.Label(nextRect, next, assets.LyricNextLine);
             }
         }
@@ -387,6 +534,104 @@ internal sealed class DockBarView
         {
             // GUI.color 是全局状态，不还原会把后面所有控件一起染透明。
             GUI.color = previous;
+        }
+    }
+
+    /// <summary>间奏呼吸点：三个相位错开的柔光圆斑，表示歌词正在等下一句进来。</summary>
+    private void DrawInterlude(Rect band, DockThemeAssets assets, float alpha)
+    {
+        float size = DockDraw.U(11f);
+        float gap = DockDraw.U(22f);
+        float x = band.x + (band.width - gap * 2f) * 0.5f - size * 0.5f;
+        float y = band.y + band.height * 0.5f - size * 0.5f;
+        Color accent = _theme.Accent;
+
+        for (int i = 0; i < 3; i++)
+        {
+            float phase = Time.unscaledTime * 2.2f - i * 0.6f;
+            float a = alpha * (0.16f + 0.34f * (0.5f + 0.5f * Mathf.Sin(phase)));
+            GUI.color = new Color(accent.r, accent.g, accent.b, a);
+            GUI.DrawTexture(new Rect(x + i * gap, y, size, size), assets.LyricDot, ScaleMode.StretchToFill, true);
+        }
+    }
+
+    /// <summary>
+    /// 逐字绘制当前句：字素和宽度都来自时间轴缓存，每行只按播放位置做一次二分，
+    /// 之后纯循环改 GUI.color + GUI.Label，全程零字符串拼接、零对象分配。
+    /// </summary>
+    private void DrawGlyphs(Rect current, LyricLineData line, DockThemeAssets assets, float alpha)
+    {
+        const float KaraokeFade = 0.18f;
+        const float TypewriterFlash = 0.16f;
+
+        float x = current.x + (current.width - line.TotalWidth) * 0.5f;
+        float y = current.y;
+        float h = current.height;
+        float u = DockDraw.U(1f);
+        int sung = line.GlyphIndexAt(LyricTime);
+        _glyphsDrawn = true;
+
+        Color unsung = _theme.TextMuted;
+        Color bright = _theme.TextBright;
+        Color hot = _theme.Selected;
+
+        for (int i = 0; i < line.Glyphs.Length; i++)
+        {
+            float width = line.GlyphWidths[i];
+
+            if (i < sung)
+            {
+                _sungWidth += width;
+            }
+
+            if (LyricMode == LyricDisplayMode.Typewriter)
+            {
+                if (i >= sung)
+                {
+                    break;
+                }
+
+                float age = LyricTime - line.GlyphTimes[i];
+                Color typed = age < TypewriterFlash
+                    ? Color.Lerp(hot, bright, Mathf.Clamp01(age / TypewriterFlash))
+                    : bright;
+                GUI.color = new Color(typed.r, typed.g, typed.b, alpha);
+                GUI.Label(new Rect(x, y, width + u, h), line.Glyphs[i], assets.LyricGlyph);
+                x += width;
+                continue;
+            }
+
+            Color tint;
+            if (LyricMode == LyricDisplayMode.Progressive)
+            {
+                tint = i < sung ? bright : unsung;
+            }
+            else
+            {
+                // 逐字渐变：每个字在自己时间点后 0.18 秒内平滑亮起，前沿带一点强调色高光。
+                float p = Mathf.Clamp01((LyricTime - line.GlyphTimes[i]) / KaraokeFade);
+                tint = Color.Lerp(unsung, bright, p);
+                if (i == sung - 1 && p > 0f && p < 1f)
+                {
+                    tint = Color.Lerp(tint, hot, (1f - Mathf.Abs(p * 2f - 1f)) * 0.55f);
+                }
+            }
+
+            GUI.color = new Color(tint.r, tint.g, tint.b, alpha);
+            GUI.Label(new Rect(x, y, width + u, h), line.Glyphs[i], assets.LyricGlyph);
+            x += width;
+        }
+
+        // 打字机光标：这一句还没打完时闪烁，打完自动消失；细条外再垫一圈强调色柔光。
+        if (LyricMode == LyricDisplayMode.Typewriter && sung < line.Glyphs.Length)
+        {
+            float blink = Mathf.Sin(Time.unscaledTime * 11.4f) > -0.15f ? 0.9f : 0.15f;
+            Rect cursor = new Rect(x + DockDraw.U(3f), y + DockDraw.U(5f), Mathf.Max(1f, DockDraw.U(2f)), h - DockDraw.U(10f));
+
+            DockDraw.Fill(
+                new Rect(cursor.x - DockDraw.U(1.5f), cursor.y - DockDraw.U(1.5f), cursor.width + DockDraw.U(3f), cursor.height + DockDraw.U(3f)),
+                DockDraw.WithAlpha(_theme.Accent, alpha * blink * 0.45f));
+            DockDraw.Fill(cursor, DockDraw.WithAlpha(Color.white, alpha * blink));
         }
     }
 
@@ -405,7 +650,16 @@ internal sealed class DockBarView
     private void DrawHeader(Rect header, DockThemeAssets assets)
     {
         float titleHeight = DockDraw.U(26f);
-        GUI.Label(new Rect(header.x, header.y, header.width * 0.6f, titleHeight), TitleText, assets.Title);
+        float titleX = header.x;
+        if (_theme.IsAmbient)
+        {
+            // 环境主题在标题左侧点一颗氛围色标，和纯配色主题一眼区分开。
+            float mark = DockDraw.U(8f);
+            DockDraw.Fill(new Rect(titleX, header.y + (titleHeight - mark) * 0.5f, mark, mark), _theme.Selected);
+            titleX += DockDraw.U(14f);
+        }
+
+        GUI.Label(new Rect(titleX, header.y, header.width * 0.6f, titleHeight), TitleText, assets.Title);
 
         // 右上角：主题色下拉入口，胶囊上是「中文名 / 英文名」，点一下展开全部主题。
         DockDraw.Capsule(_chip, assets.Row);
@@ -587,15 +841,29 @@ internal sealed class DockBarView
         }
     }
 
-    /// <summary>主题的双语标签：中文名 / 英文原名。</summary>
+    /// <summary>主题的双语标签：中文名 / 英文原名，由 UiTheme 在构造期缓存。</summary>
     private static string ThemeLabel(UiTheme theme)
     {
-        return theme.NameZh + " / " + theme.NameEn;
+        return theme.BilingualLabel;
     }
 
     private static float TextWidth(DockThemeAssets assets, string text, GUIStyle style)
     {
         return style.CalcSize(new GUIContent(text)).x;
+    }
+
+    /// <summary>下拉菜单总行数：14 套纯配色 + 1 行「环境氛围」标题 + 6 套环境主题。</summary>
+    private static int MenuRowCount => UiTheme.All.Length + (UiTheme.All.Length > UiTheme.PaletteCount ? 1 : 0);
+
+    /// <summary>菜单行号映射到主题；分隔标题行返回 null。</summary>
+    private static UiTheme? MenuRowTheme(int row)
+    {
+        if (row < 0 || row >= MenuRowCount || row == UiTheme.PaletteCount)
+        {
+            return null;
+        }
+
+        return UiTheme.All[row < UiTheme.PaletteCount ? row : row - 1];
     }
 
     private Rect MenuRect(DockThemeAssets assets)
@@ -616,7 +884,7 @@ internal sealed class DockBarView
             _menuWidth = width;
         }
 
-        float height = UiTheme.All.Length * DockDraw.U(30f) + DockDraw.U(8f) * 2f;
+        float height = MenuRowCount * DockDraw.U(30f) + DockDraw.U(8f) * 2f;
         return new Rect(_chip.xMax - _menuWidth, _chip.yMax + DockDraw.U(6f), _menuWidth, height);
     }
 
@@ -628,22 +896,35 @@ internal sealed class DockBarView
             return;
         }
 
-        _menu = MenuRect(assets);
+        // _menu 已在 Draw() 里按同一份缓存宽度算好，这里直接用，不重复量文本。
         DockDraw.NineSlice(_menu, assets.Menu, 0.25f, DockDraw.U(16f));
 
         float padding = DockDraw.U(8f);
         float itemHeight = DockDraw.U(30f);
         Vector2 mouse = MousePosition();
 
-        for (int i = 0; i < UiTheme.All.Length; i++)
+        for (int row = 0; row < MenuRowCount; row++)
         {
-            UiTheme theme = UiTheme.All[i];
             Rect item = new Rect(
                 _menu.x + padding,
-                _menu.y + padding + i * itemHeight,
+                _menu.y + padding + row * itemHeight,
                 _menu.width - padding * 2f,
                 itemHeight - DockDraw.U(2f));
 
+            if (row == UiTheme.PaletteCount)
+            {
+                // 分组标题：把「环境氛围场景主题」和前面的纯配色分开。
+                DockDraw.Fill(
+                    new Rect(item.x, item.y + item.height - DockDraw.U(1f), item.width, DockDraw.U(1f)),
+                    DockDraw.WithAlpha(_theme.Accent, 0.35f));
+                GUI.Label(
+                    new Rect(item.x + DockDraw.U(10f), item.y, item.width - DockDraw.U(20f), item.height),
+                    Loc.T("环境氛围 · 场景主题", "Environments · Scene themes"),
+                    assets.Subtitle);
+                continue;
+            }
+
+            UiTheme theme = MenuRowTheme(row)!;
             bool current = string.Equals(theme.Id, _theme.Id, StringComparison.Ordinal);
             if (current)
             {
@@ -701,9 +982,9 @@ internal sealed class DockBarView
         float padding = DockDraw.U(8f);
         float itemHeight = DockDraw.U(30f);
         int hit = Mathf.FloorToInt((mouse.y - _menu.y - padding) / itemHeight);
-        if (hit >= 0 && hit < UiTheme.All.Length)
+        UiTheme? picked = MenuRowTheme(hit);
+        if (picked != null)
         {
-            UiTheme picked = UiTheme.All[hit];
             _menuOpen = false;
             SetTheme(picked);
 
@@ -746,13 +1027,29 @@ internal sealed class DockBarView
 
     private void RebuildAssets()
     {
-        _assets?.Dispose();
+        // 先构建、成功之后再换入并销毁旧的：构建失败（比如在非 OnGUI 上下文被触发）时
+        // 旧资产原样保留，界面顶多用旧配色，绝不会落到「纹理已销毁、每帧抛 NRE」的死局。
+        DockThemeAssets? next;
+        try
+        {
+            next = DockThemeAssets.Build(_theme, Scale);
+        }
+        catch (Exception ex)
+        {
+            Plugin.Log?.LogWarning(Loc.T(
+                $"主题资产生成失败，保留当前界面配色：{ex.Message}",
+                $"Building the theme assets failed; keeping the current look: {ex.Message}"));
+            return;
+        }
+
+        DockThemeAssets? old = _assets;
         _assetsScale = Scale;
-        _assets = DockThemeAssets.Build(_theme, _assetsScale);
+        _assets = next;
 
         // 字号随分辨率变了，之前量出来的宽度全部作废。
         _chipWidth = -1f;
         _menuWidth = -1f;
+        old?.Dispose();
     }
 
     /// <summary>

@@ -12,7 +12,7 @@ https://github.com/MaverickMOXL/LCMusicplayer
 
 屏幕上方一条透明的五格卷轴音乐栏：滚一滚选歌，动作键自己绑。
 
-本模组由本人前作 LethalVoiceHotkey 延续而来（同一作者的原创作品），按本模组的定位重写并精简——只保留「歌单卷轴 + 主题配色」这一件事。五套主题配色 **Aurora / Classic / Sakura / Mint / Obsidian** 原封不动保留，色值一个没动，并与前作同步补齐 **Deep Dark / Darcula / Unreal** 三套（现共八套）；按键交给 **LethalCompany_InputUtils** 管，出厂一个键都不占；主题色交给 **LethalConfig** 管。Dock 栏背景是透明的，开着照样能看清游戏画面。
+本模组由本人前作 LethalVoiceHotkey 延续而来（同一作者的原创作品），按本模组的定位重写并精简——只保留「歌单卷轴 + 主题配色」这一件事。原有八套主题 **Aurora / Classic / Sakura / Mint / Obsidian / DeepDark / Darcula / Unreal** 色值一个没动，本次发布新增六套 OKLCH 科学色板 **Nocturne / Ember / Volt / Abyss / Glacier / Parchment**（含首次提供的浅色模式），并加入六套**环境主题** **冰川 / 地狱 / 星海 / 幽林 / 沙海 / 霓虹雨**（播放时全屏粒子氛围动效，不只是换色），现共二十套，全部通过 WCAG 2.1 AA 对比度校验；还给 Dock 歌词加上逐字显示 / 逐字渐变 / 打字机等四种按播放进度驱动的显示方式，更进一步——**以 Lyriclib 为前置时接管它 HUD 的显示样式**（解析与时间轴仍走 Lyriclib，只有「画」换成我们的主题渲染）；按键交给 **LethalCompany_InputUtils** 管，出厂一个键都不占；主题色与歌词动效交给 **LethalConfig** 管。Dock 栏背景是透明的，开着照样能看清游戏画面。
 
 > 本模组是纯本地播放器：音乐只在你的机器里响，不影响麦克风，也不发给房间里的其他玩家。
 
@@ -90,11 +90,43 @@ https://github.com/MaverickMOXL/LCMusicplayer
 
 ### 歌词显示
 
-需要同时装上并启用 **Lyriclib** 才会生效：
+本版本起两处歌词显示各自独立开关，**默认都启用**，玩家想只看其中一处或全关都行，改完立即生效、无需重启：
 
-- 当前句 + 下一句会显示在 Dock 底部歌词带上，并同步推给 Lyriclib 自己的 HUD 一起展示。
+| 配置项 | 控制范围 | 默认值 |
+| --- | --- | --- |
+| `显示本模组歌词` / `Show dock lyrics` | Dock 底部那条歌词带（当前句 + 下一句）；关掉后 Dock 不再给它留高度 | `true` |
+| `显示 Lyriclib 歌词` / `Show Lyriclib lyrics` | Lyriclib 自己画在屏幕上的歌词 HUD；关掉后不影响 Dock 歌词带，后台仍照常解析 `.lrc` | `true` |
+| `接管 Lyriclib HUD 样式` / `Restyle Lyriclib HUD` | 用本模组的主题样式接管 Lyriclib HUD 的显示层（见下），关掉恢复 Lyriclib 原生样式 | `true` |
+| `隐藏接管 HUD 背景` / `Hide restyled HUD backdrop` | 隐藏接管 HUD 的深色面板底：开启后只留文字 / 进度线 / 间奏点，文字自动换成高亮浅色 + 黑描边 | `false` |
+| `歌词显示方式` / `Lyric display style` | Dock 歌词带与接管 HUD 的四种逐字 / 整行动效（见下） | `Karaoke` |
+
+#### Lyriclib HUD 样式接管（本版本新增）
+
+Lyriclib 依然是**前置**：找歌词、解析 `.lrc`、时间轴、同步偏移、外部音乐源 auto-detect 全都照旧走它。接管只发生在**显示**这一层——把它的 TMP HUD 收起（公开 API `SetLyricsVisible(false)`），在同一位置（热键栏上方）用本模组 IMGUI 重画：
+
+- 主题化胶囊面板（底色 / 描边 / 文字全部跟随当前 20 套主题之一），配 Dock 歌词带同款行进入动画、逐字卡拉 OK、进度细线、下一句渐显、间奏呼吸点与打字机柔光光标；
+- 本模组播放时逐帧用本地播放时钟（比 Lyriclib 的 25Hz 反射推送更新鲜）；播放**别的 mod 的音乐**时走 Lyriclib 公开 API（`PlaybackTime` / `CurrentLyricPath`），按它给的歌词文件路径加载逐字时间轴；
+- 逐字时间轴解析不到时自动退回 Lyriclib 的整行文本，绝不空白；暂停超过等待秒数时与 Dock 歌词带一起渐隐；
+- 关掉这个开关立即恢复 Lyriclib 原生样式，无需重启。
+
+#### 四种歌词显示方式（本版本新增）
+
+按**已播放歌词的真实进度**驱动，换歌时读一次音频旁的同名 `.lrc` 时间轴，逐帧跟着播放位置走，暂停时进度冻结、继续播放无缝衔接：
+
+| 方式 | 效果 |
+| --- | --- |
+| `Classic` 经典整行 | 整句一次显示，保持早期版本的原观感 |
+| `Progressive` 逐字显示 | 已唱到的字逐个点亮为亮色，未唱字保持柔和暗色，利落分明 |
+| `Karaoke` 逐字渐变（默认） | 卡拉 OK 式：每个字在自己时间点后 0.18 秒内平滑由暗转亮，前沿带强调色高光 |
+| `Typewriter` 打字机 | 文字按演唱进度逐字打入，新字带短暂高亮，句末前闪烁光标 |
+
+- **时间轴适配**：优先读增强 LRC 的 `<mm:ss.xx>` 逐字时间戳；普通行级 LRC 按「本行起点 → 下一行起点」划分窗口，再按字符权重（汉字 1、字母 0.58、标点 0.35、空格 0.25）分配每个字的起始时间，中英混排节奏更贴近演唱。支持 UTF-8 BOM、`[offset:±ms]`、一行多个时间戳与空行间奏；emoji 按字素切分不会拆成乱码。
+- **不依赖 Lyriclib**：即使没装 Lyriclib，只要音频旁有同名 `.lrc`，Dock 照样能逐字显示；找不到 `.lrc` 时退回 Lyriclib 的整行文本，并给出对应提示。
+- 歌词带的样式本版本整体精修：竖直渐变底光（贴线最亮、往下二次衰减）、换行时 0.28 秒淡入上浮的行进入动画、与逐字动画完全同步的卡拉 OK 进度细线（按已唱字素实际宽度填充、左右渐变）、下一句小字随「快接上了」逐渐变亮、间奏空窗显示三个错相呼吸的柔光点、打字机光标带强调色柔光。环境主题下与全屏粒子氛围自然融合。
+- 逐字字形宽度按字号缓存，切歌 / 换分辨率才重测一次；逐帧只有二分查行 + 逐字 `GUI.Label`，零字符串拼接、零对象分配。预览页 `design-tokens/theme-preview.html` 可直接切换四种动效对比。
+
+- 两处显示开关都关时完全不调用 Lyriclib，连反射推送都省掉；只开 Dock 时省去 Lyriclib HUD 开关，只开 Lyriclib HUD 时省去把句子读回 Dock 的反射。
 - 切换曲目或暂停超过配置的等待秒数后，歌词会自动渐隐收起，再次播放才重新淡出。
-- 找不到歌词时会有对应提示（例如「歌词：××× 没有同名 .lrc 歌词」、「歌词：未检测到已启用的 Lyriclib」等），方便排查。
 
 ### 主题配色
 
@@ -105,13 +137,36 @@ https://github.com/MaverickMOXL/LCMusicplayer
 | Sakura | `sakura` | 樱花红 | 粉红柔光，浅色系里最讨喜的一档 |
 | Mint | `mint` | 薄荷青 | 青绿清爽，长时间看不累 |
 | Obsidian | `obsidian` | 黑曜石 | 近黑底 + 银灰描边，最沉稳，适合夜间和暗场景 |
-| DeepDark | `deepdark` | 深空黑 | 中性灰底 + 冰蓝点缀，几乎没有色相，八套里最平最素的一档 |
+| DeepDark | `deepdark` | 深空黑 | 中性灰底 + 冰蓝点缀，几乎没有色相，原版里最平最素的一档 |
 | Darcula | `darcula` | 达尔库拉 | 暖石墨面板 + 经典蓝与琥珀，像在 JetBrains 编辑器里听歌 |
 | Unreal | `unreal` | 虚幻蓝 | 蓝黑底 + 电光青，圆角外壳配雪层质感，最抓眼的一套 |
+| Nocturne | `nocturne` | 夜曲紫 | 本版本新增 · 深靛紫玻璃 + 薰衣草高光，低彩度冷调暗夜 |
+| Ember | `ember` | 余烬橙 | 本版本新增 · 暖炭黑底 + 琥珀余烬，工业复古炉火感 |
+| Volt | `volt` | 电极绿 | 本版本新增 · 石墨黑底 + 荧光青柠，赛博仪表盘高辨识度 |
+| Abyss | `abyss` | 深海青 | 本版本新增 · 深海蓝绿 + 生物荧光青，幽闭冷色氛围 |
+| Glacier | `glacier` | 霜白 | 本版本新增 · **浅色模式**，冷白霜面 + 钴蓝，白天/高亮场景不刺眼 |
+| Parchment | `parchment` | 羊皮纸 | 本版本新增 · **浅色模式**，暖象牙纸面 + 赤陶赭红，复古书页质感 |
+
+> 新增的六套基于 OKLCH 感知均匀色阶推导，文字、状态色、胶囊、选中行等 22 组关键搭配全部达到 WCAG 2.1 AA（正文 ≥ 4.5:1）。色板在编译期固化成静态 `Color`，换主题零逐帧计算；圆角纹理生成也改用平方距离预筛，切主题更跟手。
+
+### 环境主题（本版本新增）
+
+不只是换颜色：**正在播放音乐时**，每套环境主题的**轻量动态粒子**（霜雪 / 余烬 / 星点 / 萤火 / 风沙 / 雨丝）会飘满整个屏幕（默认开启，可在 LethalConfig 关掉改为只在 Dock 附近显示），淡入淡出与「渐入渐出时长」同步，暂停或没放歌时特效平滑隐去；标题左侧还会亮起一颗氛围色标。环境主题**不改变 Dock 的外观**——没有背景纹理、不压暗游戏画面，卷轴和纯配色主题长得一样，氛围全部来自粒子。下拉菜单里以「环境氛围 · 场景主题」分组列在纯配色下方。
+
+| 主题 | id | 中文名 | 动态粒子 |
+| --- | --- | --- | --- |
+| GlacierCave | `glaciercave` | 冰川 | 缓缓飘落的霜雪 |
+| Inferno | `inferno` | 地狱 | 不断上升的余烬 |
+| Astral | `astral` | 星海 | 呼吸闪烁的星光 |
+| Verdant | `verdant` | 幽林 | 游动的萤火虫 |
+| Dunes | `dunes` | 沙海 | 横向漂移的细沙 |
+| NeonRain | `neonrain` | 霓虹雨 | 斜落的雨丝 |
+
+> 粒子用预分配数组原地更新，零 GC 分配、不影响游戏随机数序列；面板层 28 颗、全屏层 72 颗，主题没选中或没在播放时整层退到透明后每帧只剩一个 `MoveTowards`，恢复完全零开销。动效预览见 `design-tokens/theme-preview.html`。
 
 改主题的两种方式任选一种（都是同一处配置，改完全场景生效）：
 
-1. Dock 右上角点开主题下拉菜单，选「极光蓝 / Aurora」这种双语文案那一项；
+1. Dock 右上角点开主题下拉菜单，在「环境氛围」分组或纯配色列表里选双语文案那一项；
 2. 装了 LethalConfig 的话，在游戏内设置面板的「外观 → 主题色」里直接下拉选；
    没装 LethalConfig 就手改 `BepInEx/config/maverickmoxl.LCMusicplayer.cfg` 的 `[外观] 主题色`。
 
@@ -153,11 +208,17 @@ https://github.com/MaverickMOXL/LCMusicplayer
 | 播放 | 切歌模式 | `Sequential` | `PlayOnce` / `RepeatOne` / `Shuffle` / `Sequential` |
 | 播放 | 切歌渐入渐出 | `true` | 开播淡入、结尾淡出，关掉就是直接硬切 |
 | 播放 | 渐入渐出时长（秒） | `3` | 开头淡入、结尾淡出各占多少秒 |
-| 外观 | 主题色 | `Aurora` | `Aurora` / `Classic` / `Sakura` / `Mint` / `Obsidian` / `DeepDark` / `Darcula` / `Unreal` |
+| 外观 | 主题色 | `Aurora` | 共 20 套：纯配色 14 套 `Aurora` / `Classic` / `Sakura` / `Mint` / `Obsidian` / `DeepDark` / `Darcula` / `Unreal` / `Nocturne` / `Ember` / `Volt` / `Abyss` / `Glacier` / `Parchment`，环境主题 6 套 `GlacierCave` / `Inferno` / `Astral` / `Verdant` / `Dunes` / `NeonRain` |
 | 外观 | 正在播放卡片大小比例 | `1` | 0.5 ~ 2.5，大屏看不清调大，嫌挡视线调小 |
 | 曲库 | 音乐文件夹 | 空 | 留空 = 使用插件目录下 `LCMusicplayer/Music`；也可填绝对路径（支持环境变量展开） |
 | 曲库 | 打开时重新扫描 | `true` | 每次打开 Dock 重读文件夹，新歌免重启 |
 | 曲库 | 额外曲目文件夹 | 空 | 留空 = 不启用；填入一个或多个绝对路径即可将外部音频目录加入播放列表（详见下方“多文件夹填写方法”） |
+| 歌词 | 显示本模组歌词 | `true` | 开关 Dock 底部歌词带，关掉后不再占歌词带高度 |
+| 歌词 | 显示 Lyriclib 歌词 | `true` | 开关 Lyriclib 自己画的 HUD，关掉不影响 Dock 歌词带 |
+| 歌词 | 接管 Lyriclib HUD 样式 | `true` | 用本模组主题样式重画 Lyriclib HUD（解析仍走 Lyriclib） |
+| 歌词 | 隐藏接管 HUD 背景 | `false` | 去掉接管 HUD 的深色面板底，文字换高亮浅色 + 黑描边，不挡画面 |
+| 外观 | 环境粒子全屏氛围 | `true` | 环境主题播放音乐时粒子铺满整个屏幕，淡入淡出与「渐入渐出时长」同步；关掉则只在 Dock 附近显示 |
+| 歌词 | 歌词显示方式 | `Karaoke` | `Classic` / `Progressive` / `Karaoke`（逐字渐变）/ `Typewriter`（打字机） |
 | 歌词 | 暂停后自动收起歌词的等待秒数 | `5` | 停这么久之后歌词自动消失，填 0 表示从不收起 |
 
 > 所有配置项的分组名、名称与说明都会跟着「通用 → 语言」切换中英文：英文模式下 cfg 里写的是 `[Playback] Volume`，中文模式下是 `[播放] 音量`；从 0.1.8 升级上来时会自动把旧中文键里的值搬过来，不用重填。`General → Language` 这一项本身键名固定（它要是跟着变，重启就读回 `Auto` 了）。**按键不在这里**，全部在游戏「设置 → 按键绑定 → LCMusicplayer」里改。装了 LethalConfig 就是图形化的下拉 / 勾选，没装手改 cfg 也一样生效。
@@ -234,7 +295,7 @@ dotnet build src/LCMusicplayer/LCMusicplayer.csproj -c Release -p:PublishTS=true
 ## 原创与来源
 
 - 本模组的全部代码由本人独立设计与实现：曲库扫描、解码播放、Dock 栏绘制、封面卡片、主题渲染、歌词对接、配置系统与中英文本地化都是从零编写的，没有复制、反编译或挪用其他模组与第三方库的源码。外部调用只有 BepInEx、LethalCompany_InputUtils、LethalConfig、Lyriclib 的公开接口，没有任何私有代码被搬运。
-- 界面思路、配色方案与 Dock 布局来自本人前作 LethalVoiceHotkey（Thunderstore 搜同名模组即可），属于同一作者的延续开发，八套主题色值沿用前作设定。
+- 界面思路、配色方案与 Dock 布局来自本人前作 LethalVoiceHotkey（Thunderstore 搜同名模组即可），属于同一作者的延续开发，前八套主题色值沿用前作设定；新增的六套由 OKLCH 语义色板独立生成，六套环境主题在 OKLCH 色板之上加了播放时全屏粒子氛围动效，附 `design-tokens/` 方便复现。
 - 右上角封面卡片的构图思路源自本人此前使用的私人模组 MoreGameplayDLCinfo，是在取得原作者明确许可与授权之后，参考其构图思路独立实现的，不是未授权搬运，也不含对方的核心逻辑代码。
 - 音频标签解析（ID3v2 / Vorbis Comment）是手写字节级解析，刻意不依赖 TagLib 一类的第三方标签库，玩家不需要为此多装一个依赖。
 
@@ -267,7 +328,7 @@ dotnet build src/LCMusicplayer/LCMusicplayer.csproj -c Release -p:PublishTS=true
 
 A transparent five-slot scroll music bar at the top of your screen: roll to pick a song, bind action keys yourself.
 
-This mod continues the author's earlier work LethalVoiceHotkey (same author, original work) and was rewritten and slimmed down for a single job: playing local audio as background music. All five original theme palettes (**Aurora / Classic / Sakura / Mint / Obsidian**) are kept exactly as they are with zero color changes, joined by **Deep Dark / Darcula / Unreal** from the same earlier mod — eight in total; keys are managed by **LethalCompany_InputUtils** and leave every key unbound out of the box; the theme color is controlled by **LethalConfig**. The Dock bar has no opaque backing so you can still see through the game world when it's open.
+This mod continues the author's earlier work LethalVoiceHotkey (same author, original work) and was rewritten and slimmed down for a single job: playing local audio as background music. The original eight palettes (**Aurora / Classic / Sakura / Mint / Obsidian / DeepDark / Darcula / Unreal**) are kept byte-for-byte, joined in this release by six OKLCH-generated palettes (**Nocturne / Ember / Volt / Abyss / Glacier / Parchment**, including the first light themes) and by six **environment themes** (**Glacier Cave / Inferno / Astral / Verdant / Dunes / Neon Rain**) with fullscreen particle ambience while music plays — twenty in total, all passing WCAG 2.1 AA contrast checks; this release adds four playback-driven lyric styles (progressive, karaoke gradient, typewriter and classic) to the dock band, and goes one step further — **with Lyriclib as the prerequisite, the display layer of its HUD is restyled** (parsing and timing still run in Lyriclib; only the drawing is replaced with our themed rendering); keys are managed by **LethalCompany_InputUtils** and leave every key unbound out of the box; themes and lyric styles are controlled by **LethalConfig**. The Dock bar has no opaque backing so you can still see through the game world when it's open.
 
 > This mod is a purely local player: music only plays on your own machine — it never touches your microphone or sends audio to other players in the room.
 
@@ -343,9 +404,42 @@ Every time a new track starts (hotkey skip, wheel selection, auto-next, random c
 
 ### Lyrics display
 
-Requires both installing and enabling **Lyriclib**:
+The two lyric surfaces have independent toggles, **both on by default**, so you can keep either one or turn both off. Changes apply immediately without a restart:
 
-- Current and next lines render on the dock's lyric band and sync to Lyriclib's own HUD simultaneously.
+| Config entry | Controls | Default |
+| --- | --- | --- |
+| `Show dock lyrics` | The dock's lyric band (current and next line); turning it off also reclaims its height | `true` |
+| `Show Lyriclib lyrics` | The lyric HUD drawn by Lyriclib itself; turning it off leaves the dock band intact while `.lrc` parsing continues in the background | `true` |
+| `Restyle Lyriclib HUD` | Take over the display layer of Lyriclib's HUD with this mod's themed rendering (see below); turning it off restores Lyriclib's native look | `true` |
+| `Hide restyled HUD backdrop` | Hide the takeover HUD's dark panel backdrop: only text / progress line / interlude dots remain, with bright text colors and a black outline | `false` |
+| `Lyric display style` | Four per-character / full-line animation styles shared by the dock band and the takeover HUD (see below) | `Karaoke` |
+
+#### Lyriclib HUD restyling (new in this release)
+
+Lyriclib remains the **prerequisite**: finding lyrics, parsing `.lrc`, timing, sync offsets and auto-detecting other mods' music all keep going through its engine. The takeover only happens at the **display** layer — its TMP HUD is hidden via the public `SetLyricsVisible(false)` API and redrawn in the same spot (above the hotbar) with this mod's IMGUI:
+
+- A themed capsule panel (background / border / text all follow the current one of 20 themes) with the same dock-band line-entrance animation, per-character karaoke, progress hairline, brightening next-line preview, interlude breathing dots and glowing typewriter caret;
+- When this mod's own player is the source, the overlay steps with the local playback clock every frame (fresher than Lyriclib's 25 Hz reflection push); when **another mod's music** plays, data comes from Lyriclib's public API (`PlaybackTime` / `CurrentLyricPath`) and the per-character timeline is loaded from the lyric file it reports;
+- If no per-character timeline can be parsed, it falls back to Lyriclib's full line — never blank; on pause it fades out together with the dock band;
+- Turning the switch off instantly restores Lyriclib's native look, no restart needed.
+
+#### Four lyric display styles (new in this release)
+
+Driven by the **actual playback position** of the current song: on track change the mod reads the matching `.lrc` next to the audio once, then advances character-by-character with playback (freezing on pause and resuming seamlessly):
+
+| Style | Effect |
+| --- | --- |
+| `Classic` | Shows the whole line at once, preserving the original look of earlier versions |
+| `Progressive` | Characters light up one by one in bright text while upcoming ones stay muted |
+| `Karaoke` (default) | Smooth per-character 0.18s fade from muted to bright with an accent highlight at the leading edge |
+| `Typewriter` | Characters type in as they are sung, with a brief highlight on new characters and a blinking caret until the line completes |
+
+- **Timeline adaptation**: enhanced LRC `<mm:ss.xx>` word timestamps are used when present; for ordinary line-timestamped LRCs, each line's window runs from its own timestamp to the next one, and character start times are distributed by weight (CJK 1, letter 0.58, punctuation 0.35, whitespace 0.25) so mixed Chinese/English lyrics follow the singing pace. UTF-8 BOM, `[offset:±ms]`, multiple timestamps per line and blank interlude lines are all supported; emoji are split by grapheme so they never break in half.
+- **No Lyriclib dependency**: dock-side synced lyrics work from a matching `.lrc` even if Lyriclib is not installed; without an `.lrc`, the dock falls back to Lyriclib's full line and shows a helpful hint.
+- The lyric band was fully restyled in this release: a vertical gradient underglow (brightest at the rule, quadratic fade downward), a 0.28s fade-and-rise entrance animation on line change, a karaoke progress hairline perfectly synced with the per-glyph animation (filled by the actual sung glyph width, gradient from accent to transparent), a next-line preview that brightens as the following line approaches, three soft breathing dots during instrumental gaps, and an accent-glow caret for the typewriter. It blends naturally with the fullscreen particle ambience under ambient themes.
+- Glyph widths are measured once per font size and cached; each frame only does a binary line lookup plus per-glyph `GUI.Label` with zero string building and zero allocations. Compare all four styles in `design-tokens/theme-preview.html`.
+
+- With both toggles off, Lyriclib is not called at all (no reflection push); dock-only skips Lyriclib's HUD toggle, and Lyriclib-only skips reflecting the lyric lines back into the dock.
 - Lyrics automatically hide when paused longer than the configured wait time and reappear on resume.
 - Helpful hints appear when lyrics are unavailable (e.g., "no matching .lrc", "Lyriclib not detected").
 
@@ -358,13 +452,36 @@ Requires both installing and enabling **Lyriclib**:
 | Sakura | `sakura` | Cherry Red | Soft pink glow, sweetest light option |
 | Mint | `mint` | Mint Green | Fresh teal-green easy on long sessions |
 | Obsidian | `obsidian` | Black Obsidian | Near-black with silver strokes, calmest choice for night scenes |
-| DeepDark | `deepdark` | Deep Dark | Neutral greys with an ice-blue accent, the flattest of the skins |
+| DeepDark | `deepdark` | Deep Dark | Neutral greys with an ice-blue accent, the flattest of the original skins |
 | Darcula | `darcula` | Darcula | Warm graphite panels with the JetBrains blue-and-amber pairing |
 | Unreal | `unreal` | Unreal | Blue-black panels with an electric cyan accent, the showcase skin |
+| Nocturne | `nocturne` | Nocturne | New in this release · Deep indigo glass with lavender highlights, Linear-like calm |
+| Ember | `ember` | Ember | New in this release · Warm charcoal with amber embers, cozy industrial mood |
+| Volt | `volt` | Volt | New in this release · Graphite with electric lime, high-visibility cyber console |
+| Abyss | `abyss` | Abyss | New in this release · Deep ocean teal with bioluminescent cyan |
+| Glacier | `glacier` | Glacier | New in this release · **Light mode**, cool frost white with cobalt blue |
+| Parchment | `parchment` | Parchment | New in this release · **Light mode**, warm ivory paper with terracotta |
+
+> The new palettes are derived from OKLCH semantic design tokens; all 22 critical foreground/background pairs pass WCAG 2.1 AA (≥ 4.5:1). Colors are baked into static `Color` fields at compile time (zero per-frame math), and rounded texture generation now pre-filters pixels with squared distance so switching skins stays snappy.
+
+### Environment themes (new in this release)
+
+More than a recolor: **while music is playing**, each environment theme's **lightweight particle layer** (snow / embers / stars / fireflies / sand / rain) drifts across the whole screen (on by default; switch to dock-only in LethalConfig), fading in and out with the same duration as track transitions; effects fade away smoothly when paused or stopped. A small accent marker also lights up next to the dock title. Ambient themes **do not change the dock's look** — no backdrop texture, no darkening, the scroll looks identical to the plain palettes; the atmosphere comes entirely from the particles. In the dropdown they are grouped under "Environments · Scene themes" below the plain palettes.
+
+| Theme | id | Chinese name | Particles |
+| --- | --- | --- | --- |
+| GlacierCave | `glaciercave` | 冰川 | Drifting snowflakes |
+| Inferno | `inferno` | 地狱 | Rising embers |
+| Astral | `astral` | 星海 | Twinkling starlight |
+| Verdant | `verdant` | 幽林 | Wandering fireflies |
+| Dunes | `dunes` | 沙海 | Blowing sand |
+| NeonRain | `neonrain` | 霓虹雨 | Slanted raindrops |
+
+> Particles live in pre-allocated struct arrays with zero GC allocations and never touch `UnityEngine.Random`; 28 around the dock plus 72 across the screen. When the theme is deselected or playback stops, the whole layer fades to zero and the per-frame cost drops to a single `MoveTowards`. See `design-tokens/theme-preview.html` for a visual reference.
 
 Two ways to change themes (both control the exact same setting):
 
-1. Open the dropdown capsule in the dock's upper-right corner and select one of the bilingual entries like "Polar Blue / Aurora";
+1. Open the dropdown capsule in the dock's upper-right corner and pick a bilingual entry from either the palette list or the Environments group;
 2. If LethalConfig is installed, choose directly in Game Settings -> Appearance -> Theme Color;
    Otherwise edit `[外观] 主题色` in `BepInEx/config/maverickmoxl.LCMusicplayer.cfg`.
 
@@ -406,11 +523,17 @@ File location: `Lethal Company/BepInEx/config/maverickmoxl.LCMusicplayer.cfg`
 | Playback | Play mode | `Sequential` | `PlayOnce` / `RepeatOne` / `Shuffle` / `Sequential` |
 | Playback | Fade transitions | `true` | Smooth fades across cuts; false means instant switching |
 | Playback | Fade duration (seconds) | `3` | How many seconds fade-in/out last |
-| Appearance | Theme color | `Aurora` | `Aurora` / `Classic` / `Sakura` / `Mint` / `Obsidian` / `DeepDark` / `Darcula` / `Unreal` |
+| Appearance | Theme color | `Aurora` | 20 presets: 14 palettes `Aurora` / `Classic` / `Sakura` / `Mint` / `Obsidian` / `DeepDark` / `Darcula` / `Unreal` / `Nocturne` / `Ember` / `Volt` / `Abyss` / `Glacier` / `Parchment`, plus 6 environment themes `GlacierCave` / `Inferno` / `Astral` / `Verdant` / `Dunes` / `NeonRain` |
 | Appearance | Now-playing card scale | `1` | Range 0.5–2.5; increase for small screens, decrease if obstructing |
 | Library | Music folder | empty | Empty = use `LCMusicplayer/Music` under plugins; absolute paths also accepted (environment variables expanded) |
 | Library | Rescan on open | `true` | Re-reads folders whenever the dock opens so newly added files need no restart |
 | Library | Extra music folders | empty | Leave blank to disable; enter absolute paths to include external audio directories into the library (see “How to specify multiple folders” below) |
+| Lyrics | Show dock lyrics | `true` | Toggle the dock's lyric band; turning it off also reclaims its height |
+| Lyrics | Show Lyriclib lyrics | `true` | Toggle Lyriclib's own HUD; the dock lyric band stays unaffected |
+| Lyrics | Restyle Lyriclib HUD | `true` | Redraw Lyriclib's HUD with this mod's themed rendering (parsing still runs in Lyriclib) |
+| Lyrics | Hide restyled HUD backdrop | `false` | Drop the takeover HUD's dark panel; text switches to bright colors with a black outline |
+| Appearance | Fullscreen ambient particles | `true` | Ambient themes fill the whole screen with particles while music plays, fading with the fade duration; off keeps them near the dock only |
+| Lyrics | Lyric display style | `Karaoke` | `Classic` / `Progressive` / `Karaoke` (per-character glow) / `Typewriter` |
 | Lyrics | Hide lyrics after pause (seconds) | `5` | Lyrics automatically vanish after being paused this long; enter 0 to disable hiding |
 
 > Config sections, entry names and descriptions all follow the General -> Language switch: in English the CFG holds `[Playback] Volume`, in Chinese `[播放] 音量`. Upgrading from 0.1.8 migrates the old Chinese keys automatically, so nothing has to be re-entered. The `General -> Language` entry itself keeps a fixed key, otherwise it would read back as `Auto` after a restart. Hotkeys live outside configuration entirely in Settings -> Key Bindings -> LCMusicplayer. When LethalConfig is installed they become GUI sliders/toggles; editing the CFG manually achieves identical results.

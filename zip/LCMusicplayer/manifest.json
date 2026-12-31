@@ -1,8 +1,8 @@
 {
   "namespace": "BiliBiliMOXL",
   "name": "LCMusicplayer",
-  "version_number": "1.0.1",
-  "description": "屏幕上方一条透明五格卷轴音乐栏 (a transparent five-slot scroll music bar)：播放你本地的曲库当背景音乐；换歌时右上角弹出封面/作者卡片并提示切歌模式；淡入淡出",
-  "website_url": "",
+  "version_number": "1.1.0",
+  "description": "屏幕上方一条透明五格卷轴音乐栏 (a transparent five-slot scroll music bar)：播放你本地的曲库当背景音乐；14 套 OKLCH/WCAG 配色 + 6 套带场景氛围层与粒子的环境主题；逐字显示 / 逐字渐变 / 打字机等 4 种按播放进度驱动的歌词动效；本模组与 Lyriclib 歌词显示各自独立开关，并可用本模组主题样式接管 Lyriclib HUD 的显示层（解析仍走 Lyriclib）；换歌时右上角弹出封面/作者卡片并提示切歌模式；淡入淡出",
+  "website_url": "https://github.com/MaverickMOXL/LCMusicplayer",
   "dependencies": ["BepInEx-BepInExPack-5.4.2305", "Rune580-LethalCompany_InputUtils-0.7.14"]
 }

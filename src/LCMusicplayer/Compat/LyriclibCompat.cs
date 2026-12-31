@@ -35,6 +35,23 @@ internal static class LyriclibCompat
     /// <summary>SetLyricsVisible(bool)：Lyriclib 自己那块 HUD 的总开关，老版本可能没有这个方法。</summary>
     private static MethodInfo? _setVisible;
 
+    /// <summary>
+    /// 属性读取的强类型委托：绑定时用 CreateDelegate 把 public static getter 直接编译成
+    /// Func&lt;T&gt;，之后每次读取都是一次普通静态调用——零反射查找、零 bool/double 装箱分配。
+    /// 老版本的 PropertyInfo 留着兜底，签名编译不出来时退回反射读取。
+    /// </summary>
+    private static Func<bool>? _getIsLyricsReady;
+    private static Func<bool>? _getHasLyrics;
+    private static Func<string>? _getCurrentLine;
+    private static Func<string>? _getNextLine;
+    private static Func<double>? _getPlaybackTime;
+    private static Func<string>? _getLyricPath;
+    private static Func<bool>? _getOverlayShown;
+
+    private static PropertyInfo? _playbackTime;
+    private static PropertyInfo? _lyricPath;
+    private static PropertyInfo? _overlayShown;
+
     // PushPlayback 是每帧调的，参数数组复用，免得每帧都 new 一个 object[]。
     private static readonly object?[] PushArgs = new object?[4];
 
@@ -52,16 +69,63 @@ internal static class LyriclibCompat
     }
 
     /// <summary>Lyriclib 的歌词引擎是否已经初始化完成。</summary>
-    internal static bool IsLyricsReady => ReadBool(_isLyricsReady);
+    internal static bool IsLyricsReady => Read(_getIsLyricsReady, _isLyricsReady);
 
     /// <summary>当前曲目是否真的解析出了歌词。</summary>
-    internal static bool HasLyrics => ReadBool(_hasLyrics);
+    internal static bool HasLyrics => Read(_getHasLyrics, _hasLyrics);
 
     /// <summary>当前该唱的那一句。</summary>
-    internal static string CurrentLine => ReadString(_currentLine);
+    internal static string CurrentLine => Read(_getCurrentLine, _currentLine);
 
     /// <summary>下一句，用于 Dock 上的小字提示。</summary>
-    internal static string NextLine => ReadString(_nextLine);
+    internal static string NextLine => Read(_getNextLine, _nextLine);
+
+    /// <summary>
+    /// Lyriclib 算好的播放位置（已含它配置里的同步偏移）。读不到或不在播放时返回 -1，
+    /// 调用方据此退回自己的播放时钟。
+    /// </summary>
+    internal static double PlaybackTime
+    {
+        get
+        {
+            if (_getPlaybackTime != null && IsAvailable)
+            {
+                try
+                {
+                    return _getPlaybackTime();
+                }
+                catch (Exception ex)
+                {
+                    Fail(ex);
+                    return -1.0;
+                }
+            }
+
+            if (_playbackTime == null || !IsAvailable)
+            {
+                return -1.0;
+            }
+
+            try
+            {
+                return _playbackTime.GetValue(null, null) is double t ? t : -1.0;
+            }
+            catch (Exception ex)
+            {
+                Fail(ex);
+                return -1.0;
+            }
+        }
+    }
+
+    /// <summary>Lyriclib 当前实际在用的 .lrc 路径；没有就返回空串。</summary>
+    internal static string LyricPath => Read(_getLyricPath, _lyricPath);
+
+    /// <summary>
+    /// Lyriclib 这帧「本想显示自己的 HUD 吗」。接管样式时它就是我们判断「外部音乐源正在放歌」的依据：
+    /// 它对 auto-detect 到的播放返回 true。老版本没有这个成员就返回 false，不影响主体功能。
+    /// </summary>
+    internal static bool OverlayShown => Read(_getOverlayShown, _overlayShown);
 
     /// <summary>
     /// 把播放状态推给 Lyriclib。播放中（含暂停）应每帧调用；Lyriclib 侧的时钟 1.5 秒收不到推送就会过期。
@@ -175,6 +239,22 @@ internal static class LyriclibCompat
             new[] { typeof(bool) },
             null);
 
+        // 下面三个是 HUD 样式接管用的「增强成员」，缺了就退回旧行为，不进 complete 判断。
+        _playbackTime = api.GetProperty("PlaybackTime", BindingFlags.Public | BindingFlags.Static);
+        _lyricPath = api.GetProperty("CurrentLyricPath", BindingFlags.Public | BindingFlags.Static);
+        _overlayShown = FindLyricsType()?.GetProperty("IsOverlayVisible", BindingFlags.Public | BindingFlags.Static);
+
+        // 把 public static getter 编译成强类型委托：之后所有读取都是普通静态调用，
+        // 没有反射查找，也没有 bool/double 的装箱分配。编译不出来（签名不符等）就
+        // 留 null，读取路径自动退回 PropertyInfo 反射，行为不变只是慢一点。
+        _getIsLyricsReady = MakeGetter<bool>(_isLyricsReady);
+        _getHasLyrics = MakeGetter<bool>(_hasLyrics);
+        _getCurrentLine = MakeGetter<string>(_currentLine);
+        _getNextLine = MakeGetter<string>(_nextLine);
+        _getPlaybackTime = MakeGetter<double>(_playbackTime);
+        _getLyricPath = MakeGetter<string>(_lyricPath);
+        _getOverlayShown = MakeGetter<bool>(_overlayShown);
+
         // SetLyricsVisible 是后加的成员，缺了不影响歌词主体功能，所以不进 complete 判断。
         bool complete = _pushPlayback != null
                         && _clearPlayback != null
@@ -241,6 +321,55 @@ internal static class LyriclibCompat
         return null;
     }
 
+    /// <summary>Lyriclib 内部引擎类型（Lyriclib.Lyrics.LyriclibLyrics），只用于读 IsOverlayVisible 这类增强状态。</summary>
+    private static Type? FindLyricsType()
+    {
+        try
+        {
+            Type? direct = Type.GetType("Lyriclib.Lyrics.LyriclibLyrics, Lyriclib", false);
+            if (direct != null)
+            {
+                return direct;
+            }
+        }
+        catch (Exception)
+        {
+            // 程序集名被改过之类，退到全量扫描。
+        }
+
+        try
+        {
+            Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
+            for (int i = 0; i < assemblies.Length; i++)
+            {
+                Type[] types;
+                try
+                {
+                    types = assemblies[i].GetTypes();
+                }
+                catch (Exception)
+                {
+                    continue;
+                }
+
+                for (int j = 0; j < types.Length; j++)
+                {
+                    Type type = types[j];
+                    if (type != null && string.Equals(type.FullName, "Lyriclib.Lyrics.LyriclibLyrics", StringComparison.Ordinal))
+                    {
+                        return type;
+                    }
+                }
+            }
+        }
+        catch (Exception)
+        {
+            // 取不到就当作没有，功能照常降级。
+        }
+
+        return null;
+    }
+
     private static bool ReadBool(PropertyInfo? property)
     {
         if (property == null || !IsAvailable)
@@ -257,6 +386,78 @@ internal static class LyriclibCompat
         {
             Fail(ex);
             return false;
+        }
+    }
+
+    /// <summary>
+    /// 统一的属性读取入口：优先走编译好的强类型委托（零反射、零装箱），
+    /// 委托不存在时退回 PropertyInfo 反射。两者行为一致，只是快慢之别。
+    /// </summary>
+    private static bool Read(Func<bool>? getter, PropertyInfo? property)
+    {
+        if (!IsAvailable)
+        {
+            return false;
+        }
+
+        if (getter != null)
+        {
+            try
+            {
+                return getter();
+            }
+            catch (Exception ex)
+            {
+                Fail(ex);
+                return false;
+            }
+        }
+
+        return ReadBool(property);
+    }
+
+    private static string Read(Func<string>? getter, PropertyInfo? property)
+    {
+        if (!IsAvailable)
+        {
+            return string.Empty;
+        }
+
+        if (getter != null)
+        {
+            try
+            {
+                return getter() ?? string.Empty;
+            }
+            catch (Exception ex)
+            {
+                Fail(ex);
+                return string.Empty;
+            }
+        }
+
+        return ReadString(property);
+    }
+
+    /// <summary>
+    /// 把 public static getter 编译成 Func&lt;T&gt;。签名不符、类型不匹配或目标方法不可见时
+    /// 返回 null，调用方退回反射读取，绝不抛异常。
+    /// </summary>
+    private static Func<T>? MakeGetter<T>(PropertyInfo? property)
+    {
+        MethodInfo? getter = property?.GetGetMethod();
+        if (getter == null || !getter.IsStatic || getter.ReturnType != typeof(T))
+        {
+            return null;
+        }
+
+        try
+        {
+            return (Func<T>)Delegate.CreateDelegate(typeof(Func<T>), null, getter);
+        }
+        catch (Exception)
+        {
+            return null;
         }
     }
 

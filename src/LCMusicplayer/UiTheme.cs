@@ -8,13 +8,16 @@ namespace LCMusicplayer;
 /// 每个界面元素、每张纹理都由当前主题现算，所以换主题只是改一个配置值，下一帧绘制就已经是新颜色，
 /// 不用重开游戏。<see cref="Classic"/> 是最早的暖金基线，任何时候都能退回去。
 /// </summary>
-public sealed class UiTheme
+public sealed partial class UiTheme
 {
     public readonly string Id;
 
     public readonly string NameEn;
 
     public readonly string NameZh;
+
+    /// <summary>主题下拉菜单里显示的「中文名 / English Name」，构造期算一次，逐帧零字符串拼接。</summary>
+    public readonly string BilingualLabel;
 
     // 窗口外壳与卡片。
     public readonly Color Window;
@@ -48,6 +51,9 @@ public sealed class UiTheme
     public readonly Color Accent;
 
     public readonly Color Selected;
+
+    /// <summary>实心强调色按钮上的文字色。旧主题默认回落到 Window，浅色主题靠它保证 AA 对比度。</summary>
+    public readonly Color OnAccent;
 
     public readonly Color Good;
 
@@ -116,6 +122,9 @@ public sealed class UiTheme
 
     public readonly Color NoteGlyph;
 
+    /// <summary>场景氛围类型；<see cref="AmbientKind.None"/> 表示纯配色主题，零氛围开销。</summary>
+    public readonly AmbientKind Ambient;
+
     private UiTheme(
         string id, string nameEn, string nameZh,
         Color window, Color panel, Color cardFill, Color cardBorder, Color cardInner,
@@ -128,11 +137,12 @@ public sealed class UiTheme
         Color wheelHub, Color wheelHubHot, Color wheelText, Color wheelRow, Color wheelRowActive,
         Color wheelChipFill, Color wheelChipBorder, Color wheelChipOnFill, Color wheelChipOnBorder,
         Color wheelGlow, Color dim, Color lyricFillStart, Color lyricFillEnd, Color lyricGlow,
-        Color noteDisc, Color noteGlyph)
+        Color noteDisc, Color noteGlyph, Color onAccent = default, AmbientKind ambient = AmbientKind.None)
     {
         Id = id;
         NameEn = nameEn;
         NameZh = nameZh;
+        BilingualLabel = nameZh + " / " + nameEn;
         Window = window;
         Panel = panel;
         CardFill = cardFill;
@@ -148,6 +158,7 @@ public sealed class UiTheme
         ValueText = valueText;
         Accent = accent;
         Selected = selected;
+        OnAccent = onAccent.a > 0f ? onAccent : window;
         Good = good;
         Warn = warn;
         Info = info;
@@ -179,6 +190,7 @@ public sealed class UiTheme
         LyricGlow = lyricGlow;
         NoteDisc = noteDisc;
         NoteGlyph = noteGlyph;
+        Ambient = ambient;
     }
 
     /// <summary>#RRGGBB 加一个单独的不透明度，这样一行配色还能写在一行里。</summary>
@@ -374,8 +386,30 @@ public sealed class UiTheme
         C(0x0E86D4, 1f), C(0x7FE3FF, 1f), C(0x7FE3FF, 0.95f),
         C(0x243039), C(0xDFF0FF));
 
-    /// <summary>可选主题，按展示顺序排列。</summary>
-    public static readonly UiTheme[] All = { Aurora, Classic, Sakura, Mint, Obsidian, DeepDark, Darcula, Unreal };
+    /// <summary>
+    /// 可选主题，按展示顺序排列。前 8 套保持原有色值不变；中间 6 套为 OKLCH 语义色板；最后 6 套为 1.3.0 环境主题。
+    ///
+    /// 这里必须用惰性属性而不是静态字段初始化器：本类是 partial 的，Nocturne~NeonRain 声明在
+    /// UiTheme.NewThemes.cs / UiTheme.AmbientThemes.cs 里，而 C# 的静态字段初始化器按编译单元里的
+    /// 文件顺序执行（AmbientThemes → 本文件 → NewThemes）。如果 All 用字段初始化器，构建数组时
+    /// NewThemes 里的六套 OKLCH 主题还没初始化，数组里就是一串 null——玩家选到其中任何一套
+    /// 都会让 ToTheme 返回 null，进而每一帧 OnGUI 抛 NRE，界面从此打不开。
+    /// 惰性求值把数组的构建推迟到首次访问时，那时整个类型的静态初始化早已完成。
+    /// </summary>
+    private static UiTheme[]? _all;
+
+    public static UiTheme[] All => _all ??= new UiTheme[]
+    {
+        Aurora, Classic, Sakura, Mint, Obsidian, DeepDark, Darcula, Unreal,
+        Nocturne, Ember, Volt, Abyss, Glacier, Parchment,
+        GlacierCave, Inferno, Astral, Verdant, Dunes, NeonRain
+    };
+
+    /// <summary>纯配色主题的数量，也是环境主题在 <see cref="All"/> 与下拉菜单里的起始下标。</summary>
+    public const int PaletteCount = 14;
+
+    /// <summary>是不是带场景氛围的环境主题。</summary>
+    public bool IsAmbient => Ambient != AmbientKind.None;
 
     public string DisplayName(bool chinese)
     {

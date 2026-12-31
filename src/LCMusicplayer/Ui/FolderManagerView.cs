@@ -747,7 +747,7 @@ internal sealed class FolderManagerView
         _emptyTitle = DockThemeAssets.Label(TextAnchor.MiddleCenter, _theme.TextSoft, FontSize(16f, scale), FontStyle.Bold);
         _button = DockThemeAssets.Label(TextAnchor.MiddleCenter, _theme.TextBright, FontSize(14f, scale), FontStyle.Normal);
         _buttonDisabled = DockThemeAssets.Label(TextAnchor.MiddleCenter, _theme.TextDim, FontSize(14f, scale), FontStyle.Normal);
-        _buttonPrimaryText = DockThemeAssets.Label(TextAnchor.MiddleCenter, _theme.Window, FontSize(14f, scale), FontStyle.Bold);
+        _buttonPrimaryText = DockThemeAssets.Label(TextAnchor.MiddleCenter, _theme.OnAccent, FontSize(14f, scale), FontStyle.Bold);
         _field = DockThemeAssets.Label(TextAnchor.MiddleLeft, _theme.TextBright, FontSize(14f, scale), FontStyle.Normal);
         // 左边留出一颗「路径」胶囊的位置，输入的文字从胶囊右侧开始。
         _field.padding = new RectOffset(Mathf.RoundToInt(U(62f)), Mathf.RoundToInt(U(10f)), 0, 0);

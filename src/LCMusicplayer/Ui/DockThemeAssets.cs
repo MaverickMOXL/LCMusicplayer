@@ -203,6 +203,41 @@ internal static class DockDraw
         return texture;
     }
 
+    /// <summary>竖直颜色渐变（顶部最亮、底部全透明，二次缓动），歌词带底光专用。</summary>
+    internal static Texture2D MakeFadeTexV(Color top, int height)
+    {
+        Texture2D texture = NewTexture(1, height);
+        Color32[] pixels = new Color32[height];
+        for (int y = 0; y < height; y++)
+        {
+            // 纹理坐标向上、屏幕坐标向下：t=1 是画面上的顶部，亮度随往下走按平方衰减。
+            float t = (float)y / Mathf.Max(1, height - 1);
+            pixels[y] = new Color(top.r, top.g, top.b, top.a * t * t);
+        }
+
+        texture.SetPixels32(pixels);
+        texture.Apply();
+        return texture;
+    }
+
+    /// <summary>两端渐隐、中间亮的分隔线纹理，用来给歌词带做柔和的过渡线。</summary>
+    internal static Texture2D MakeRuleTex(int width, Color accent)
+    {
+        Texture2D texture = NewTexture(width, 1);
+        Color32[] pixels = new Color32[width];
+        for (int x = 0; x < width; x++)
+        {
+            float t = (float)x / Mathf.Max(1, width - 1);
+            float bell = Mathf.Sin(t * Mathf.PI);
+            float alpha = bell * bell * accent.a;
+            pixels[x] = new Color(accent.r, accent.g, accent.b, alpha);
+        }
+
+        texture.SetPixels32(pixels);
+        texture.Apply();
+        return texture;
+    }
+
     /// <summary>径向光晕：中心亮、边缘全透明，垫在封面后面柔化方角。</summary>
     internal static Texture2D MakeGlowTex(int size)
     {
@@ -245,6 +280,12 @@ internal static class DockDraw
         float straightY = halfHeight - radius;
         float edge = Mathf.Max(1f, strokePx);
 
+        // 只有描边与抗锯齿那一圈需要开方：用平方距离先把纯填充区和纯透明区一次筛掉，
+        // 换主题重建 5 张圆角纹理时，Mathf.Sqrt 调用量降一个数量级，画面逐像素完全一致。
+        float outer2 = (radius + 0.5f) * (radius + 0.5f);
+        float inner = Mathf.Max(0f, radius - edge);
+        float inner2 = inner * inner;
+
         for (int y = 0; y < height; y++)
         {
             int row = y * width;
@@ -252,14 +293,22 @@ internal static class DockDraw
             {
                 float dx = Mathf.Max(Mathf.Abs(x + 0.5f - halfWidth) - straightX, 0f);
                 float dy = Mathf.Max(Mathf.Abs(y + 0.5f - halfHeight) - straightY, 0f);
-                float distance = Mathf.Sqrt(dx * dx + dy * dy) - radius;
+                float d2 = dx * dx + dy * dy;
 
-                if (distance > 0.5f)
+                if (d2 > outer2)
                 {
                     pixels[row + x] = new Color(0f, 0f, 0f, 0f);
                     continue;
                 }
 
+                if (d2 <= inner2)
+                {
+                    // 此时 distance <= -edge，且 edge >= 1，clamp01(0.5 - distance) 恒为 1。
+                    pixels[row + x] = fill;
+                    continue;
+                }
+
+                float distance = Mathf.Sqrt(d2) - radius;
                 Color color = distance > -edge ? stroke : fill;
                 color.a *= Mathf.Clamp01(0.5f - distance);
                 pixels[row + x] = color;
@@ -405,6 +454,30 @@ internal sealed class DockThemeAssets
     /// <summary>歌词带下一行。</summary>
     internal GUIStyle LyricNextLine { get; private set; } = null!;
 
+    /// <summary>逐字绘制用的白色底样式，字色由 GUI.color 逐个字承载，避免改脏共享样式。</summary>
+    internal GUIStyle LyricGlyph { get; private set; } = null!;
+
+    /// <summary>歌词带顶部的两端渐隐分隔线。</summary>
+    internal Texture2D LyricRule { get; private set; } = null!;
+
+    /// <summary>歌词带的竖直渐变底光：贴着分隔线最亮，往下渐隐到全透明。</summary>
+    internal Texture2D LyricBackdrop { get; private set; } = null!;
+
+    /// <summary>行内进度细线的填充：左端强调色实、往右端淡出，像卡拉 OK 的划线。</summary>
+    internal Texture2D LyricProgress { get; private set; } = null!;
+
+    /// <summary>间奏呼吸点的柔光圆斑：中心亮、边缘全透明。</summary>
+    internal Texture2D LyricDot { get; private set; } = null!;
+
+    /// <summary>HUD 样式接管层的当前句整行（没有逐字时间轴 / 行太长溢出时退回整行）。</summary>
+    internal GUIStyle OverlayLine { get; private set; } = null!;
+
+    /// <summary>HUD 样式接管层的逐字白色底样式，字色由 GUI.color 逐个字承载。</summary>
+    internal GUIStyle OverlayGlyph { get; private set; } = null!;
+
+    /// <summary>HUD 样式接管层的下一句小字。</summary>
+    internal GUIStyle OverlayNext { get; private set; } = null!;
+
     internal float Scale { get; private set; }
 
     internal static DockThemeAssets Build(UiTheme theme, float scale)
@@ -441,6 +514,14 @@ internal sealed class DockThemeAssets
         assets.BodyWrap.wordWrap = true;
         assets.LyricLine = Label(TextAnchor.MiddleCenter, theme.TextBright, UiFontSize(18f, scale), FontStyle.Bold);
         assets.LyricNextLine = Label(TextAnchor.MiddleCenter, theme.TextMuted, UiFontSize(13f, scale), FontStyle.Normal);
+        assets.LyricGlyph = Label(TextAnchor.MiddleLeft, Color.white, UiFontSize(18f, scale), FontStyle.Bold);
+        assets.LyricRule = DockDraw.MakeRuleTex(128, DockDraw.WithAlpha(theme.Accent, 0.55f));
+        assets.LyricBackdrop = DockDraw.MakeFadeTexV(DockDraw.WithAlpha(theme.Accent, theme.IsAmbient ? 0.16f : 0.11f), 24);
+        assets.LyricProgress = DockDraw.MakeFadeTexX(64, theme.Accent, DockDraw.WithAlpha(theme.Accent, 0.3f));
+        assets.LyricDot = DockDraw.MakeGlowTex(24);
+        assets.OverlayLine = Label(TextAnchor.MiddleCenter, theme.TextBright, UiFontSize(30f, scale), FontStyle.Bold);
+        assets.OverlayGlyph = Label(TextAnchor.MiddleLeft, Color.white, UiFontSize(30f, scale), FontStyle.Bold);
+        assets.OverlayNext = Label(TextAnchor.MiddleCenter, theme.TextMuted, UiFontSize(19f, scale), FontStyle.Normal);
 
         Color[] nameColors = { theme.TextBright, theme.TextSoft, theme.TextMuted };
         int[] nameSizes = { 21, 17, 14 };
@@ -495,6 +576,10 @@ internal sealed class DockThemeAssets
         Destroy(Row);
         Destroy(RowSelected);
         Destroy(RowPlaying);
+        Destroy(LyricRule);
+        Destroy(LyricBackdrop);
+        Destroy(LyricProgress);
+        Destroy(LyricDot);
     }
 
     private static void Destroy(Texture2D? texture)

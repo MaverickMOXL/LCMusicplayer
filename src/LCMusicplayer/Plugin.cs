@@ -15,7 +15,7 @@ namespace LCMusicplayer;
 /// LCMusicplayer：把 LethalVoiceHotkey 里停在屏幕上方的 Dock 音乐栏单独拎出来的模组。
 ///
 /// 只保留「歌单卷轴 + 主题配色」这两件事：曲库里滚一滚选歌，播放键自己绑；
-/// 前作五套配色（Aurora / Classic / Sakura / Mint / Obsidian）全部保留、色值一点没改，并同步新增 DeepDark / Darcula / Unreal 三套，现共八套。
+/// 前作五套配色（Aurora / Classic / Sakura / Mint / Obsidian）全部保留、色值一点没改，并同步新增 DeepDark / Darcula / Unreal 三套，1.1.0 再由 OKLCH 新增六套，现共十四套。
 /// 按键交给 LethalCompany_InputUtils 管，主题色交给 LethalConfig 管。
 /// </summary>
 [BepInDependency(InputUtilsCompat.InputUtilsGuid, BepInDependency.DependencyFlags.SoftDependency)]
@@ -113,14 +113,86 @@ public class Plugin : BaseUnityPlugin
     /// <summary>暂停 / 停播多久之后把歌词收起来（秒），0 表示从不收起。</summary>
     private ConfigEntry<float> _lyricIdleHide = null!;
 
+    /// <summary>是否显示本模组 Dock 底部那条歌词带，默认开。</summary>
+    private ConfigEntry<bool> _dockLyrics = null!;
+
+    /// <summary>是否让 Lyriclib 自己那块 HUD 显示歌词，默认开。</summary>
+    private ConfigEntry<bool> _lyriclibHud = null!;
+
+    /// <summary>
+    /// 是否用本模组的主题样式接管 Lyriclib HUD 的显示，默认开。
+    /// 接管后 Lyriclib 仍负责找歌词、解析与时间轴（前置不变），只是屏幕上那块 HUD
+    /// 换成我们的面板 + 逐字卡拉 OK 渲染，样式跟随当前主题。
+    /// </summary>
+    private ConfigEntry<bool> _hudRestyle = null!;
+
+    /// <summary>
+    /// 是否隐藏接管 HUD 的面板背景，默认不隐藏（false）。
+    /// 改成 true 后只画歌词文字、进度线与间奏呼吸点，深色胶囊背景不再出现，
+    /// 文字直接浮在游戏画面上，适合想让 HUD 更融入画面、不挡场景的玩家。
+    /// </summary>
+    private ConfigEntry<bool> _hudHideBackdrop = null!;
+
+    /// <summary>
+    /// 环境主题的粒子是否铺满整个屏幕，默认开。
+    /// 开着时只要选中环境氛围主题（冰川/地狱/星海/幽林/沙海/霓虹雨），同款粒子就飘满整个画面，
+    /// 不依赖 Dock 是否打开；关掉则只在 Dock 面板与歌词带附近显示。
+    /// </summary>
+    private ConfigEntry<bool> _ambientFullscreen = null!;
+
+    /// <summary>Dock 歌词带的显示方式：经典 / 逐字显示 / 逐字渐变 / 打字机。</summary>
+    private ConfigEntry<LyricDisplayMode> _lyricStyle = null!;
+
+    /// <summary>当前曲目同名 .lrc 的逐字时间轴，换歌时解析一次。</summary>
+    private LyricTimeline? _lyricTimeline;
+
+    /// <summary>当前时间轴对应的曲目路径，避免每帧重复读盘。</summary>
+    private string _lyricTimelinePath = string.Empty;
+
     /// <summary>歌词已经多久没跟着播放了（秒，不受 timeScale 影响，暂停时照样在走）。</summary>
     private float _lyricIdleSeconds;
 
     /// <summary>歌词带当前的不透明度：1 完全显示，0 完全收起，中间是渐隐途中的值。</summary>
     private float _lyricAlpha = 1f;
 
-    /// <summary>歌词是否已经被彻底收起来了，只在状态翻转时去调一次 Lyriclib 的总开关。</summary>
-    private bool _lyricHidden;
+    /// <summary>Lyriclib HUD 是否处于收起状态，只在状态翻转时去调一次它的总开关。</summary>
+    private bool _lyriclibHudShown = true;
+
+    /// <summary>Lyriclib HUD 的样式接管层：引擎走 Lyriclib，显示走我们的主题。</summary>
+    private LyricOverlayView _overlay = null!;
+
+    /// <summary>外部音乐源（别的 mod 在放歌、Lyriclib auto-detect 到）时的逐字时间轴，按歌词路径缓存。</summary>
+    private LyricTimeline? _overlayLyricTimeline;
+
+    /// <summary>上面时间轴对应的 .lrc 路径，换歌词文件才重新解析。</summary>
+    private string _overlayLyricPath = string.Empty;
+
+    /// <summary>
+    /// 外部音乐源是否正在放歌。只有 Lyriclib 知道（它 auto-detect 全场 AudioSource），
+    /// 按 <see cref="ExternalPollInterval"/> 的低频节拍轮询一次缓存下来，别每帧做反射。
+    /// </summary>
+    private bool _externalPlaying;
+
+    /// <summary>外部音乐源轮询攒的秒数。</summary>
+    private float _externalClock;
+
+    /// <summary>
+    /// 「渐入渐出时长」的缓存值，全屏氛围层的淡入淡出共用它。
+    /// ApplyFade 在启动和配置变更时刷新，Update 每帧只读缓存不碰 ConfigEntry。
+    /// </summary>
+    private float _fadeSecondsCached = 1f;
+
+    /// <summary>
+    /// 「环境粒子全屏氛围」的缓存值。OnGUI 一帧会进多个事件、Update 每帧都读，
+    /// 缓存下来只在配置变更时刷新，避免逐帧碰 ConfigEntry。
+    /// </summary>
+    private bool _ambientFullscreenCached = true;
+
+    /// <summary>
+    /// 外部音乐源的轮询间隔（秒）。它只驱动接管层的淡入淡出判断，0.1 秒的延迟肉眼不可见，
+    /// 却把「本模组没放歌时」的反射读取从每帧 60 次降到每秒 10 次。
+    /// </summary>
+    private const float ExternalPollInterval = 0.1f;
 
     /// <summary>渐隐 / 渐显用时（秒）。等待多久可配，这段过渡固定：太快像闪屏，太慢像卡住。</summary>
     private const float LyricFadeSeconds = 0.45f;
@@ -245,9 +317,27 @@ public class Plugin : BaseUnityPlugin
         _lyricIdleHide = Config.Bind(Loc.T("歌词", "Lyrics"), Loc.T("暂停后自动收起歌词的等待秒数", "Hide lyrics after pause (seconds)"),
             5f,
             Loc.T("音乐暂停或停播这么久之后，歌词自动渐隐消失，直到再次播放才淡回来。默认 5 秒；填 0 表示从不收起。", "Pause the music for this long and the lyrics fade away until the next track starts. Defaults to 5; 0 never hides them."));
+        _dockLyrics = Config.Bind(Loc.T("歌词", "Lyrics"), Loc.T("显示本模组歌词", "Show dock lyrics"),
+            true,
+            Loc.T("开关本模组 Dock 底部那条歌词带（当前句 + 下一句）。关掉后 Dock 不再给它留位置，Lyriclib 自己的 HUD 不受影响。默认开启。", "Toggle the dock's lyric band (current and next line). Turning it off reclaims the band's space; Lyriclib's own HUD is unaffected. On by default."));
+        _lyriclibHud = Config.Bind(Loc.T("歌词", "Lyrics"), Loc.T("显示 Lyriclib 歌词", "Show Lyriclib lyrics"),
+            true,
+            Loc.T("开关 Lyriclib 自己画在屏幕上的歌词 HUD。关掉后只剩本模组 Dock 上的歌词带，Lyriclib 仍会在后台解析 .lrc 供 Dock 使用。默认开启。", "Toggle the lyric HUD drawn by Lyriclib itself. Turning it off leaves only the dock's lyric band; Lyriclib still parses .lrc files in the background for the dock. On by default."));
+        _hudRestyle = Config.Bind(Loc.T("歌词", "Lyrics"), Loc.T("接管 Lyriclib HUD 样式", "Restyle Lyriclib HUD"),
+            true,
+            Loc.T("把 Lyriclib 画在屏幕上的歌词 HUD 换成本模组的主题样式（面板 + 逐字卡拉 OK + 进度线，配色跟随主题）。歌词解析与时间轴仍完全由 Lyriclib 负责，本模组只是接管「显示」这一层。关掉则恢复 Lyriclib 原生样式。默认开启。", "Replaces Lyriclib's on-screen lyric HUD with this mod's themed rendering (panel + per-character karaoke + progress line in the current theme). Lyriclib still handles all lyric parsing and timing; only the display layer is taken over. Turn off to restore Lyriclib's native look. On by default."));
+        _hudHideBackdrop = Config.Bind(Loc.T("歌词", "Lyrics"), Loc.T("隐藏接管 HUD 背景", "Hide restyled HUD backdrop"),
+            false,
+            Loc.T("隐藏接管样式 HUD 的深色面板背景：开启后只显示歌词文字、进度线与间奏呼吸点，文字自动换成高亮浅色并加黑色描边，任何场景都清晰醒目。仅在「接管 Lyriclib HUD 样式」开启时有效。默认不隐藏。", "Hides the restyled HUD's dark panel backdrop: only lyric text, the progress line and interlude dots are drawn, with bright text colors and a black outline that stay readable in any scene. Only applies when 'Restyle Lyriclib HUD' is on. Off by default."));
+        _lyricStyle = Config.Bind(Loc.T("歌词", "Lyrics"), Loc.T("歌词显示方式", "Lyric display style"),
+            LyricDisplayMode.Karaoke,
+            Loc.T("经典整行 / 逐字显示 / 逐字渐变（默认）/ 打字机。按同名 .lrc 的播放进度驱动；找不到 .lrc 时退回 Lyriclib 整行。改完立即生效。", "Classic / Progressive / Karaoke (default) / Typewriter. Driven by the matching .lrc timeline; falls back to Lyriclib's full line when no .lrc is found. Applied immediately."));
         _cardScale = Config.Bind(Loc.T("外观", "Appearance"), Loc.T("正在播放卡片大小比例", "Now-playing card scale"),
             1f,
             Loc.T("右上角正在播放卡片的缩放比例，1 等于现在的默认大小。屏幕大看不清就调高（最大 2.5），嫌挡视线就调低（最小 0.5）。实际大小还会跟着屏幕分辨率自动缩放。", "Scale of the now-playing card in the top right corner; 1 is the default size. Raise it (max 2.5) on big screens, lower it (min 0.5) if it blocks your view. Resolution scaling still applies on top of this."));
+        _ambientFullscreen = Config.Bind(Loc.T("外观", "Appearance"), Loc.T("环境粒子全屏氛围", "Fullscreen ambient particles"),
+            true,
+            Loc.T("选中环境氛围主题（冰川/地狱/星海/幽林/沙海/霓虹雨）且正在播放音乐时，主题粒子飘满整个屏幕而不只是 Dock 面板周围，淡入淡出与「渐入渐出时长」同步。暂停或没放歌时特效平滑隐去。关掉则粒子只在 Dock 面板附近显示。默认开启。", "With an ambient theme selected (glacier / inferno / astral / verdant / dunes / neon rain) while music is playing, its particles drift across the whole screen instead of just around the dock panel, fading with the same duration as track transitions. Effects fade out smoothly when paused. Turn off to keep particles near the dock only. On by default."));
 
         // 0.1.8 的键名是中文，这里按「新键还是默认值才搬」的规矩继承一遍。
         InheritLegacy(_volume, "播放", "音量");
@@ -260,6 +350,9 @@ public class Plugin : BaseUnityPlugin
         InheritLegacy(_fadeSeconds, "播放", "渐入渐出时长（秒）");
         InheritLegacy(_lyricIdleHide, "歌词", "暂停后自动收起歌词的等待秒数");
         InheritLegacy(_cardScale, "外观", "正在播放卡片大小比例");
+
+        // 缓存初值要在继承旧配置之后取，玩家配置文件里存过的选择优先。
+        _ambientFullscreenCached = _ambientFullscreen.Value;
 
         _library = new TrackLibrary(ResolveMusicFolder());
 
@@ -276,10 +369,17 @@ public class Plugin : BaseUnityPlugin
         _covers = new CoverProvider(Logger);
         _toast = new NowPlayingToast(_covers) { Scale = _cardScale.Value };
 
+        // Lyriclib HUD 的样式接管层：它没有自己的纹理，主题与资产每帧从 Dock 借。
+        _overlay = new LyricOverlayView();
+
         // 「开始播放一首歌」只在这里挂一次，所有播放入口（热键、滚轮、自动下一首、随机）都会经过它。
         _player.TrackStarted += OnTrackStarted;
 
-        _dock = new DockBarView(_library, _player, _themeChoice.Value.ToTheme());
+        _dock = new DockBarView(_library, _player, _themeChoice.Value.ToTheme())
+        {
+            ShowLyrics = _dockLyrics.Value,
+            LyricMode = _lyricStyle.Value,
+        };
 
         // 额外曲目文件夹管理窗口：LethalConfig 那个按钮点开的就是它。
         _folderView = new FolderManagerView(_library, _extraFolders, _encodeOnAdd);
@@ -294,6 +394,12 @@ public class Plugin : BaseUnityPlugin
         _fadeEnabled.SettingChanged += (_, _) => ApplyFade();
         _fadeSeconds.SettingChanged += (_, _) => ApplyFade();
         _cardScale.SettingChanged += (_, _) => ApplyCardScale();
+        _dockLyrics.SettingChanged += (_, _) => ApplyLyricOptions();
+        _lyriclibHud.SettingChanged += (_, _) => ApplyLyricOptions();
+        _hudRestyle.SettingChanged += (_, _) => ApplyLyricOptions();
+        _hudHideBackdrop.SettingChanged += (_, _) => ApplyLyricOptions();
+        _ambientFullscreen.SettingChanged += (_, _) => _ambientFullscreenCached = _ambientFullscreen.Value;
+        _lyricStyle.SettingChanged += (_, _) => _dock.LyricMode = _lyricStyle.Value;
 
         // 清单被改（管理界面写回，或玩家直接改配置文件）：先交给曲库，再按开关决定要不要立刻重扫。
         _extraFolders.SettingChanged += (_, _) => OnExtraFoldersChanged();
@@ -309,7 +415,7 @@ public class Plugin : BaseUnityPlugin
 
         // 先把按键交给 InputUtils，再拼底栏提示：顺序反了提示会一直停在「未检测到 InputUtils」。
         InputUtilsCompat.Initialize();
-        LethalConfigCompat.Initialize(_language, _themeChoice, _fadeEnabled, _fadeSeconds, _cardScale, _encodeOnAdd, () => _folderView.Open());
+        LethalConfigCompat.Initialize(_language, _themeChoice, _fadeEnabled, _fadeSeconds, _cardScale, _ambientFullscreen, _encodeOnAdd, _dockLyrics, _lyriclibHud, _hudRestyle, _hudHideBackdrop, _lyricStyle, () => _folderView.Open());
 
         ApplyTheme();
         RefreshHints();
@@ -337,10 +443,19 @@ public class Plugin : BaseUnityPlugin
 
         // 卡片的计时与封面读取都挂在它自己身上，Dock 关着也照样更新。
         _toast.Tick();
+
+        // 环境粒子只在播放音乐时显示（本模组在放，或 Lyriclib 跟着别的音乐源在跑）：
+        // 全屏层的淡入淡出用时直接复用「渐入渐出时长」配置，跟音量渐变同一个节奏。
+        bool playing = _player.IsPlaying || _externalPlaying;
+        _dock.AmbientPlaying = playing;
+        _dock.AmbientFullscreen = _ambientFullscreenCached;
+
         _dock.Tick(Time.deltaTime);
+        AmbientBackdrop.TickScreen(Time.unscaledDeltaTime, _dock.Theme, _ambientFullscreenCached && playing, _fadeSecondsCached);
         _folderView?.Tick(Time.deltaTime);
         UpdateLyrics();
         UpdateLyricFade();
+        UpdateOverlay();
 
         if (_player.ConsumeFinished())
         {
@@ -366,6 +481,13 @@ public class Plugin : BaseUnityPlugin
         // 分辨率换算比例每帧只刷一次：没换分辨率就是个整数比较，后面几百次绘制都读缓存。
         DockDraw.RefreshUnit();
 
+        // 全屏氛围层画在所有 UI 后面：粒子铺满整个画面，Dock / 歌词 / 卡片都浮在这层氛围之上。
+        // 只在重绘事件画，Layout / 鼠标事件画了等于白画。
+        if (Event.current.type == EventType.Repaint && _ambientFullscreenCached && _dock.Theme.IsAmbient)
+        {
+            AmbientBackdrop.DrawScreen(_dock.Theme.Ambient, _dock.Theme);
+        }
+
         // 管理界面打开时把 Dock 让出去：它会整屏压暗，底下的 Dock 既看不见，
         // 也会抢在它前面吃掉鼠标按下——同一块区域点一次触发两个动作，很难看。
         if (_folderView != null && _folderView.IsOpen)
@@ -382,12 +504,19 @@ public class Plugin : BaseUnityPlugin
         {
             _toast.Draw(_dock.Assets, _dock.Theme);
         }
+
+        // Lyriclib HUD 的样式接管层最后画：它浮在游戏 HUD 上方，同样只在重绘事件里画。
+        if (Event.current.type == EventType.Repaint)
+        {
+            _overlay.Draw();
+        }
     }
 
     private void OnDestroy()
     {
         _player?.Stop();
         LyriclibCompat.Clear();
+        AmbientBackdrop.Dispose();
 
         if (_player != null)
         {
@@ -401,33 +530,83 @@ public class Plugin : BaseUnityPlugin
     }
 
     /// <summary>
-    /// 歌词的唯一入口：把当前曲目 / 播放位置 / 总时长推给 Lyriclib，让它自己解析 .lrc、算当前句，
-    /// 再把算好的当前句和下一句拿回来交给 Dock 显示。Lyriclib 还会顺带在自己的 HUD 上显示歌词。
+    /// 歌词的唯一入口：换歌时读一次同名 .lrc 时间轴供 Dock 逐字动效使用，
+    /// 同时按 25Hz 把播放状态推给 Lyriclib 驱动它自己的 HUD 与兜底整行。
     ///
-    /// Lyriclib 的外部时钟 1.5 秒收不到推送就过期，所以暂停时也继续推（时间冻结不变），
-    /// 这样暂停时歌词不会闪没。
+    /// 两个显示开关独立控制：<see cref="_dockLyrics"/> 与 <see cref="_lyriclibHud"/>；
+    /// 两项全关时完全不碰 Lyriclib，连反射和时间轴解析都不做。
+    /// 时间轴独立于 Lyriclib：即使没装 Lyriclib，只要音频旁有同名 .lrc，Dock 照样能逐字显示。
+    /// Lyriclib 的外部时钟 1.5 秒收不到推送就过期，所以暂停时也继续推（时间冻结不变）。
     /// </summary>
     private void UpdateLyrics()
     {
+        bool dockOn = _dockLyrics.Value;
+        bool hudOn = _lyriclibHud.Value;
+        if (!dockOn && !hudOn)
+        {
+            if (_lyricPushed)
+            {
+                _lyricPushed = false;
+                LyriclibCompat.Clear();
+            }
+
+            if (_dock.LyricLine.Length != 0 || _dock.LyricNextLine.Length != 0 || _dock.LyricPlaceholder.Length != 0)
+            {
+                _dock.LyricLine = string.Empty;
+                _dock.LyricNextLine = string.Empty;
+                _dock.LyricPlaceholder = string.Empty;
+            }
+
+            _lyricTimeline = null;
+            _lyricTimelinePath = string.Empty;
+            _dock.LyricSource = null;
+            return;
+        }
+
+        string path = _player.CurrentPath;
+
+        // 逐字动效要跟每一帧的播放位置走，不能等 25Hz 的 Lyriclib 推送间隔。
+        if (dockOn)
+        {
+            _dock.LyricTime = (float)_player.PositionSeconds;
+        }
+        else
+        {
+            _dock.LyricSource = null;
+        }
+
+        // 换歌时解析一次同名 .lrc；带逐字时间戳的增强 LRC 与普通行级 LRC 都支持。
+        // Dock 歌词带和 HUD 接管层共用这一份时间轴，两者都关着才不解析。
+        if (!string.Equals(path, _lyricTimelinePath, StringComparison.OrdinalIgnoreCase))
+        {
+            _lyricTimelinePath = path;
+            _lyricTimeline = (dockOn || _hudRestyle.Value) && !string.IsNullOrEmpty(path) ? LyricTimeline.Load(path) : null;
+            _dock.LyricSource = _lyricTimeline;
+        }
+
         bool available = LyriclibCompat.IsAvailable;
         if (available != _lyricAvailable)
         {
             _lyricAvailable = available;
             Log.LogInfo(available
                 ? Loc.T("歌词：已接上 Lyriclib 公开 API，歌词随播放显示。", "Lyrics: Lyriclib public API connected, lyrics follow playback.")
-                : Loc.T("歌词：未检测到 Lyriclib，装好并启用后会自动接上。", "Lyrics: Lyriclib not found; it hooks up automatically once installed and enabled."));
+                : Loc.T("歌词：未检测到 Lyriclib，Dock 仍可按同名 .lrc 显示逐字歌词。", "Lyrics: Lyriclib not found; the dock still renders synced lyrics from matching .lrc files."));
         }
 
         if (!available)
         {
             _lyricPushed = false;
-            _dock.LyricLine = string.Empty;
-            _dock.LyricNextLine = string.Empty;
-            _dock.LyricPlaceholder = Loc.T("歌词：未检测到已启用的 Lyriclib", "Lyrics: no enabled Lyriclib found");
+            _externalPlaying = false;
+            if (dockOn && _lyricTimeline == null)
+            {
+                _dock.LyricLine = string.Empty;
+                _dock.LyricNextLine = string.Empty;
+                _dock.LyricPlaceholder = Loc.T("歌词：未检测到已启用的 Lyriclib，也没有同名 .lrc", "Lyrics: no enabled Lyriclib or matching .lrc found");
+            }
+
             return;
         }
 
-        string path = _player.CurrentPath;
         if (string.IsNullOrEmpty(path))
         {
             if (_lyricPushed)
@@ -436,9 +615,23 @@ public class Plugin : BaseUnityPlugin
                 LyriclibCompat.Clear();
             }
 
-            _dock.LyricLine = string.Empty;
-            _dock.LyricNextLine = string.Empty;
-            _dock.LyricPlaceholder = Loc.T("歌词：选一首歌开始播放", "Lyrics: pick a song to start playing");
+            // 本模组没在放歌，但 Lyriclib 的 auto-detect 可能正跟着别的 mod 的音乐跑：
+            // 接管层此刻的数据来源就是它。这个判断不追求逐帧精度，按低频节拍轮询即可，
+            // 省掉每帧一次反射读取。
+            _externalClock += Time.unscaledDeltaTime;
+            if (_externalClock >= ExternalPollInterval)
+            {
+                _externalClock = 0f;
+                _externalPlaying = _hudRestyle.Value && LyriclibCompat.OverlayShown;
+            }
+
+            if (dockOn)
+            {
+                _dock.LyricLine = string.Empty;
+                _dock.LyricNextLine = string.Empty;
+                _dock.LyricPlaceholder = Loc.T("歌词：选一首歌开始播放", "Lyrics: pick a song to start playing");
+            }
+
             return;
         }
 
@@ -449,7 +642,10 @@ public class Plugin : BaseUnityPlugin
             _lyricPath = path;
             _lyricFileName = Path.GetFileNameWithoutExtension(path);
             fileName = _lyricFileName;
-            _lyricMissingText = Loc.T("歌词：" + fileName + " 没有同名 .lrc 歌词", "Lyrics: " + fileName + " has no matching .lrc file");
+            if (dockOn)
+            {
+                _lyricMissingText = Loc.T("歌词：" + fileName + " 没有同名 .lrc 歌词", "Lyrics: " + fileName + " has no matching .lrc file");
+            }
 
             // 换歌算一次「人还在」，收起计时重新开始；新歌立刻推一次，别等下一个间隔。
             _lyricIdleSeconds = 0f;
@@ -472,6 +668,20 @@ public class Plugin : BaseUnityPlugin
 
         LyriclibCompat.Push(path, _player.PositionSeconds, _player.DurationSeconds, fileName);
         _lyricPushed = true;
+        _externalPlaying = false;
+
+        // 只开了 Lyriclib HUD 时，推送已经够了，不必再把句子读回 Dock。
+        if (!dockOn)
+        {
+            return;
+        }
+
+        if (_lyricTimeline != null)
+        {
+            // 时间轴已接管 Dock，Lyriclib 只负责它自己的 HUD。
+            _dock.LyricPlaceholder = Loc.T("歌词：等前奏结束…", "Lyrics: waiting for the intro to end...");
+            return;
+        }
 
         if (!LyriclibCompat.IsLyricsReady)
         {
@@ -497,7 +707,9 @@ public class Plugin : BaseUnityPlugin
     private void UpdateLyricFade()
     {
         float wait = _lyricIdleHide.Value;
-        bool playing = _player.IsPlaying;
+
+        // 本模组在放、或外部音乐源被 Lyriclib 跟着（接管层显示的就是它），都算「该显示」。
+        bool playing = _player.IsPlaying || _externalPlaying;
 
         if (playing)
         {
@@ -515,20 +727,119 @@ public class Plugin : BaseUnityPlugin
         _lyricAlpha = Mathf.MoveTowards(_lyricAlpha, target, Time.unscaledDeltaTime / LyricFadeSeconds);
         _dock.LyricAlpha = _lyricAlpha;
 
+        // 接管层的面板透明度跟 Dock 歌词带一起淡，暂停收起时两处同步消失。
+        _overlay.Alpha = _lyricAlpha;
+
         // Dock 上那条歌词带是我们自己画的，透明度直接控制；Lyriclib 自己的 HUD 是它画的，
         // 只能通过公开 API 一起收，否则 Dock 淡没了、屏幕中间还挂着一行。只在翻转时各调一次。
-        if (keepVisible)
+        SyncLyriclibHud(keepVisible);
+    }
+
+    /// <summary>
+    /// 同步 Lyriclib 自带 HUD 的显隐。样式接管时它必须始终收起（引擎照常跑，显示归接管层），
+    /// 关掉接管或关掉开关才放它出来。只在期望状态翻转时调一次反射。
+    /// </summary>
+    private void SyncLyriclibHud(bool keepVisible)
+    {
+        bool shown = _lyriclibHud.Value && keepVisible && !_hudRestyle.Value;
+        if (shown == _lyriclibHudShown)
         {
-            if (_lyricHidden)
-            {
-                _lyricHidden = false;
-                LyriclibCompat.SetVisible(true);
-            }
+            return;
         }
-        else if (!_lyricHidden && _lyricAlpha <= 0.01f)
+
+        _lyriclibHudShown = shown;
+        LyriclibCompat.SetVisible(shown);
+    }
+
+    /// <summary>
+    /// 给 HUD 样式接管层喂当帧数据：主题 / 资产 / 显示方式每帧同步，
+    /// 时间轴与播放时钟按「本模组在放」还是「外部音乐源在放」两条路走。
+    /// </summary>
+    private void UpdateOverlay()
+    {
+        _overlay.Theme = _dock.Theme;
+        _overlay.Assets = _dock.Assets;
+        _overlay.Mode = _lyricStyle.Value;
+        _overlay.ShowBackdrop = !_hudHideBackdrop.Value;
+        _overlay.Enabled = _hudRestyle.Value && _lyriclibHud.Value && LyriclibCompat.IsAvailable;
+
+        if (!_overlay.Enabled)
         {
-            _lyricHidden = true;
-            LyriclibCompat.SetVisible(false);
+            return;
+        }
+
+        string path = _player.CurrentPath;
+        if (!string.IsNullOrEmpty(path))
+        {
+            // 本模组自己的播放：时间轴和逐帧播放时钟都用本地的，比 Lyriclib 的 25Hz 反射更新鲜。
+            _overlay.Timeline = _lyricTimeline;
+            _overlay.PlaybackTime = _player.PositionSeconds;
+            _overlay.Line = string.Empty;
+            _overlay.Next = string.Empty;
+            return;
+        }
+
+        // 外部音乐源：引擎数据全部走 Lyriclib 公开 API。
+        if (!_externalPlaying)
+        {
+            _overlay.Timeline = null;
+            return;
+        }
+
+        _overlay.PlaybackTime = LyriclibCompat.PlaybackTime;
+        string lyricPath = LyriclibCompat.LyricPath;
+        if (!string.Equals(lyricPath, _overlayLyricPath, StringComparison.OrdinalIgnoreCase))
+        {
+            _overlayLyricPath = lyricPath;
+            _overlayLyricTimeline = LyricTimeline.LoadFromLyricPath(lyricPath);
+        }
+
+        _overlay.Timeline = _overlayLyricTimeline;
+        _overlay.Line = _overlayLyricTimeline != null ? string.Empty : LyriclibCompat.CurrentLine;
+        _overlay.Next = _overlayLyricTimeline != null ? string.Empty : LyriclibCompat.NextLine;
+    }
+
+    /// <summary>两个歌词开关任一变动立即生效，无需重启游戏。</summary>
+    private void ApplyLyricOptions()
+    {
+        if (_dock == null)
+        {
+            return;
+        }
+
+        bool dockOn = _dockLyrics.Value;
+        _dock.ShowLyrics = dockOn;
+
+        if (dockOn)
+        {
+            if (!string.IsNullOrEmpty(_player.CurrentPath))
+            {
+                _lyricMissingText = Loc.T("歌词：" + _lyricFileName + " 没有同名 .lrc 歌词", "Lyrics: " + _lyricFileName + " has no matching .lrc file");
+            }
+
+            // 重新打开时补一次时间轴加载，并让 Lyriclib 下一帧立刻推一次。
+            _lyricTimelinePath = _player.CurrentPath ?? string.Empty;
+            _lyricTimeline = LyricTimeline.Load(_lyricTimelinePath);
+            _dock.LyricSource = _lyricTimeline;
+            _lyricClock = LyricPushInterval;
+        }
+        else
+        {
+            _dock.LyricLine = string.Empty;
+            _dock.LyricNextLine = string.Empty;
+            _dock.LyricPlaceholder = string.Empty;
+            _lyricTimeline = null;
+            _lyricTimelinePath = string.Empty;
+            _dock.LyricSource = null;
+        }
+
+        UpdateLyricFade();
+
+        // 两处都不显示时，把 Lyriclib 的播放状态一并收掉，避免它继续在后台跑解析。
+        if (!dockOn && !_lyriclibHud.Value && _lyricPushed)
+        {
+            _lyricPushed = false;
+            LyriclibCompat.Clear();
         }
     }
 
@@ -776,10 +1087,13 @@ public class Plugin : BaseUnityPlugin
 
     private void ApplyTheme()
     {
-        _dock.SetTheme(_themeChoice.Value.ToTheme());
+        // 只翻一次配置值，Dock 与管理窗口共用同一个实例；ToTheme 万一给 null，
+        // SetTheme 内部会兜底回落 Aurora，这里不用重复判。
+        UiTheme theme = _themeChoice.Value.ToTheme();
+        _dock.SetTheme(theme);
 
         // 管理窗口复用的是同一套 Dock 配色，换主题时一起换，别让它停在旧颜色上。
-        _folderView?.SetTheme(_themeChoice.Value.ToTheme());
+        _folderView?.SetTheme(theme);
     }
 
     /// <summary>
@@ -844,6 +1158,9 @@ public class Plugin : BaseUnityPlugin
 
         bool fadeOn = _fadeEnabled.Value && _fadeSeconds.Value > 0.05f;
         _player.FadeSeconds = fadeOn ? Mathf.Clamp(_fadeSeconds.Value, 0.1f, 30f) : 0f;
+
+        // 全屏氛围层的淡入淡出跟音量渐变共用同一时长：缓存下来，Update 里每帧读缓存不读配置。
+        _fadeSecondsCached = _player.FadeSeconds > 0f ? _player.FadeSeconds : Mathf.Clamp(_fadeSeconds.Value, 0.1f, 30f);
     }
 
     /// <summary>同步卡片缩放比例，改完下一次画卡片就按新大小来。</summary>

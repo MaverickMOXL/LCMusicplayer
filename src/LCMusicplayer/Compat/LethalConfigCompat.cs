@@ -22,7 +22,20 @@ internal static class LethalConfigCompat
     internal static bool Enabled { get; private set; }
 
     [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
-    internal static void Initialize(ConfigEntry<ModLanguage> language, ConfigEntry<ThemeChoice> theme, ConfigEntry<bool> fadeEnabled, ConfigEntry<float> fadeSeconds, ConfigEntry<float> cardScale, ConfigEntry<bool> encodeOnAdd, Action openFolderManager)
+    internal static void Initialize(
+        ConfigEntry<ModLanguage> language,
+        ConfigEntry<ThemeChoice> theme,
+        ConfigEntry<bool> fadeEnabled,
+        ConfigEntry<float> fadeSeconds,
+        ConfigEntry<float> cardScale,
+        ConfigEntry<bool> ambientFullscreen,
+        ConfigEntry<bool> encodeOnAdd,
+        ConfigEntry<bool> dockLyrics,
+        ConfigEntry<bool> lyriclibHud,
+        ConfigEntry<bool> hudRestyle,
+        ConfigEntry<bool> hudHideBackdrop,
+        ConfigEntry<LyricDisplayMode> lyricStyle,
+        Action openFolderManager)
     {
         try
         {
@@ -41,8 +54,8 @@ internal static class LethalConfigCompat
 
         try
         {
-            LethalConfigBridge.Register(language, theme, fadeEnabled, fadeSeconds, cardScale, encodeOnAdd, openFolderManager);
-            Plugin.Log?.LogInfo(Loc.T("已在 LethalConfig 登记「主题色」「切歌渐入渐出」「渐入渐出时长」「正在播放卡片大小比例」「额外曲目文件夹管理」「添加文件夹后立即载入曲库」。", "Registered in LethalConfig: theme color, fade transitions, fade duration, now-playing card scale, the extra track folder manager and the load-immediately switch."));
+            LethalConfigBridge.Register(language, theme, fadeEnabled, fadeSeconds, cardScale, ambientFullscreen, encodeOnAdd, dockLyrics, lyriclibHud, hudRestyle, hudHideBackdrop, lyricStyle, openFolderManager);
+            Plugin.Log?.LogInfo(Loc.T("已在 LethalConfig 登记「主题色」「切歌渐入渐出」「渐入渐出时长」「正在播放卡片大小比例」「环境粒子全屏氛围」「额外曲目文件夹管理」「添加文件夹后立即载入曲库」「显示本模组歌词」「显示 Lyriclib 歌词」「接管 Lyriclib HUD 样式」「隐藏接管 HUD 背景」「歌词显示方式」。", "Registered in LethalConfig: theme color, fade transitions, fade duration, now-playing card scale, fullscreen ambient particles, the extra track folder manager, the load-immediately switch, dock lyrics, Lyriclib lyrics, the HUD restyle switch, the HUD backdrop switch and lyric display style."));
         }
         catch (Exception ex)
         {
@@ -56,7 +69,20 @@ internal static class LethalConfigCompat
 internal static class LethalConfigBridge
 {
     [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
-    internal static void Register(ConfigEntry<ModLanguage> language, ConfigEntry<ThemeChoice> theme, ConfigEntry<bool> fadeEnabled, ConfigEntry<float> fadeSeconds, ConfigEntry<float> cardScale, ConfigEntry<bool> encodeOnAdd, Action openFolderManager)
+    internal static void Register(
+        ConfigEntry<ModLanguage> language,
+        ConfigEntry<ThemeChoice> theme,
+        ConfigEntry<bool> fadeEnabled,
+        ConfigEntry<float> fadeSeconds,
+        ConfigEntry<float> cardScale,
+        ConfigEntry<bool> ambientFullscreen,
+        ConfigEntry<bool> encodeOnAdd,
+        ConfigEntry<bool> dockLyrics,
+        ConfigEntry<bool> lyriclibHud,
+        ConfigEntry<bool> hudRestyle,
+        ConfigEntry<bool> hudHideBackdrop,
+        ConfigEntry<LyricDisplayMode> lyricStyle,
+        Action openFolderManager)
     {
         Assembly assembly = Assembly.GetExecutingAssembly();
 
@@ -101,7 +127,7 @@ internal static class LethalConfigBridge
         {
             Section = Loc.T("外观", "Appearance"),
             Name = Loc.T("主题色", "Theme color"),
-            Description = Loc.T("给 Dock 栏上色，八套任选：极光蓝 / Aurora、经典金 / Classic、樱花红 / Sakura、薄荷青 / Mint、黑曜石 / Obsidian、深空黑 / Deep Dark、达尔库拉 / Darcula、虚幻蓝 / Unreal。", "Colors the dock bar. Eight presets: Aurora, Classic, Sakura, Mint, Obsidian, Deep Dark, Darcula, Unreal."),
+            Description = Loc.T("给 Dock 栏上色或切换整套环境氛围，共二十套：前十四套为纯配色（含霜白、羊皮纸两套浅色），1.3.0 新增六套环境主题（冰川、地狱、星海、幽林、沙海、霓虹雨），带专属场景氛围层与粒子，改完立即生效。", "Colors the dock bar or switches the whole ambient scene, twenty presets: fourteen palettes (including two light themes) plus six 1.3.0 environment themes (Glacier Cave, Inferno, Astral, Verdant, Dunes, Neon Rain) with their own backdrop and particles, applied immediately."),
             RequiresRestart = false,
         };
 
@@ -147,6 +173,78 @@ internal static class LethalConfigBridge
 
         LethalConfigManager.AddConfigItem(
             new FloatSliderConfigItem(cardScale, cardScaleOptions),
+            assembly);
+
+        BoolCheckBoxOptions ambientFullscreenOptions = new BoolCheckBoxOptions
+        {
+            Section = Loc.T("外观", "Appearance"),
+            Name = Loc.T("环境粒子全屏氛围", "Fullscreen ambient particles"),
+            Description = Loc.T("选中环境氛围主题（冰川/地狱/星海/幽林/沙海/霓虹雨）且正在播放音乐时，主题粒子飘满整个屏幕而不只是 Dock 面板周围，淡入淡出与「渐入渐出时长」同步。暂停或没放歌时特效平滑隐去。关掉则粒子只在 Dock 面板附近显示。默认开启。", "With an ambient theme selected (glacier / inferno / astral / verdant / dunes / neon rain) while music is playing, its particles drift across the whole screen instead of just around the dock panel, fading with the same duration as track transitions. Effects fade out smoothly when paused. Turn off to keep particles near the dock only. On by default."),
+            RequiresRestart = false,
+        };
+
+        LethalConfigManager.AddConfigItem(
+            new BoolCheckBoxConfigItem(ambientFullscreen, ambientFullscreenOptions),
+            assembly);
+
+        BoolCheckBoxOptions dockLyricsOptions = new BoolCheckBoxOptions
+        {
+            Section = Loc.T("歌词", "Lyrics"),
+            Name = Loc.T("显示本模组歌词", "Show dock lyrics"),
+            Description = Loc.T("开关 Dock 底部那条歌词带（当前句 + 下一句）。关掉后 Dock 不再给它留位置，Lyriclib 自己的 HUD 不受影响。默认开启。", "Toggle the dock's lyric band (current and next line). Turning it off reclaims the band's space; Lyriclib's own HUD is unaffected. On by default."),
+            RequiresRestart = false,
+        };
+
+        LethalConfigManager.AddConfigItem(
+            new BoolCheckBoxConfigItem(dockLyrics, dockLyricsOptions),
+            assembly);
+
+        BoolCheckBoxOptions lyriclibHudOptions = new BoolCheckBoxOptions
+        {
+            Section = Loc.T("歌词", "Lyrics"),
+            Name = Loc.T("显示 Lyriclib 歌词", "Show Lyriclib lyrics"),
+            Description = Loc.T("开关 Lyriclib 自己画在屏幕上的歌词 HUD。关掉后只剩 Dock 上的歌词带，Lyriclib 仍会在后台解析 .lrc 供 Dock 使用。默认开启。", "Toggle the lyric HUD drawn by Lyriclib itself. Turning it off leaves only the dock's lyric band; Lyriclib still parses .lrc files in the background for the dock. On by default."),
+            RequiresRestart = false,
+        };
+
+        LethalConfigManager.AddConfigItem(
+            new BoolCheckBoxConfigItem(lyriclibHud, lyriclibHudOptions),
+            assembly);
+
+        BoolCheckBoxOptions hudRestyleOptions = new BoolCheckBoxOptions
+        {
+            Section = Loc.T("歌词", "Lyrics"),
+            Name = Loc.T("接管 Lyriclib HUD 样式", "Restyle Lyriclib HUD"),
+            Description = Loc.T("把 Lyriclib 画在屏幕上的歌词 HUD 换成本模组的主题样式（面板 + 逐字卡拉 OK + 进度线，配色跟随主题）。歌词解析与时间轴仍完全由 Lyriclib 负责。关掉则恢复 Lyriclib 原生样式。默认开启。", "Replaces Lyriclib's on-screen lyric HUD with this mod's themed rendering (panel + per-character karaoke + progress line in the current theme). Lyriclib still handles all lyric parsing and timing. Turn off to restore Lyriclib's native look. On by default."),
+            RequiresRestart = false,
+        };
+
+        LethalConfigManager.AddConfigItem(
+            new BoolCheckBoxConfigItem(hudRestyle, hudRestyleOptions),
+            assembly);
+
+        BoolCheckBoxOptions hudHideBackdropOptions = new BoolCheckBoxOptions
+        {
+            Section = Loc.T("歌词", "Lyrics"),
+            Name = Loc.T("隐藏接管 HUD 背景", "Hide restyled HUD backdrop"),
+            Description = Loc.T("隐藏接管样式 HUD 的深色面板背景：开启后只显示歌词文字、进度线与间奏呼吸点，文字自动换成高亮浅色并加黑色描边，任何场景都清晰醒目。仅在「接管 Lyriclib HUD 样式」开启时有效。默认不隐藏。", "Hides the restyled HUD's dark panel backdrop: only lyric text, the progress line and interlude dots are drawn, with bright text colors and a black outline that stay readable in any scene. Only applies when 'Restyle Lyriclib HUD' is on. Off by default."),
+            RequiresRestart = false,
+        };
+
+        LethalConfigManager.AddConfigItem(
+            new BoolCheckBoxConfigItem(hudHideBackdrop, hudHideBackdropOptions),
+            assembly);
+
+        EnumDropDownOptions lyricStyleOptions = new EnumDropDownOptions
+        {
+            Section = Loc.T("歌词", "Lyrics"),
+            Name = Loc.T("歌词显示方式", "Lyric display style"),
+            Description = Loc.T("经典整行 / 逐字显示 / 逐字渐变（默认，卡拉 OK 式平滑点亮）/ 打字机（逐字打入带光标）。按同名 .lrc 播放进度驱动，改完立即生效。", "Classic / Progressive / Karaoke (default, smooth per-character glow) / Typewriter (character-by-character with caret). Driven by the matching .lrc timeline, applied immediately."),
+            RequiresRestart = false,
+        };
+
+        LethalConfigManager.AddConfigItem(
+            new EnumDropDownConfigItem<LyricDisplayMode>(lyricStyle, lyricStyleOptions),
             assembly);
     }
 
